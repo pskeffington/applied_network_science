@@ -1,0 +1,3 @@
+# ART-02 geographic source contract
+
+Obtain the 2024 1:5,000,000 state shapefile ZIP from https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html. Retain the source archive and record its SHA-256 before import. Install geopandas and pyproj in a local environment; run `python artwork/scripts/geography.py /path/to/cb_2024_us_state_5m.zip` from the repository root. The script selects FIPS 06, projects to EPSG:3310 and creates both SVG layers using a shared transformation. The Beale anchor is deliberately rounded to regional map precision. Verify the generated outline and label visually before accepting; record archive hash, package versions and preview. Source archive not yet imported; execution and visual acceptance pending.

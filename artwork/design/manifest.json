@@ -18,7 +18,7 @@
     },
     {
       "id": "04_california",
-      "status": "pending"
+      "status": "generator implemented; source import and render pending"
     },
     {
       "id": "05_analytics",
@@ -30,7 +30,7 @@
     },
     {
       "id": "07_annotations",
-      "status": "pending"
+      "status": "generator implemented; source import and render pending"
     },
     {
       "id": "08_typography",

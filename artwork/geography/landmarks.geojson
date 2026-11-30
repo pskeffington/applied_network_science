@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Beale AFB",
+        "precision": "regional, rounded to 0.1 degree",
+        "source": "https://www.beale.af.mil/Portals/110/BealeAFB%20INRMP%20DRAFT_appendices.pdf#page=21"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.4,
+          39.1
+        ]
+      }
+    }
+  ]
+}
