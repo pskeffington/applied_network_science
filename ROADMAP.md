@@ -104,7 +104,7 @@ Primary integration initiative: research/RSNR-research-program.md. Established R
 | RSNR-02 | Independent cluster reduction and exact minimum-cost merge | REVIEW; 3/3 local tests passed, 29,160 exhaustive cases |
 | RSNR-03 | Immutable archive, stable evidence IDs, serialization and reconstruction | IN PROGRESS; synthetic archive tests 3/3; access-control and durability pending |
 | RSNR-04 | Multilevel query and selective expansion | REVIEW; 3/3 synthetic tests, 33,057 queries |
-| RSNR-05 | Degree-adaptive sector glyph semantics and routing | READY for synthetic profile tests; routing gate remains open |
+| RSNR-05 | Degree-adaptive sector glyph semantics and routing | IN PROGRESS; RSNR-05.1 profiles tested; integration/routing open |
 | RSNR-06 | Comparative correctness, workload and task benchmarks | NOT STARTED |
 | RSNR-07 | Full-text novelty and competing-method audit | NOT STARTED |
 | RSNR-08 | Aviation textbook and Arch Notebook integration | NOT STARTED |
@@ -116,3 +116,5 @@ RSNR-02 / RED-06.1: exact boundary shortcut support/cost equality and original r
 RSNR-03: canonical snapshot and serialized witness DAG prototype tested on 500 seeded cases and six corruption classes; see laboratories/communication_graphs/RSNR-03.md. Actual immutable storage, access controls, completeness-on-load and cross-process durability remain open. RSNR-04 synthetic multilevel query work may proceed; real-record integration blocked until access and integrity gates pass.
 
 RSNR-04: nested view refinement, collapse and exact query preservation tested against original Floyd-Warshall distances; see laboratories/communication_graphs/RSNR-04.md. Views rebuild from the original archive, not incremental. RSNR-05 synthetic glyph profiles next; real-record access and visual routing acceptance remain blocked.
+
+RSNR-05.1: original-source union and boundary profiles tested, 65,536 graph/label cases, 3/3 local tests; exact Git blobs matched. See laboratories/communication_graphs/RSNR-05.1.md. RSNR-05.2 READY: hierarchy adapter, explicit view identity, polygon semantics and routing; RSNR-06 remains pending.
