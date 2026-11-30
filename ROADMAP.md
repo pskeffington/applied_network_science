@@ -120,3 +120,5 @@ RSNR-04: nested view refinement, collapse and exact query preservation tested ag
 RSNR-05.1: original-source union and boundary profiles tested, 65,536 graph/label cases, 3/3 local tests; exact Git blobs matched. See laboratories/communication_graphs/RSNR-05.1.md. RSNR-05.2 READY: hierarchy adapter, explicit view identity, polygon semantics and routing; RSNR-06 remains pending.
 
 RSNR-05.2: descriptor integration passed 3/3 local tests, 1,600 hierarchy states; exact tested blobs matched. See laboratories/communication_graphs/RSNR-05.2.md. RSNR-05.3 READY: actual retained-port placement, obstacle-aware routing, internal-arc display and visual QA. RSNR-06 remains pending; real-record gates unchanged.
+
+RSNR-05.4: fixed circular-envelope visibility router passed 3/3 local tests including CG-05.2 coordinates and ten directed arcs; minimum unrelated-envelope clearance 6.713 units (required 4). See laboratories/communication_graphs/RSNR-05.4.md. RSNR-05.5 READY: integrated polygon/retained-state port connectors, variable envelopes, crossings and visual QA. Prior dedicated-port geometry remains open; RSNR-06 pending.
