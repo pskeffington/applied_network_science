@@ -53,3 +53,20 @@ Keep physical movement, communication, navigation, surveillance, sensor observat
 | ANS-R09 | print-ready textbook PDF and build log | R08 | clean compile, no unresolved references, visual page review and author acceptance | NOT STARTED |
 
 Accountable approval: author. Execution roles (not independently deployed): roadmap coordinator, aviation subject reviewer, mathematical reviewer, citation crosswalker, computational laboratory developer, textbook editor and production reviewer. One active pass per workstream; preserve accepted files; record failures and return to prior gate rather than claiming completion. No dates or page counts imposed. Next independent pass R03; R02 remains a parallel migration prerequisite for reconciling the legacy literature matrix.
+
+## Communication graph research workstream
+The sector-attributed notation is an original teaching convention, not an ICAO symbol standard. Local computational gates do not constitute independent or operational validation.
+
+| Pass | Deliverable | Gate | Status |
+|---|---|---|---|
+| CG-01 | Role classification and quotient identity | Existing test and proof record | REVIEW (local pass recorded) |
+| CG-02 | Sparse aggregation | Dense comparison over all four-vertex partitions | REVIEW (local pass recorded) |
+| CG-03 | Classification and permutation invariance | Exhaustive role oracle and relabeling comparisons; weighted fixtures; exact tested Git blob | REVIEW (local 5/5 tests passed, CG-03.md) |
+| CG-04 | Reachability-preserving abstraction | Exact comparison with original graph reachability; distinguish sector-existential and endpoint reachability | READY |
+| CG-05 | Automated geometric node rendering | Six roles plus independent processing marker, visual and legend checks | NOT STARTED |
+| CG-06 | Hierarchical layout optimization | Reproducible crossing/bend objective and baseline comparison | NOT STARTED |
+| CG-07 | Scaling benchmarks | Seeded synthetic graphs, measured time/memory and environment | NOT STARTED |
+| CG-08 | Aviation teaching cases | Synthetic or permitted aggregate data, clear edge semantics and uncertainty | NOT STARTED |
+| CG-09 | Textbook integration | Original derivations, exercises, solutions and independent mathematical review | NOT STARTED |
+
+CG-03 evidence: laboratories/communication_graphs/CG-03.md and test_invariance.py. Sector taxonomy is a substantive modeling choice; changing partition membership is not a relabeling. CG-04 is the next independent mathematical pass. Preserve the graph quotient counterexample from CG-01. No operational flight or communications use.
