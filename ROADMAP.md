@@ -1,0 +1,55 @@
+# Applied Network Science — Aviation sector roadmap
+Author: Paul Skeffington, with assistance from OpenAI.
+Status: planning baseline, 2026-11-30. Formal teaching textbook, not research manuscript.
+
+## Instructional spine
+Five stages aligned conceptually to Carlos Andre Reis Pinheiro, Network Science: Analysis and Optimization Algorithms for Real-World Applications. Independent original teaching material; verify exact source sections before attribution. The older 19-chapter outline in instruction_manuals is historical and must be crosswalked, not silently discarded.
+
+1. Concepts and mathematical representation: sets, directed/weighted graphs, adjacency, incidence, probability, temporal and multilayer distinctions.
+2. Subnetwork analysis: components, communities, bipartite projections, similarity and cohesion.
+3. Centralities: degree, closeness, betweenness, eigenvector methods and assumptions.
+4. Optimization: path, flow, assignment, spanning tree, scheduling and complexity.
+5. Applications: reproducible integrated aviation case studies.
+
+## Sector register
+P1 foundational; P2 specialized; P3 extension. All source candidates require version, license and provenance checks.
+| ID | Sector | Graph vertices / edges | Teaching stages | Candidate data / exercise | Priority |
+|---|---|---|---|---|---|
+| AV01 | Flight routes | airports / scheduled legs | 1–5 | BTS T-100 aggregate legs; route adjacency and path comparison | P1 |
+| AV02 | Airport hubs | airports / passenger or flight volume | 1–5 | BTS aggregate traffic; centrality versus volume | P1 |
+| AV03 | ADS-B | aircraft and receivers / observed broadcasts | 1–5 | authorized recordings or permitted OpenSky samples; temporal bipartite graph | P1 |
+| AV04 | Mode S | synthetic aircraft and sensors / observations | 1,2,5 | synthetic message counts; sampling bias | P1 |
+| AV05 | ACARS | synthetic endpoints / authorized message events | 1–5 | fabricated message metadata; directed temporal graph, no private message interception | P1 |
+| AV06 | SDR collection | receivers and processing services / observation and data transport | 1–5 | synthetic or authorized recordings; deduplication and provenance | P1 |
+| AV07 | ADS-C | synthetic aircraft and service endpoints / reporting events | 1,2,5 | fabricated reporting events; distinguish contract reporting from broadcast | P2 |
+| AV08 | CPDLC | simulated endpoints / message exchanges | 1,2,4,5 | fictional sessions; state transitions and latency | P2 |
+| AV09 | VHF data links | simulated endpoints / logical channels | 1,3,4,5 | synthetic capacity and queue models | P2 |
+| AV10 | TIS-B FIS-B ADS-R | service and simulated recipients / dissemination | 1,2,5 | public FAA descriptions, synthetic events; distinguish each service | P2 |
+| AV11 | GNSS | satellites and receivers / modeled observations | 1,2,5 | public orbit products or synthetic geometry; uncertainty | P2 |
+| AV12 | Radar | synthetic sensors and objects / observation relations | 1,2,5 | simulated detection records; distinguish reflection from communications | P2 |
+| AV13 | SATCOM | simulated aircraft, satellite, ground gateways / logical links | 1,3,4,5 | fictional multilayer capacity graph | P2 |
+| AV14 | Air traffic management | fictional sectors and flows / aggregate transitions | 1–5 | simulated demand; constrained scheduling, no operational recommendations | P2 |
+| AV15 | Onboard avionics | simulated subsystems / data dependencies | 1–5 | public architecture descriptions; synthetic dependency DAG | P2 |
+| AV16 | Weather | grid cells and time steps / spatial-temporal neighbors | 1,2,5 | NOAA public observations; graph interpolation and uncertainty | P3 |
+| AV17 | Airport ground operations | tasks and resources / assignments | 1,4,5 | synthetic turnaround schedule | P3 |
+| AV18 | Maintenance logistics | facilities and parts / supply and precedence | 1,2,4,5 | synthetic inventory and maintenance dependencies | P3 |
+| AV19 | Human coordination | fictional roles / information exchanges | 1,2,3,5 | synthetic organizational graph; no personal profiling | P3 |
+| AV20 | Reliability | simulated components / dependencies | 1–5 | synthetic missingness and failure models; sensitivity analysis | P1 |
+
+## Shared model
+Keep physical movement, communication, navigation, surveillance, sensor observation and data-processing edges distinct. Each record carries layer, direction, timestamp/window, weight meaning and units, provenance, uncertainty and permitted use. No inference of a communication link solely from proximity or reception. Use civil aggregate, synthetic or authorized datasets; no operational aviation transmissions, private communications interception, operational navigation reliance, or sensitive live tracking. 
+
+## Pass queue
+| Pass | Deliverable | Dependency | Acceptance | Status |
+|---|---|---|---|---|
+| ANS-R01 | ROADMAP.md sector register and instructional crosswalk | user direction | 20 unique IDs, all five stages represented, explicit data boundaries | REVIEW |
+| ANS-R02 | research/migration-manifest.tsv and imported legacy research/cover | source access | byte/hash verification, original intact, old-to-new chapter ID mapping | BLOCKED: prior cover hash mismatch; text transfer unconfirmed |
+| ANS-R03 | research/sector-sources.tsv | R01 | authoritative standard/source version, license, citation locator and status per sector; no guessed fields | READY |
+| ANS-R04 | book/outline.md and book/chapter-template.tex | R01, R03 | objectives, definitions, proofs, worked example, exercises, citations per stage | NOT STARTED |
+| ANS-R05 | laboratories/flight_routes and laboratories/adsb | R03,R04 | deterministic synthetic fixtures, hand-calculated expected values, executable tests, data manifest | NOT STARTED |
+| ANS-R06 | laboratories/acars and laboratories/sdr | R05 | fictional or authorized data, directed graph and deduplication checks, no private payloads | NOT STARTED |
+| ANS-R07 | book/chapters and figures | R04–R06 | mathematical reviewer checks each derivation, figure and exercise answer | NOT STARTED |
+| ANS-R08 | integrated case studies and instructor resources | R07 | reproducible results, cross-layer semantics, uncertainty analysis | NOT STARTED |
+| ANS-R09 | print-ready textbook PDF and build log | R08 | clean compile, no unresolved references, visual page review and author acceptance | NOT STARTED |
+
+Accountable approval: author. Execution roles (not independently deployed): roadmap coordinator, aviation subject reviewer, mathematical reviewer, citation crosswalker, computational laboratory developer, textbook editor and production reviewer. One active pass per workstream; preserve accepted files; record failures and return to prior gate rather than claiming completion. No dates or page counts imposed. Next independent pass R03; R02 remains a parallel migration prerequisite for reconciling the legacy literature matrix.
