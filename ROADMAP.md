@@ -82,7 +82,9 @@ CG-05.2 evidence: laboratories/communication_graphs/CG-05.2.md. All five local t
 |---|---|---|
 | RED-02 | Retained endpoint distance preservation | REVIEW; local tests recorded |
 | RED-03 | Nested reduction equality and single-call witness integrity | REVIEW; 3/3 local tests, RED-03.md |
-| RED-04 | Persistent witness DAG and ordering optimality comparison | READY |
-| RED-05 | Approximation bounds and measured scaling | NOT STARTED |
+| RED-04 | Persistent witness DAG and ordering optimality comparison | REVIEW; 3/3 local tests; greedy joint optimality disproved |
+| RED-05 | Heuristic comparison, measured scaling and approximation bounds | READY |
 
 Preserve CG-06 as a separate visualization workstream. Independent proof review remains pending.
+
+RED-04: see laboratories/communication_graphs/RED-04.md. In-memory multilevel provenance tested; cross-process serialization and external IDs pending. Greedy joint optimum counterexample recorded; peak-only optimality remains unresolved.
