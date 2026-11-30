@@ -26,3 +26,8 @@ Flight routes, ADS-B observation, Mode S and radar distinction, ACARS metadata, 
 
 ## Chapter requirements
 Learning objectives, prerequisites, definitions and notation, propositions and proofs, hand-calculated example, algorithm and complexity where relevant, actual aviation use with cited evidence distinguished from proposed teaching analogy, limitations, exercises, solutions and reproducibility test. Every edge has a meaning, direction, time scope, provenance and units. A standard describing a system is not evidence that a particular graph algorithm is deployed by that system.
+
+## Chapter development register
+- Chapter 1: [Graph theory and aviation network representation](chapters/01-graph-theory.md) — instructional draft, independent review pending.
+- Chapter 2: [Connectivity, graph reduction and aviation network models](chapters/02-connectivity-and-reduction.md) — instructional draft with executed CG-04 reachability tests. Connects Parts I and II; later chapter numbering remains provisional.
+- [Aviation model alignment register](model-alignment.tsv) — all AV01–AV20, with explicit estimands, layer/edge semantics, evidence boundaries and validation gates. Candidate models are not claims of deployed algorithms. No change to the five-part pedagogical spine.
