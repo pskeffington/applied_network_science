@@ -1,0 +1,16 @@
+id	source_id	stages	printed_page	pdf_page	section	equation	concept	normalized_expression	assumptions_and_limits	lineage
+MX001	ANS-S002	1,3	3748	2	Centrality and Weights	unnumbered	degree	k_i=sum_j a_ij	binary adjacency; symmetric simple graph	definition used; not invention
+MX002	ANS-S002	1,3	3748	2	Centrality and Weights	2	strength	s_i=sum_j a_ij*w_ij	weights are seat capacity in WAN; not realized passengers	weighted degree application
+MX003	ANS-S002	3,5	3748-3749	2-3	Centrality and Weights	3	strength-degree scaling	s(k) proportional to k^beta	empirical beta=1.5 +/- 0.1 for WAN; not universal	empirical fit
+MX004	ANS-S002	3,5	3749	3	Centrality and Weights	4	edge weight scaling	mean(w_ij) proportional to (k_i*k_j)^theta	beta=1+theta only under negligible degree correlations	empirical fit and conditional relation
+MX005	ANS-S002	2,3	3750	4	Structural Organization of Weighted Networks	5	weighted clustering	sum_jh ((w_ij+w_ih)/2)*a_ij*a_ih*a_jh / (s_i*(k_i-1))	s_i>0; k_i>1; symmetric nonnegative weights; ordered neighbor pairs	source-defined metric
+MX006	ANS-S002	2,3	3750	4	Structural Organization of Weighted Networks	6	weighted nearest-neighbor degree	sum_j a_ij*w_ij*k_j / s_i	s_i>0; weights nonnegative	source-defined metric
+MX007	ANS-S001	1,5	7795	2	Large-Scale Structure	1	cumulative degree tail	P(>k) proportional to k^(-alpha)*f(k/k_cross)	source footnote defines inclusive tail; distinguish PMF exponent	empirical fit
+MX008	ANS-S001	3,5	7795-7796	2-3	Large-Scale Structure	2	normalized betweenness tail	P(>b) proportional to b^(-nu)*g(b/b_cross)	b=B/mean(B); source normalization not [0,1]	empirical fit
+MX009	ANS-S001	2,3	7798	5	Global Role of Cities	3	within-community degree z-score	z_i=(kappa_i-mean(kappa_s))/sd(kappa_s)	positive within-community SD; degenerate groups need convention	source-defined metric; earlier refs pending
+MX010	ANS-S001	2,3	7798	5	Global Role of Cities	4	participation coefficient	P_i=1-sum_s (kappa_is/k_i)^2	k_i>0; partition; finite-community maximum <=1-1/N_M	source-defined metric; earlier refs pending
+MX011	ANS-AV004	1,5	5	5	3 Reception Probability Formulation	4	geometric PMF	P(X=i)=p*(1-p)^(i-1)	independent constant-p trials; i>=1; 0<p<=1; tail deviations reported	explicit application of standard distribution
+MX012	ANS-AV004	2,5	8-9	8-9	4.1 Sensor Coverage Filtering	7	circularity	C=4*pi*Area/Perimeter^2	planar nondegenerate hull; dimensionless; isoperimetric inequality cited [22]	derived relationship; original ancestry pending
+MX013	ANS-AV004	5	11	11	4.3 Regression and Model Comparison	11	coefficient regression	a_i=a_iT*traffic+a_iA*airport+a_i0	proxy covariates; 12 fitted parameters; no causal claim	adaptation of Killat model
+MX014	ANS-S004	1,5	19-20	21-22	1.5 ADS-B	none	broadcast versus interrogation	not applicable	book explicitly restricts ADS-B scope to Mode S extended squitter	secondary instructional synthesis
+MX015	ANS-S004	1,5	81	83	9 Uncertainties in ADS-B	none	uncertainty chapter	not yet transcribed	TOC locator only; body review pending	secondary instructional synthesis
