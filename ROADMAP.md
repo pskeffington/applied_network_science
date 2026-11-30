@@ -63,10 +63,12 @@ The sector-attributed notation is an original teaching convention, not an ICAO s
 | CG-02 | Sparse aggregation | Dense comparison over all four-vertex partitions | REVIEW (local pass recorded) |
 | CG-03 | Classification and permutation invariance | Exhaustive role oracle and relabeling comparisons; weighted fixtures; exact tested Git blob | REVIEW (local 5/5 tests passed, CG-03.md) |
 | CG-04 | Reachability-preserving abstraction | Exact comparison with original graph reachability; distinguish sector-existential and endpoint reachability | READY |
-| CG-05 | Automated geometric node rendering | Six roles plus independent processing marker, visual and legend checks | NOT STARTED |
+| CG-05 | Automated geometric node rendering | Six roles plus independent processing marker, visual and legend checks | IN PROGRESS (CG-05.1 degree-adaptive prototype: 5/5 local tests; full renderer pending) |
 | CG-06 | Hierarchical layout optimization | Reproducible crossing/bend objective and baseline comparison | NOT STARTED |
 | CG-07 | Scaling benchmarks | Seeded synthetic graphs, measured time/memory and environment | NOT STARTED |
 | CG-08 | Aviation teaching cases | Synthetic or permitted aggregate data, clear edge semantics and uncertainty | NOT STARTED |
 | CG-09 | Textbook integration | Original derivations, exercises, solutions and independent mathematical review | NOT STARTED |
 
 CG-03 evidence: laboratories/communication_graphs/CG-03.md and test_invariance.py. Sector taxonomy is a substantive modeling choice; changing partition membership is not a relabeling. CG-04 is the next independent mathematical pass. Preserve the graph quotient counterexample from CG-01. No operational flight or communications use.
+
+CG-05.1 degree-adaptive prototype: see laboratories/communication_graphs/CG-05.1.md for exact tested blobs, 245760 vertex-profile comparisons, spacing threshold and rational sector perimeter encoding. CG-05.2 graph-wide rendering and metrics remain pending. CG-04 remains READY and is not implied complete by geometry validation.
