@@ -30,15 +30,20 @@ def contains(p,poly,margin=0):
                for a,b in zip(poly,poly[1:]+poly[:1]))
 
 
-def build(desc, centers=None):
+def build(desc, centers=None, radii=None):
     groups=sorted(desc['nodes'],key=repr)
     nodes={}; markers={}; owner={}
+    ids_all={v for n in desc['nodes'].values() for v in n['retained_ports']}
+    radii=dict.fromkeys(ids_all,MARKER) if radii is None else dict(radii)
+    if set(radii)!=ids_all or any(not isfinite(r) or r<=0 for r in radii.values()):
+        raise ValueError('invalid marker radii')
     # A conservative bounding radius includes the perimeter sector ring.
     for g in groups:
         n=desc['nodes'][g]; ids=n['retained_ports']; d=n['external_degree']; count=len(ids)
         cols=max(1,ceil(sqrt(count))); rows=max(1,ceil(count/cols))
-        offsets=[((i%cols-(cols-1)/2)*44,(i//cols-(rows-1)/2)*44) for i in range(count)]
-        need=max((hypot(*p) for p in offsets),default=0)+MARKER+18
+        pitch=max(44,2*max((radii[v] for v in ids),default=MARKER)+18)
+        offsets=[((i%cols-(cols-1)/2)*pitch,(i//cols-(rows-1)/2)*pitch) for i in range(count)]
+        need=max((hypot(*p)+radii[v] for p,v in zip(offsets,ids)),default=MARKER)+18
         polygon=n['shape']=='polygon' and d>=3
         r=max(48,need/(cos(pi/d) if polygon else 1))
         nodes[g]=dict(radius=r,envelope=r+12,offsets=offsets,polygon=polygon,degree=d,
@@ -64,10 +69,10 @@ def build(desc, centers=None):
         if pair in paths or u==v or owner[u]!=e['source_group'] or owner[v]!=e['target_group']:
             raise ValueError('invalid arc')
         gu,gv=owner[u],owner[v]; a,b=markers[u],markers[v]
-        obstacles=[(p,MARKER) for k,p in markers.items() if k not in pair]
+        obstacles=[(p,radii[k]) for k,p in markers.items() if k not in pair]
         obstacles += [(n['center'],n['envelope']) for g,n in nodes.items() if g not in (gu,gv)]
         # Include endpoint markers as obstacles except on their incident segment.
-        obstacles += [(a,MARKER),(b,MARKER)]
+        obstacles += [(a,radii[u]),(b,radii[v])]
         internal=gu==gv; shape=nodes[gu]
         def inside(p):
             if not internal: return True
@@ -101,15 +106,16 @@ def build(desc, centers=None):
         ix=[1]
         while ix[-1]!=0: ix.append(prev[ix[-1]])
         p=[points[i] for i in reversed(ix)]
-        def clip(a,b):
+        def clip(a,b,r):
             length=norm(a,b)
-            return tuple(x+(y-x)*MARKER/length for x,y in zip(a,b))
-        p[0]=clip(a,p[1]); p[-1]=clip(b,p[-2] if len(p)>2 else a)
+            return tuple(x+(y-x)*r/length for x,y in zip(a,b))
+        p[0]=clip(a,p[1],radii[u]); p[-1]=clip(b,p[-2] if len(p)>2 else a,radii[v])
         paths[pair]=dict(points=tuple(p),derived=e['derived'],cost=e['cost'],witness=e['witness'])
     return nodes,markers,owner,paths
 
 
-def svg(nodes,markers,owner,paths,sector_order=()):
+def svg(nodes,markers,owner,paths,sector_order=(),radii=None):
+    radii=dict.fromkeys(markers,MARKER) if radii is None else radii
     if not nodes: return '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"/>\n'
     xs=[n['center'][0]+s*n['envelope'] for n in nodes.values() for s in (-1,1)]
     ys=[n['center'][1]+s*n['envelope'] for n in nodes.values() for s in (-1,1)]
@@ -156,7 +162,7 @@ def svg(nodes,markers,owner,paths,sector_order=()):
         out.append('<polygon points="'+' '.join(f'{x:.4f},{y:.4f}' for x,y in arrow)+f'" fill="{color}"/>')
         a,b=max(zip(p,p[1:]),key=lambda s:norm(*s)); length=norm(a,b); text((a[0]+b[0])/2+12*(b[1]-a[1])/length,(a[1]+b[1])/2-12*(b[0]-a[0])/length+4,e['cost'],11,color)
     for v,(x,y) in markers.items():
-        out.append(f'<circle cx="{x}" cy="{y}" r="{MARKER}" fill="#27485f" stroke="white" stroke-width="1.5"/>'); text(x,y+4,v,10,'white')
+        out.append(f'<circle cx="{x}" cy="{y}" r="{radii[v]}" fill="#27485f" stroke="white" stroke-width="1.5"/>'); text(x,y+4,v,10,'white')
     missing=[g for g,l in labels.items() if l is None]
     for i,g in enumerate(missing):
         n=nodes[g]; text(left+width/2,top+height-60-22*(len(missing)-i),str(g)+' | d='+str(n['degree'])+' | n='+str(n['member_count']),11)
