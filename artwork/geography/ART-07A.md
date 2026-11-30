@@ -1,0 +1,3 @@
+# ART-07A — Geographic source acquisition
+
+2026-11-30: attempted retrieval of https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_5m.zip; execution environment returned DNS resolution failure. No archive or geometry was obtained. Preserve existing regional marker and draft; do not invent a state outline. On a connected local workstation download the archive, install geopandas, shapely and pyproj, then execute `python artwork/scripts/geography.py /path/to/cb_2024_us_state_5m.zip`. The revised generator records source SHA-256, dependency versions, projection and anchor validation in geography/build-evidence.json. Inspect the two generated SVGs before strict composition. No runtime acceptance claimed.

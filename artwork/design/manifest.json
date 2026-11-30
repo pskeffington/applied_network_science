@@ -18,7 +18,7 @@
     },
     {
       "id": "04_california",
-      "status": "generator implemented; source import and render pending"
+      "status": "blocked: Census archive unavailable in execution environment; provenance reporting added"
     },
     {
       "id": "05_analytics",
@@ -30,7 +30,7 @@
     },
     {
       "id": "07_annotations",
-      "status": "generator implemented; source import and render pending"
+      "status": "blocked: Census archive unavailable in execution environment; provenance reporting added"
     },
     {
       "id": "08_typography",
