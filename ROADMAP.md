@@ -102,8 +102,8 @@ Primary integration initiative: research/RSNR-research-program.md. Established R
 |---|---|---|
 | RSNR-01 | Formal integrated model, invariant and provenance contract | REVIEW |
 | RSNR-02 | Independent cluster reduction and exact minimum-cost merge | REVIEW; 3/3 local tests passed, 29,160 exhaustive cases |
-| RSNR-03 | Immutable archive, stable evidence IDs, serialization and reconstruction | READY |
-| RSNR-04 | Multilevel query and selective expansion | NOT STARTED |
+| RSNR-03 | Immutable archive, stable evidence IDs, serialization and reconstruction | IN PROGRESS; synthetic archive tests 3/3; access-control and durability pending |
+| RSNR-04 | Multilevel query and selective expansion | READY for synthetic fixtures only |
 | RSNR-05 | Degree-adaptive sector glyph semantics and routing | NOT STARTED |
 | RSNR-06 | Comparative correctness, workload and task benchmarks | NOT STARTED |
 | RSNR-07 | Full-text novelty and competing-method audit | NOT STARTED |
@@ -112,3 +112,5 @@ Primary integration initiative: research/RSNR-research-program.md. Established R
 RSNR-02 implements the ready RED-06.1 separator proof as the first integration experiment. Preserve RED-05.3 approximation/benchmark and CG-06 routing gates; none is superseded by this contract. Arch Notebook remains unmodified. Author and independent reviewer acceptance pending.
 
 RSNR-02 / RED-06.1: exact boundary shortcut support/cost equality and original record witness integrity tested; see laboratories/communication_graphs/RSNR-02.md. RSNR-03 is next; complete archive recovery and persistent DAG integration remain untested. No speedup or empirical aviation claim.
+
+RSNR-03: canonical snapshot and serialized witness DAG prototype tested on 500 seeded cases and six corruption classes; see laboratories/communication_graphs/RSNR-03.md. Actual immutable storage, access controls, completeness-on-load and cross-process durability remain open. RSNR-04 synthetic multilevel query work may proceed; real-record integration blocked until access and integrity gates pass.
