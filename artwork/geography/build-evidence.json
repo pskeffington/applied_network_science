@@ -1,0 +1,14 @@
+{
+  "source": "cb_2024_us_state_5m.zip",
+  "sha256": "c9db0e395c11a1f94a8017fde4f4c7cbee1dca6eb37ba8f1ccaab927df70885f",
+  "projection": "EPSG:3310",
+  "valid": true,
+  "polygons": 11,
+  "anchor_inside_state": true,
+  "anchor_svg": [
+    313.8350140762028,
+    1301.8047729639393
+  ],
+  "anchor_precision": "regional",
+  "scale": 0.000766119385867977
+}
