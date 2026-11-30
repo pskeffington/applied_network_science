@@ -43,9 +43,9 @@ Keep physical movement, communication, navigation, surveillance, sensor observat
 | Pass | Deliverable | Dependency | Acceptance | Status |
 |---|---|---|---|---|
 | ANS-R01 | ROADMAP.md sector register and instructional crosswalk | user direction | 20 unique IDs, all five stages represented, explicit data boundaries | REVIEW |
-| ANS-R02 | research/migration-manifest.tsv and imported legacy research/cover | source access | byte/hash verification, original intact, old-to-new chapter ID mapping | BLOCKED: prior cover hash mismatch; text transfer unconfirmed |
-| ANS-R03 | research/sector-sources.tsv | R01 | authoritative standard/source version, license, citation locator and status per sector; no guessed fields | READY |
-| ANS-R04 | book/outline.md and book/chapter-template.tex | R01, R03 | objectives, definitions, proofs, worked example, exercises, citations per stage | NOT STARTED |
+| ANS-R02 | research/migration-manifest.tsv and imported legacy research/cover | source access | byte/hash verification, original intact, old-to-new chapter ID mapping | BLOCKED: cover present; legacy text transfer unconfirmed |
+| ANS-R03 | research/sector-sources.tsv and historical-mathematics.tsv | R01 | authoritative standard/source version, license, citation locator and status per sector; no guessed fields | IN PROGRESS (42 bibliographic records; full-text and edition review pending) |
+| ANS-R04 | book/outline.md, model-alignment.tsv, Chapters 1–2 and chapter-template.tex | R01, R03 | objectives, definitions, proofs, worked example, exercises, citations per stage | IN PROGRESS (two draft chapters and 20-sector model alignment committed; template and review pending) |
 | ANS-R05 | laboratories/flight_routes and laboratories/adsb | R03,R04 | deterministic synthetic fixtures, hand-calculated expected values, executable tests, data manifest | NOT STARTED |
 | ANS-R06 | laboratories/acars and laboratories/sdr | R05 | fictional or authorized data, directed graph and deduplication checks, no private payloads | NOT STARTED |
 | ANS-R07 | book/chapters and figures | R04–R06 | mathematical reviewer checks each derivation, figure and exercise answer | NOT STARTED |
@@ -62,13 +62,15 @@ The sector-attributed notation is an original teaching convention, not an ICAO s
 | CG-01 | Role classification and quotient identity | Existing test and proof record | REVIEW (local pass recorded) |
 | CG-02 | Sparse aggregation | Dense comparison over all four-vertex partitions | REVIEW (local pass recorded) |
 | CG-03 | Classification and permutation invariance | Exhaustive role oracle and relabeling comparisons; weighted fixtures; exact tested Git blob | REVIEW (local 5/5 tests passed, CG-03.md) |
-| CG-04 | Reachability-preserving abstraction | Exact comparison with original graph reachability; distinguish sector-existential and endpoint reachability | READY |
+| CG-04 | Reachability-preserving abstraction | Exact comparison with original graph reachability; distinguish sector-existential and endpoint reachability | REVIEW (5/5 local tests passed; exact tested blobs; independent review pending) |
 | CG-05 | Automated geometric node rendering | Six roles plus independent processing marker, visual and legend checks | IN PROGRESS (CG-05.1 degree-adaptive prototype: 5/5 local tests; full renderer pending) |
 | CG-06 | Hierarchical layout optimization | Reproducible crossing/bend objective and baseline comparison | NOT STARTED |
 | CG-07 | Scaling benchmarks | Seeded synthetic graphs, measured time/memory and environment | NOT STARTED |
 | CG-08 | Aviation teaching cases | Synthetic or permitted aggregate data, clear edge semantics and uncertainty | NOT STARTED |
 | CG-09 | Textbook integration | Original derivations, exercises, solutions and independent mathematical review | NOT STARTED |
 
-CG-03 evidence: laboratories/communication_graphs/CG-03.md and test_invariance.py. Sector taxonomy is a substantive modeling choice; changing partition membership is not a relabeling. CG-04 is the next independent mathematical pass. Preserve the graph quotient counterexample from CG-01. No operational flight or communications use.
+CG-03 evidence: laboratories/communication_graphs/CG-03.md and test_invariance.py. Sector taxonomy is a substantive modeling choice; changing partition membership is not a relabeling. CG-04 was the next independent mathematical pass after CG-03. Preserve the graph quotient counterexample from CG-01. No operational flight or communications use.
 
-CG-05.1 degree-adaptive prototype: see laboratories/communication_graphs/CG-05.1.md for exact tested blobs, 245760 vertex-profile comparisons, spacing threshold and rational sector perimeter encoding. CG-05.2 graph-wide rendering and metrics remain pending. CG-04 remains READY and is not implied complete by geometry validation.
+CG-05.1 degree-adaptive prototype: see laboratories/communication_graphs/CG-05.1.md for exact tested blobs, 245760 vertex-profile comparisons, spacing threshold and rational sector perimeter encoding. CG-05.2 graph-wide rendering and metrics remain pending. CG-04 was subsequently executed independently; geometry validation alone did not satisfy its gate.
+
+CG-04 evidence: laboratories/communication_graphs/CG-04.md; implementation and test blobs hash-matched to local execution. Chapter 2 integrates proofs and examples. book/model-alignment.tsv maps all 20 sector IDs; source references checked for existence, not full claim/locator validity. CG-05.2 is the next ready renderer subpass; CG-06 and CG-07 follow. No independent review, GitHub CI, print-ready compilation or empirical aviation validation yet.
