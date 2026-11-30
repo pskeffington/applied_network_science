@@ -1,0 +1,130 @@
+{
+  "synthetic": true,
+  "nodes": [
+    {
+      "id": 0,
+      "x": 1230,
+      "y": 350,
+      "community": 0,
+      "strength": 6
+    },
+    {
+      "id": 1,
+      "x": 1320,
+      "y": 310,
+      "community": 0,
+      "strength": 4
+    },
+    {
+      "id": 2,
+      "x": 1400,
+      "y": 395,
+      "community": 0,
+      "strength": 6
+    },
+    {
+      "id": 3,
+      "x": 1300,
+      "y": 470,
+      "community": 0,
+      "strength": 5
+    },
+    {
+      "id": 4,
+      "x": 1490,
+      "y": 365,
+      "community": 1,
+      "strength": 7
+    },
+    {
+      "id": 5,
+      "x": 1580,
+      "y": 315,
+      "community": 1,
+      "strength": 5
+    },
+    {
+      "id": 6,
+      "x": 1650,
+      "y": 420,
+      "community": 1,
+      "strength": 7
+    },
+    {
+      "id": 7,
+      "x": 1550,
+      "y": 485,
+      "community": 1,
+      "strength": 4
+    }
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 1,
+      "weight": 2
+    },
+    {
+      "source": 0,
+      "target": 2,
+      "weight": 1
+    },
+    {
+      "source": 0,
+      "target": 3,
+      "weight": 3
+    },
+    {
+      "source": 1,
+      "target": 2,
+      "weight": 2
+    },
+    {
+      "source": 2,
+      "target": 3,
+      "weight": 2
+    },
+    {
+      "source": 2,
+      "target": 4,
+      "weight": 1
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "weight": 3
+    },
+    {
+      "source": 4,
+      "target": 6,
+      "weight": 2
+    },
+    {
+      "source": 4,
+      "target": 7,
+      "weight": 1
+    },
+    {
+      "source": 5,
+      "target": 6,
+      "weight": 2
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "weight": 3
+    }
+  ],
+  "reception": {
+    "p": 0.65,
+    "bars": [
+      0.65,
+      0.22749999999999998,
+      0.07962499999999999,
+      0.027868749999999994,
+      0.009754062499999999,
+      0.003413921874999999
+    ],
+    "omittedTail": 0.0018382656249999994
+  }
+}
