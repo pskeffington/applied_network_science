@@ -20,17 +20,18 @@ def conflicts(markers, paths, gap):
             for (a,p),(b,q) in combinations(items,2) if norm(p,q)<gap-EPS]
 
 
-def safe(nodes, markers, owner, pair, points):
+def safe(nodes, markers, owner, pair, points, radii=None):
+    radii=dict.fromkeys(markers,MARKER) if radii is None else radii
     u,v = pair
     for k,a,b in ((u,points[0],points[1]),(v,points[-1],points[-2])):
         c=markers[k]
-        if abs(norm(a,c)-MARKER)>EPS or sum((x-y)*(z-x) for x,y,z in zip(a,c,b))<=EPS:
+        if abs(norm(a,c)-radii[k])>EPS or sum((x-y)*(z-x) for x,y,z in zip(a,c,b))<=EPS:
             return False
     for i,(a,b) in enumerate(zip(points,points[1:])):
         if norm(a,b)<=EPS: return False
         for k,c in markers.items():
             if (k==u and i==0) or (k==v and i==len(points)-2): continue
-            if segment_distance(c,a,b)<MARKER+CLEARANCE-EPS: return False
+            if segment_distance(c,a,b)<radii[k]+CLEARANCE-EPS: return False
         for g,n in nodes.items():
             if g not in (owner[u],owner[v]) and segment_distance(n['center'],a,b)<n['envelope']+CLEARANCE-EPS: return False
     if owner[u]==owner[v]:
@@ -39,11 +40,12 @@ def safe(nodes, markers, owner, pair, points):
     return True
 
 
-def allocate(nodes, markers, owner, paths, gap=8.0):
+def allocate(nodes, markers, owner, paths, gap=8.0, radii=None):
+    radii=dict.fromkeys(markers,MARKER) if radii is None else radii
     limit=capacity(MARKER,gap)
     out={k:dict(e) for k,e in paths.items()}
     counts={v:sum(v in k for k in paths) for v in markers}
-    impossible=tuple(v for v in sorted(counts) if counts[v]>limit)
+    impossible=tuple(v for v in sorted(counts) if counts[v]>capacity(radii[v],gap))
     def score():
         c=conflicts(markers,out,gap)
         return len(c),sum(gap-d for _,_,_,d in c)
@@ -61,18 +63,18 @@ def allocate(nodes, markers, owner, paths, gap=8.0):
                 c=markers[v]; angle=atan2(p[0][1]-c[1],p[0][0]-c[0])
                 for degrees in (10,-10,20,-20,30,-30,40,-40,50,-50,60,-60,75,-75,90,-90):
                     t=angle+degrees*pi/180
-                    for reach in (22,30,40):
-                        a=(c[0]+MARKER*cos(t),c[1]+MARKER*sin(t))
+                    for reach in (radii[v]+9,radii[v]+17,radii[v]+27):
+                        a=(c[0]+radii[v]*cos(t),c[1]+radii[v]*sin(t))
                         b=(c[0]+reach*cos(t),c[1]+reach*sin(t))
                         q=(a,b)+p[1:]; q=q if k[0]==v else q[::-1]
-                        if not safe(nodes,markers,owner,k,q): continue
+                        if not safe(nodes,markers,owner,k,q,radii): continue
                         if reverse in out and pairgap(q,out[reverse]['points'])<gap-EPS: continue
                         out[k]['points']=q; s=score(); out[k]['points']=old
                         if s<best: best=s; choice=k,q
             if choice:
                 k,q=choice; out[k]['points']=q
         if score()>=start: break
-    return out,dict(capacity=limit,infeasible=impossible,conflicts=tuple(conflicts(markers,out,gap)))
+    return out,dict(capacity=limit,capacities={v:capacity(radii[v],gap) for v in markers},infeasible=impossible,conflicts=tuple(conflicts(markers,out,gap)))
 
 
 def render(desc, centers=None, sector_order=(), gap=8.0):
