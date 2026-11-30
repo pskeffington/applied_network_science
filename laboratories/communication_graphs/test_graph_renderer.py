@@ -80,6 +80,5 @@ class RendererTests(unittest.TestCase):
         with self.assertRaises(ValueError): render({i:i for i in range(6)},[],{i:(i*200,0) for i in range(6)})
         self.assertEqual(build({},[],{},mode='adaptive'),({},{},{},0))
 
-
 if __name__=='__main__':
     unittest.main(verbosity=2)
