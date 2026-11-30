@@ -94,3 +94,19 @@ RED-05 structural evidence: laboratories/communication_graphs/RED-05.md; minimum
 RED-05.2: exact two-pass subset-state DP implemented and tested (65,536 exhaustive graph/retention cases plus 100 seeded graphs; 3/3 tests). See laboratories/communication_graphs/RED-05.2.md. RED-05.3 READY: adversarial heuristic gaps, approximation bounds and measured time/memory. Witness-storage optimization remains separate; independent review pending.
 
 RED-05.3 literature alignment: 15 records H025–H039 added; identity/abstract review only, exact locators pending. See laboratories/communication_graphs/RED-05.3-literature.md. RED-06.1 separator composition proof drafted; computational gate READY. RED-05.3 adversarial search, approximation guarantees and measured resource benchmarks remain open. Published treewidth/minimum-fill bounds must not be assigned to the custom peak/work objective without proof.
+
+## RSNR integrated research workstream
+Primary integration initiative: research/RSNR-research-program.md. Established RED and CG algorithms remain foundations; no novelty claim or independent acceptance.
+
+| Pass | Acceptance gate | Status |
+|---|---|---|
+| RSNR-01 | Formal integrated model, invariant and provenance contract | REVIEW |
+| RSNR-02 | Independent cluster reduction and exact minimum-cost merge | READY |
+| RSNR-03 | Immutable archive, stable evidence IDs, serialization and reconstruction | NOT STARTED |
+| RSNR-04 | Multilevel query and selective expansion | NOT STARTED |
+| RSNR-05 | Degree-adaptive sector glyph semantics and routing | NOT STARTED |
+| RSNR-06 | Comparative correctness, workload and task benchmarks | NOT STARTED |
+| RSNR-07 | Full-text novelty and competing-method audit | NOT STARTED |
+| RSNR-08 | Aviation textbook and Arch Notebook integration | NOT STARTED |
+
+RSNR-02 implements the ready RED-06.1 separator proof as the first integration experiment. Preserve RED-05.3 approximation/benchmark and CG-06 routing gates; none is superseded by this contract. Arch Notebook remains unmodified. Author and independent reviewer acceptance pending.
