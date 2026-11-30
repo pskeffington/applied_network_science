@@ -1,0 +1,21 @@
+# RSNR-05.12 — Vector overlap measurement and guarded reduction
+
+Status: REVIEW for measured shared-trunk and mixed-hub fixtures; RSNR-05 remains IN PROGRESS.
+
+## Method
+Treat shared centerlines, near-parallel overlap, proper segment intersections and incident port spacing as separate metrics. For each distinct pair of directed paths, compare all pairs of nondegenerate segments. For segments AB and CD, project CD onto the axis of AB; intersect the projected interval with AB and the interval in which perpendicular distance to the AB line is <= width. Take the smaller of the two directional projected lengths as a symmetric proxy. Near-parallel threshold is 10 degrees in either orientation, width 3 drawing units. Exact-sharing proxy uses 1e-7 units and 1e-7 radians; it is numerical, not exact symbolic collinearity. Sum across segment pairs (not union length; potentially counts the same region multiple times). Count strict proper segment intersections including incident edge pairs, not tangencies, shared endpoints, collinear intersections or unique intersection sites. Total length is polyline length.
+
+Opt-in vector_overlap.render wraps variable_render.render. For each edge participating in measured overlap or an attachment conflict, test ten signed midpoint-offset candidates (12, 24, 40, 60, 90 units each direction). Clip at individual marker radii. Enforce existing route safety and reciprocal separation; do not alter arc keys, cost, witness or derived flag. Accept only nonincreasing conflict count, shared overlap, near overlap and crossing count (overlap scores rounded to six decimals) and strict lexicographic improvement; length is last tie-breaker. At most two sweeps. This is local search, not joint angular optimization, radius inflation, complete routing or a global optimum. Candidate overlap width/angle are fixed in audit. Current implementation expects valid baseline geometry.
+
+## Executed evidence
+Local /mnt/data/rsnr0512: python -m unittest -v test_vector_overlap, 3 methods in 3.011 s, OK. Combined python -m unittest -v test_variable_render.Tests test_vector_overlap.Tests, 5 methods in 5.247 s, OK. Previous full 19-method suite not rerun this pass. Verified copied baseline source blobs against Git for polygon_render, render_pipeline, port_spacing, variable_render and test_variable_render.
+
+- Geometry unit checks: reversed collinear partial overlap, parallel offset within/outside threshold, perpendicular crossing, shared endpoint, symmetry.
+- Controlled shared-trunk fixture: 87 units exactly coincident, one port conflict, zero proper crossings; after optimization zero overlap, zero port conflicts, zero crossings. Cost/witness/derived metadata unchanged. Total length 381.238076 -> 381.787672.
+- RSNR-05.11 mixed hubs: 21 arcs, 11 retained vertices, 121/121 independent Floyd-Warshall distance comparisons, per-arc cost/witness/derived checks, all final routes pass safety; minimum unrelated-envelope clearance 5.000 (required 4). Shared proxy 0 -> 0; near-parallel proxy 157.367185 -> 147.776633 (-6.09%); involved arcs 9 -> 7; proper segment intersections including incident arcs 67 -> 67; port conflicts 4 -> 4; route length 6385.179390 -> 6385.710501. No unresolved reciprocal pair reported by baseline; changed reciprocal candidates required full separation. Recomputed SVG rasterized with CairoSVG and visually inspected. Font-bounds audit 45 text items, one pair overlap involving cost labels, zero clipped. Dense hub congestion remains visually unacceptable.
+
+Local git hash-object matched fetched commits:
+- vector_overlap.py fe6c5bc27eb259203b75d91c1636e481a4c3715e (0dde3e7127f11bdee17d09652532370354c7bd31)
+- test_vector_overlap.py da50bdef4f0d0ae3de24ba8b66ff30aa11440e18 (ffeb3ac4571c89b509e4640dba41aa92d51358d6)
+
+Next RSNR-05.13: move from sequential edge edits to joint assignment of attachment bearings and lane corridors, compare relaxed crossing/length trade-offs against strict baseline; consider bounded radius inflation, route bundling only with explicit preserved edge identities, edge-label placement, and dense randomized stress. No claim of arbitrary-graph visual acceptance; independent review, layout stability, real-record gates and RSNR-06 remain open. No Arch Notebook changes.
