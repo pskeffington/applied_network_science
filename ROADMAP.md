@@ -90,3 +90,5 @@ Preserve CG-06 as a separate visualization workstream. Independent proof review 
 RED-04: see laboratories/communication_graphs/RED-04.md. In-memory multilevel provenance tested; cross-process serialization and external IDs pending. Greedy joint optimum counterexample recorded; peak-only optimality remains unresolved.
 
 RED-05 structural evidence: laboratories/communication_graphs/RED-05.md; minimum candidate relaxations matched joint optimum in 245/300 cases. RED-05.2: exact subset-state optimization and adversarial testing; resource benchmarks pending.
+
+RED-05.2: exact two-pass subset-state DP implemented and tested (65,536 exhaustive graph/retention cases plus 100 seeded graphs; 3/3 tests). See laboratories/communication_graphs/RED-05.2.md. RED-05.3 READY: adversarial heuristic gaps, approximation bounds and measured time/memory. Witness-storage optimization remains separate; independent review pending.
