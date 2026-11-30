@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2700" viewBox="0 0 1800 2700">
+<title>Stylized Sacramento Valley and Sierra Nevada landscape</title>
+<desc>Original illustrative landscape, not a measured elevation model or real viewpoint.</desc>
+<defs>
+<linearGradient id="far" x2="0%" y2="100%"><stop stop-color="#8b9cae"/><stop offset="1" stop-color="#4d687d"/></linearGradient>
+<linearGradient id="valley" x2="0%" y2="100%"><stop stop-color="#9c9475"/><stop offset="1" stop-color="#465747"/></linearGradient>
+<linearGradient id="near" x2="0%" y2="100%"><stop stop-color="#394d53"/><stop offset="1" stop-color="#071e30"/></linearGradient>
+<clipPath id="fieldclip"><path d="M0 1730 Q900 1580 1800 1720 L1800 2300 L0 2300Z"/></clipPath>
+<pattern id="fields" width="150" height="100" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.13 .65 .55 0 0)"><rect width="150" height="100" fill="#64705a"/><path d="M4 4H65V44H4Z M70 4H145V44H70Z M4 49H93V95H4Z" fill="#92936c" opacity=".7"/><path d="M98 49H145V95H98Z" fill="#b0a276" opacity=".6"/><path d="M0 47H150 M67 0V47 M96 47V100" stroke="#c4b890" stroke-width="2" opacity=".45"/></pattern>
+</defs>
+<g id="distant-sierra">
+<path d="M0 1680 L105 1600 190 1635 300 1510 373 1550 485 1460 560 1530 635 1480 710 1560 810 1415 872 1470 920 1400 1010 1480 1090 1375 1165 1470 1240 1390 1320 1490 1410 1440 1500 1520 1610 1450 1710 1515 1800 1470V1940H0Z" fill="url(#far)"/>
+<path d="M775 1470L810 1415 872 1470 842 1460 810 1440Z M1060 1420L1090 1375 1165 1470 1100 1420 1080 1440Z M1210 1430L1240 1390 1320 1490 1250 1430Z" fill="#e4e4da" opacity=".65"/>
+<path d="M0 1720Q260 1640 480 1690T900 1615T1350 1670T1800 1580V2050H0Z" fill="#536f7d" opacity=".8"/>
+</g>
+<g id="valley-floor"><path d="M0 1730Q900 1580 1800 1720V2370H0Z" fill="url(#valley)"/><rect y="1630" width="1800" height="730" fill="url(#fields)" clip-path="url(#fieldclip)" opacity=".66"/><path d="M970 1685 C850 1750 1170 1765 1020 1840 S770 1900 945 1970 S1250 2070 1030 2140 S730 2210 900 2290" fill="none" stroke="#c4d2c9" stroke-width="15" opacity=".65"/></g>
+<g id="foothills"><path d="M0 2200Q160 2090 330 2160T620 2190Q800 2280 980 2140T1320 2070Q1520 1960 1800 2050V2700H0Z" fill="#435d5d"/><path d="M0 2350Q180 2200 370 2300T760 2380Q930 2260 1160 2360T1800 2180V2700H0Z" fill="url(#near)"/><path d="M0 2500Q280 2390 510 2500T970 2520T1440 2420T1800 2470V2700H0Z" fill="#071e30" opacity=".65"/></g>
+</svg>

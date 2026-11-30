@@ -6,7 +6,7 @@
   "layers": [
     {
       "id": "01_terrain",
-      "status": "pending"
+      "status": "stylized vector landscape draft; geographic and visual review pending"
     },
     {
       "id": "02_atmosphere",
@@ -37,5 +37,15 @@
       "status": "draft"
     }
   ],
-  "reference": "Signals Over California.png"
+  "reference": "Signals Over California.png",
+  "composition_order": [
+    "02_atmosphere",
+    "01_terrain",
+    "03_u2",
+    "04_california",
+    "05_analytics",
+    "06_network",
+    "07_annotations",
+    "08_typography"
+  ]
 }
