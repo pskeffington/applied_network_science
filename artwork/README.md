@@ -1,0 +1,5 @@
+# Cover artwork
+
+Editable SVG layers, 1800 × 2700 design units (2:3). The root PNG is a visual reference, not a master. Source history: https://www.beale.af.mil/Information/Fact-Sheets/Display/Article/279933/beales-history-past-to-present/ and https://www.beale.af.mil/Information/Fact-Sheets/Display/Article/279932/9th-reconnaissance-wing/. U-2 assignment July 1, 1976; first arrival July 12, 1976. U-2S proportions: https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104560/u-2stu-2s/ (105 ft span, 63 ft length). Geographic source: https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html. Beale is east of Marysville: https://www.airnav.com/airport/BAB. Use public city-scale geography only, no operational details. Network links are synthetic. No specific flight or airframe is depicted.
+
+Pass 01: atmosphere and typography drafts. Pass 02: import Census state boundary, project map and annotation together, check placement against source. Pass 03: original aircraft silhouette with published proportions; review against official photos. Pass 04: terrain and synthetic graph. Pass 05: composite and visual QA. No print acceptance yet.

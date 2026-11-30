@@ -1,0 +1,41 @@
+{
+  "canvas": {
+    "width": 1800,
+    "height": 2700
+  },
+  "layers": [
+    {
+      "id": "01_terrain",
+      "status": "pending"
+    },
+    {
+      "id": "02_atmosphere",
+      "status": "draft"
+    },
+    {
+      "id": "03_u2",
+      "status": "pending"
+    },
+    {
+      "id": "04_california",
+      "status": "pending"
+    },
+    {
+      "id": "05_analytics",
+      "status": "pending"
+    },
+    {
+      "id": "06_network",
+      "status": "pending"
+    },
+    {
+      "id": "07_annotations",
+      "status": "pending"
+    },
+    {
+      "id": "08_typography",
+      "status": "draft"
+    }
+  ],
+  "reference": "Signals Over California.png"
+}
