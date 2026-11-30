@@ -76,3 +76,13 @@ CG-05.1 degree-adaptive prototype: see laboratories/communication_graphs/CG-05.1
 CG-04 evidence: laboratories/communication_graphs/CG-04.md; implementation and test blobs hash-matched to local execution. Chapter 2 integrates proofs and examples. book/model-alignment.tsv maps all 20 sector IDs; source references checked for existence, not full claim/locator validity. CG-05.2 fixed-center comparison recorded; CG-06 is the next ready pass, followed by CG-07. No independent review, GitHub CI, print-ready compilation or empirical aviation validation yet.
 
 CG-05.2 evidence: laboratories/communication_graphs/CG-05.2.md. All five local test methods passed; exact implementation/test blobs verified. Nine vertices, ten distinct edges, three crossings in both representations. Adaptive spacing improves, but four wrong-side port approaches and one unrelated-node envelope intersection remain. Chapter 2 section 2.8.1 records the geometric constraint and teaching exercise. Do not treat the prototype as an accepted routing solution.
+
+## Weighted reduction research
+| Pass | Gate | Status |
+|---|---|---|
+| RED-02 | Retained endpoint distance preservation | REVIEW; local tests recorded |
+| RED-03 | Nested reduction equality and single-call witness integrity | REVIEW; 3/3 local tests, RED-03.md |
+| RED-04 | Persistent witness DAG and ordering optimality comparison | READY |
+| RED-05 | Approximation bounds and measured scaling | NOT STARTED |
+
+Preserve CG-06 as a separate visualization workstream. Independent proof review remains pending.
