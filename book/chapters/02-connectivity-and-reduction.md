@@ -1,0 +1,53 @@
+# Chapter 2 — Connectivity, graph reduction and aviation network models
+
+Draft for independent mathematical review. Prerequisite: Chapter 1. The results below concern finite static directed graphs, not physical availability, scheduled feasibility or operational flight guidance.
+
+## 2.1 Learning objectives
+Distinguish walks and reachability from temporal feasibility; construct connected and strongly connected components; prove the reachability invariant of component contraction; distinguish aggregate weight from connectivity; derive boundary-state reduction; select a representation by its estimand; execute and interpret an independent computational oracle.
+
+## 2.2 Reachability and components
+Write u ->* v when a directed walk connects u to v, including the length-zero walk. Reachability is reflexive and transitive, not necessarily symmetric. A directed walk can be shortened to a path by removing cycles. Weak connectedness ignores edge direction. Strong connectedness requires u ->* v and v ->* u. Mutual reachability is an equivalence relation: reflexivity follows from the empty walk, symmetry from the two directions, and transitivity from concatenation in each direction. Its equivalence classes are strongly connected components (SCCs). Depth-first search (DFS) and breadth-first search (BFS) each determine the vertices reachable from a selected source in O(n+m) time with adjacency lists, marking visited vertices. DFS uses a stack and BFS a queue; BFS additionally finds minimum hop count in an unweighted graph. Tarjan (H023) provides primary literature on linear-time DFS-based SCC computation. The laboratory implements a two-pass DFS (Kosaraju-style) method, not Tarjan's stack/lowlink algorithm. Sharir (H024) is a primary SCC/data-flow reference; exact historical attribution and proof locators remain pending.
+
+For undirected graphs, Chapter 1 established x^T L x=sum_edges (x_u-x_v)^2. This vanishes exactly when x is constant on each connected component. Since L=DD^T, the kernel equals that of D^T, so its dimension is the number of connected components. This is a spectral characterization of undirected connectivity, not a general directed SCC algorithm.
+
+## 2.3 Boolean reachability and an independent oracle
+Let P be a binary presence matrix, independent of numerical edge weights. Initialize R^(0)=I OR P, with entrywise Boolean OR. Number vertices 1 through n. For k=1,...,n set
+    R^(k)_ij = R^(k-1)_ij OR (R^(k-1)_ik AND R^(k-1)_kj).
+Induction: after step k, an entry is true exactly when there is a walk with internal vertices drawn from {1,...,k}. A walk can be made a path by removing cycles, so when the new vertex k is needed it divides the path into two subpaths using earlier internal vertices. After n steps R is reflexive transitive closure. The cubic-time, quadratic-space Boolean Warshall method (H022, historical source locator pending) is useful as an independent small-graph oracle rather than an assumed scalable production method.
+
+## 2.4 Component condensation
+Let phi map each vertex to its SCC. Construct a reduced graph with an arc C->D whenever an original arc joins distinct components C and D.
+Proposition: for every u,v, u ->* v iff phi(u) ->* phi(v).
+Proof: map an original path to a component walk, deleting repeated consecutive component labels. Conversely choose a witnessing original edge for each reduced arc. Within each component, strong connectivity joins the incoming and outgoing witnesses and connects the original endpoints. Concatenation is an original walk. A cycle of distinct components would make them mutually reachable and thus a single SCC, contradicting maximality. Global condensation is therefore acyclic.
+If a declared sector partition must be preserved, compute SCCs of the sector-induced subgraphs and contract those blocks instead, retaining all original interblock arcs and the original-to-block map. The same lifting proof applies because each contracted block is strongly connected in the original graph. Cross-sector cycles can remain; the sector-preserving quotient is not necessarily a DAG.
+
+## 2.5 Sector aggregation is not reachability
+For one-hot sector matrix H and additive weighted adjacency A, Q=H^T A H. As H1=1, total matrix weight is conserved, including diagonal entries. The reduced topology must use edge presence rather than positive weight when zero is a legitimate value. Example: vertices a,b1,b2,c with labels A,B,B,C and arcs a->b1 and b2->c. The sector graph shows A->B->C but a cannot reach c. Even the exact existential sector relation (there exists some endpoint pair with a path) contains A->B and B->C but not A->C; it need not be transitive. Do not take its transitive closure as exact sector reachability.
+
+## 2.6 Boundary-state reduction
+Let B include every endpoint of an intersector edge plus designated query terminals. Preserve each intersector edge. For every distinct x,y in B in the same sector, add a shortcut x->y if y is reachable from x entirely within that induced sector.
+Proposition: for u,v in B, u ->* v in G iff u ->* v in the boundary graph.
+Proof: split any original path at cross-sector edges. Each maximal within-sector segment starts and ends at retained vertices, including the query endpoints, and can be replaced by its shortcut or omitted if empty. Conversely, replace every shortcut with its witnessing within-sector path, and keep each original intersector edge. This produces an original walk. The construction promises nothing about endpoints that were not retained.
+Example: three input boundary nodes and three output boundary nodes have arcs through one internal hub. Removing the hub replaces six internal arcs with nine shortcuts. The original laboratory fixture also has six external nodes and six cross-sector arcs: n=13,m=12 become n'=12,m'=15. Compression can increase edge count. Neither method preserves hop counts, shortest-path cost, capacity, timing or probabilities without additional modeling.
+With hash-based adjacency lists, the implemented two-pass SCC construction takes expected O(n+m) time and space (assuming constant-cost hash operations). Boundary reduction performs a within-sector search for each retained vertex; an upper bound is O(n+m+b(n+m)) time and O(n+m+b^2) space, b=|B|, including possible shortcut fill-in. These are analytic bounds, not measured speedups.
+
+## 2.7 Aviation model selection
+The graph is defined by the scientific question, not by the equipment name. A scheduled-route edge describes a movement opportunity; an ADS-B observation edge describes successful recorded observation; an authorized logical message edge describes an information relationship; a processing dependency edge describes a modeled data dependency. They cannot be interchanged. ICAO Annex 10 Vol III, Part I, chapter 3 (ATN), chapters 4–6 (satellite service, Mode S air-ground data link, VDL), and Vol II chapter 8 (data link communications) motivate separate architectural layers. Their use here is a teaching abstraction, not evidence of deployed SCC algorithms. See book/model-alignment.tsv for versions and source-status boundaries. Guimera et al. (ANS-S001) and Barrat et al. (ANS-S002) provide actual historical empirical transportation research. Rahman et al. (ANS-AV004, MX011) provide a reception-probability model; observed edges can be missing. Graph contraction on an observation graph cannot establish an unobserved communication path.
+
+Time matters: events B->C at time 1 and A->B at time 2 imply static A->C reachability but not a time-respecting path when times must increase. Thus static condensation does not certify a temporal communication chain. Separate time-respecting reachability, permitted transfers, layer transitions and uncertainty in later chapters.
+
+## 2.8 Communication glyphs as separate visual encodings
+Incoming vertex degree counts distinct source vertices; incoming sector degree counts distinct source-sector labels. The CG-03 six-role notation is invariant under consistent relabeling but not repartitioning. The CG-05.1 polygon glyph encodes distinct non-self source degree d using d sides (where legible). For circumradius R, adjacent midpoint port spacing is R sin(2 pi/d) for d>=3. For sector counts c_s, display perimeter fractions c_s/sum c_s independently. Role labels, geometric ports, proportions, processing capability and observation uncertainty are different channels. The current display cap is a design prototype, not a human-readability standard. Changing glyphs does not reduce the underlying mathematical graph.
+
+## 2.9 Laboratory and exercises
+Run python -m unittest -v test_reachability from laboratories/communication_graphs. The observed CG-04 tests compare against a Boolean closure oracle; see CG-04.md. Reproduce the false quotient and fill-in cases, then:
+1. Show mutual reachability is an equivalence relation.
+2. Find SCCs for A->B, B->A, B->C, C->D, D->C. Find the condensation and determine whether D reaches A.
+3. Assign A,C to sector X and B,D to sector Y in exercise 2. Explain why the within-sector SCC reduction may still contain cycles.
+4. Show why A->B at time 2 cannot precede B->C at time 1.
+5. Derive the undirected Laplacian nullity result in section 2.2.
+6. For p input and q output boundary vertices linked only through an internal hub, derive the original internal edge count and shortcut count. Identify when fill-in occurs.
+Answers: 1 see section 2.2. 2 components {A,B} and {C,D}, one arc from first to second, D cannot reach A. 3 each vertex is singleton within its own sector, so original two-way cycles remain. 4 timestamps are decreasing. 5 zero quadratic form forces equality along every edge and hence constancy on each component. 6 p+q original arcs, pq shortcuts; fill-in if pq>p+q.
+
+## Review status
+The mathematical proofs are original instructional derivations; independent review, exact primary-source proof locators, typesetting, full model empirical validation and instructor acceptance remain pending. The local implementation passed exhaustive small-graph and seeded tests; neither actual aviation deployment nor performance gain is claimed. All exercises use synthetic vertices.
