@@ -92,3 +92,5 @@ RED-04: see laboratories/communication_graphs/RED-04.md. In-memory multilevel pr
 RED-05 structural evidence: laboratories/communication_graphs/RED-05.md; minimum candidate relaxations matched joint optimum in 245/300 cases. RED-05.2: exact subset-state optimization and adversarial testing; resource benchmarks pending.
 
 RED-05.2: exact two-pass subset-state DP implemented and tested (65,536 exhaustive graph/retention cases plus 100 seeded graphs; 3/3 tests). See laboratories/communication_graphs/RED-05.2.md. RED-05.3 READY: adversarial heuristic gaps, approximation bounds and measured time/memory. Witness-storage optimization remains separate; independent review pending.
+
+RED-05.3 literature alignment: 15 records H025–H039 added; identity/abstract review only, exact locators pending. See laboratories/communication_graphs/RED-05.3-literature.md. RED-06.1 separator composition proof drafted; computational gate READY. RED-05.3 adversarial search, approximation guarantees and measured resource benchmarks remain open. Published treewidth/minimum-fill bounds must not be assigned to the custom peak/work objective without proof.
