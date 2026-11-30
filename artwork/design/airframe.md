@@ -1,0 +1,3 @@
+# ART-03 — U-2 airframe draft
+
+Original stylized planform; public USAF U-2/U-2S fact sheet lists 105 ft wingspan and 63 ft length: https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104560/u-2stu-2s/ . Local silhouette design units are nominal feet, span endpoints ±52.5 and fuselage endpoints ±31.5. Ratio 105:63 = 5:3. Wing, tail, fuselage and canopy are independent SVG groups. The 65-degree rotation and 11x scale are artistic placement choices, not flight attitude or measured perspective. No serial, mission or equipment configuration is asserted. This is a stylized orthographic draft, not a verified engineering drawing; official photo comparison and visual acceptance remain open. ART-02 Census import remains pending. Preserve the original PNG.
