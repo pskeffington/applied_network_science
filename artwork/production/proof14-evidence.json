@@ -1,0 +1,39 @@
+{
+  "proof": 14,
+  "source_svg": "cover-proof13.svg",
+  "marker_label": "GOLDEN COAST FLIGHTS",
+  "marker_coordinate": [
+    313.84,
+    1301.8
+  ],
+  "marker_coordinate_changed": false,
+  "city_micro_network": {
+    "input_coordinate_rows": 400,
+    "unique_city_nodes": 398,
+    "retained_anchor_node": 1,
+    "total_nodes": 399,
+    "nearest_neighbor_links": 774,
+    "component_bridge_links": 6,
+    "total_links": 780,
+    "connected": true,
+    "coincident_coordinate_duplicates_collapsed": 2,
+    "larger_population_hubs_emphasized": 36,
+    "projection": "Approximate EPSG:3310 Albers registration calibrated to the unchanged Beale anchor and 42-degree California northern boundary",
+    "sources": [
+      "user-supplied cal_cities_lat_long table",
+      "user-supplied California_DemographicsByCity_sample.xlsx (hub emphasis only)"
+    ],
+    "interpretation": "Schematic city connectivity; links do not represent measured routes or traffic."
+  },
+  "air_ground_communications": {
+    "ground_station_to_aircraft": true,
+    "aircraft_return_to_map_marker": true,
+    "interpretation": "Illustrative vector links only."
+  },
+  "panel_text_remaining": 0,
+  "california_outline_unchanged": true,
+  "book_typography_unchanged": true,
+  "unique_ids": true,
+  "rendering": "Use artwork/production/build_proof14.py to produce Inkscape PNG exports.",
+  "print_acceptance": false
+}

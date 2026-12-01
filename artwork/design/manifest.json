@@ -18,7 +18,7 @@
     },
     {
       "id": "04_california",
-      "status": "source-derived California outline; coordinate alignment review pending"
+      "status": "Source-derived California outline; city nodes recalibrated to its EPSG:3310 projection"
     },
     {
       "id": "05_analytics",
@@ -34,15 +34,15 @@
     },
     {
       "id": "09_california_micro_network",
-      "status": "398 city nodes plus Beale anchor; 774 schematic nearest-neighbor links; unlabeled"
+      "status": "398 city nodes plus retained anchor; 780 connected schematic links; position-calibrated to outline"
     },
     {
       "id": "10_air_ground_comms",
-      "status": "illustrative ground-station-to-aircraft signal and aircraft return path to Beale; unlabeled"
+      "status": "Illustrative ground-station-to-aircraft signal and aircraft return path to the Golden Coast Flights marker at the retained map coordinate"
     },
     {
       "id": "07_annotations",
-      "status": "Beale AFB geographic callout retained; source validation recorded"
+      "status": "Golden Coast Flights callout at the exact retained Beale map coordinate; map anchor unchanged"
     },
     {
       "id": "08_typography",
@@ -63,4 +63,4 @@
     "07_annotations",
     "08_typography"
   ]
-}\n
+}

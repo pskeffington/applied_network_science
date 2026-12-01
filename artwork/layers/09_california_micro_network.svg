@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2700" viewBox="0 0 1800 2700">
 <g id="california-micro-city-network" transform="translate(0 280)" clip-path="url(#proof09-state-clip)">
-<desc>Unlabeled illustrative micro-nodal network from the attached California city coordinate table, anchored to Beale AFB. Cities are linked to nearby city nodes; links are schematic, not measured routes or traffic.</desc>
+<desc>Unlabeled illustrative micro-nodal network from the attached California city coordinate table. City coordinates are projected in EPSG:3310 and registered to the existing California outline using the Beale anchor and northern boundary. Cities are linked to nearby city nodes; links are schematic, not measured routes or traffic.</desc>
 <g fill="none" stroke="#8dd6f5" stroke-width="1.05" stroke-opacity=".20" stroke-linecap="round">
 <path d="M583.5 1677.4L609.7 1650.5"/>
 <path d="M583.5 1677.4L591.3 1690.3"/>
@@ -776,7 +776,7 @@
 <path d="M505.6 1695.0L489.2 1705.5"/>
 <path d="M269.1 1478.7L270.3 1472.3"/>
 <path d="M226.8 1355.0L219.6 1358.0"/>
-</g><g fill="#a5e3ff" fill-opacity=".78">
+<path d="M272.1 1456.8L270.3 1472.3" stroke="#8dd6f5" stroke-width="1.25" stroke-opacity=".34" stroke-linecap="round"/><path d="M446.1 1516.0L458.4 1536.4" stroke="#8dd6f5" stroke-width="1.25" stroke-opacity=".34" stroke-linecap="round"/><path d="M622.0 1731.1L645.3 1738.3" stroke="#8dd6f5" stroke-width="1.25" stroke-opacity=".34" stroke-linecap="round"/><path d="M588.7 1793.0L571.9 1774.2" stroke="#8dd6f5" stroke-width="1.25" stroke-opacity=".34" stroke-linecap="round"/><path d="M380.5 1549.8L359.6 1592.1" stroke="#8dd6f5" stroke-width="1.25" stroke-opacity=".34" stroke-linecap="round"/><path d="M222.7 1103.0L152.2 1148.3" stroke="#8dd6f5" stroke-width="1.25" stroke-opacity=".34" stroke-linecap="round"/></g><g fill="#a5e3ff" fill-opacity=".78">
 <circle cx="583.5" cy="1677.4" r="1.25" fill="#a5e3ff"/>
 <circle cx="490.7" cy="1715.1" r="1.25" fill="#a5e3ff"/>
 <circle cx="256.5" cy="1412.3" r="1.25" fill="#a5e3ff"/>
