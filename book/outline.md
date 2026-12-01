@@ -34,3 +34,5 @@ Learning objectives, prerequisites, definitions and notation, propositions and p
 
 - Chapter 3: [Degree, strength and aviation traffic](chapters/03-degree-and-strength.md) — instructional draft; laboratory execution pending.
 - Chapter 4: [Centrality and aviation hubs](chapters/04-centrality-and-aviation-hubs.md) — instructional draft; laboratory execution and spectral implementation pending. Introduces Part III concepts without changing the five-part spine.
+
+- Chapter 5: [Weighted aviation networks](chapters/05-weighted-networks.md) — worldwide empirical route-record weights, weighted walks, clustering and cost semantics; independent replication pending.
