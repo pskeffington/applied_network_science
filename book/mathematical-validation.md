@@ -5,12 +5,12 @@
 
 **Method:** Re-derive identities from definitions, check domains and units, recompute finite examples, and check implications against their hypotheses. Data-derived observations and software behavior retain separate evidence gates.
 
-**Overall result:** Reviewed derivations and displayed synthetic examples are valid under their stated assumptions, with one notation correction in Chapter 2. Empirical totals, literature attributions, and implementations are not certified by this mathematical pass.
+**Overall result:** Reviewed derivations and displayed synthetic examples are valid under their stated assumptions, The apparent Chapter 2 notation issue was checked against the raw source and is not an error. Empirical totals, literature attributions, and implementations are not certified by this mathematical pass.
 
 | Chapter | Sectors reviewed | Result |
 |---|---|---|
 | 1 | Degree/strength sums, walk counts, bipartite projection, incidence Laplacian, examples | Verified |
-| 2 | Reachability, SCCs/condensation, Boolean closure, sector and boundary reduction, spectral test, port geometry | Verified; notation corrected |
+| 2 | Reachability, SCCs/condensation, Boolean closure, sector and boundary reduction, spectral test, port geometry | Verified; source notation confirmed |
 | 3 | Directed/undirected degree, density, strength, observation matrix | Verified |
 | 4 | Degree, distance, betweenness, Perron/PageRank, finite example | Verified |
 | 5 | Weighted walks, strengths, Barrat clustering, cost semantics | Verified mathematically |
