@@ -12,3 +12,9 @@ Global analysis uses numeric airport IDs and excludes nonzero stops, malformed r
 ## Enriched route dataset (BOOK-R06)
 
 The [44-field schema](enriched-schema.json) records the author-supplied dictionary. The [upload audit](enriched-upload-audit.json) identifies the partial, empty CSV; it is not an empirical dataset. See [ingestion and chapter laboratory contract](../../laboratories/flight_routes/BOOK-R06.md). Existing historical datasets above retain their original scope and provenance.
+
+## Economic context: BTS fuel report (ANS-S093)
+
+Author-supplied PDF, Airline Fuel Cost and Consumption (U.S. Carriers - Scheduled), January 2000–September 2026; Form 41 Schedule P12A as of 2026-11-30, pp2–8. Domestic/international consumption (million US gallons), expenditure (million nominal US dollars), price (USD/gallon). July–September 2026 preliminary; carrier detail unavailable for that period; hedging and third-party fuel payment caveats. Rightmost total columns clipped in printout. Use published aggregates for Chapters 5, 8 and 9; do not impute route-specific fuel consumption from national totals. A hypothetical route cost c_ij(t)=p(t)q_ij uses aggregate price p only as a scenario input and separately modeled gallons q. No observed route costs or contemporaneous flight-route joins claimed. For comparison with historical OpenFlights use 2014 price period explicitly; other periods are counterfactual scenarios. Codex to acquire machine-readable source, validate units, keys, preliminary flags, rounding and schema, and preserve source snapshots. No tests run in this pass.
+
+The existing 44-field author dictionary is retained; the prior audit found 117 entirely blank data rows and only 10 columns in flight_routes-selected-columns.csv. A replacement populated CSV matching the dictionary remains required before empirical enriched-route exercises can run. Do not replace the existing historical examples until acceptance.
