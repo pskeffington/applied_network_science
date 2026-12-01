@@ -54,3 +54,6 @@ Selected answers: 1: both 5. 2: 1 and 1 (A-C-A and A-B-C). 3: (300,80,200,0), su
 
 ## Review status
 Original teaching draft; proof algebra checked by inspection only. Independent numerical test, primary graph-theory textbook acquisition, exact Pinheiro section mapping, editing and LaTeX production pending. No live operational use.
+
+## Primary empirical aviation example
+See [dataset provenance and filters](../data/README.md). Construct the adjacency matrix from core7-counts.csv: all 42 ordered distinct pairs exist. A=J-I, k_in=k_out=6, density=1. For r=2, diagonal entries are 6 and off-diagonal entries are 5. Compare with the regional17 graph to see why sample selection matters.
