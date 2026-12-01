@@ -14,6 +14,7 @@ The canonical text is the ten Markdown chapters in [chapters/](chapters/). The [
 | [Model alignment](model-alignment.tsv) | Sector-specific graph semantics and acceptance gates |
 | [Figures](figures/) | Original instructional SVGs |
 | [Mathematical notation](production/notation.md) | Shared notation and typesetting rules |
+| [Mathematical validation](mathematical-validation.md) | Chapter-by-chapter proof and calculation review, with scope boundaries |
 | [Book production](production/README.md) | Markdown-to-LaTeX build and acceptance records |
 
 The chapter drafts are the source of truth. Generated TeX and PDF are not separate manuscripts. See the [roadmap](../ROADMAP.md#textbook-production-refinement-track) for review gates.
