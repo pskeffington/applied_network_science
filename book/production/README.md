@@ -26,3 +26,5 @@ The selected PDF cover raster is [`artwork/exports/cover-proof11.png`](../../art
 ## Release workflow
 
 Follow [proof dossier validation](PROOF-VALIDATION.md) and the [production editorial protocol](EDITORIAL-RELEASE.md). Run `python book/production/validate_release.py --proof --editorial` before release. This static gate reports stale proof pins and editorial residue; it does not certify mathematics, test execution or PDF rendering. Development builds remain available while the release gates are open.
+
+Publication roles and execution instructions are in the [repository-local skills](../../.agents/skills/README.md). The author retains final approval.

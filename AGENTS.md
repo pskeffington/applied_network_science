@@ -37,3 +37,7 @@ See laboratories/README.md for laboratory commands and evidence. Full PDF compil
 ## Production release instructions
 
 Read `book/production/PROOF-VALIDATION.md` and `book/production/EDITORIAL-RELEASE.md` before textbook polishing. Run `python book/production/validate_release.py --proof --editorial`. Preserve the proof dossier and concurrent evidence; do not repin stale records without documented review. Remove internal editorial material from reader-facing chapters only after relocating it to internal records. No automatic deletion, invented test results or release claims.
+
+## Repository-local publication skills
+
+Load the relevant [publication skill](.agents/skills/README.md) before each pass. Use the coordinator for sequencing, proof reviewer for mathematical gates, publication editor for chapter polishing, reference crosswalker for citations, and typesetting reviewer for rendered acceptance. These instructions are internal, not textbook material.
