@@ -1,0 +1,94 @@
+{
+  "n": 17,
+  "m": 112,
+  "records": 358,
+  "density": 0.4117647058823529,
+  "reachable": 272,
+  "ranking": [
+    {
+      "airport": "BOS",
+      "out": 10,
+      "betweenness": 0.49583333333333335
+    },
+    {
+      "airport": "LAX",
+      "out": 11,
+      "betweenness": 0.12305555555555556
+    },
+    {
+      "airport": "ACK",
+      "out": 4,
+      "betweenness": 0.06666666666666667
+    },
+    {
+      "airport": "MVY",
+      "out": 3,
+      "betweenness": 0.05416666666666667
+    },
+    {
+      "airport": "DEN",
+      "out": 10,
+      "betweenness": 0.05222222222222221
+    },
+    {
+      "airport": "SFO",
+      "out": 10,
+      "betweenness": 0.05222222222222221
+    },
+    {
+      "airport": "SEA",
+      "out": 10,
+      "betweenness": 0.05222222222222221
+    },
+    {
+      "airport": "HNL",
+      "out": 10,
+      "betweenness": 0.029722222222222223
+    },
+    {
+      "airport": "OGG",
+      "out": 9,
+      "betweenness": 0.02083333333333333
+    },
+    {
+      "airport": "ORD",
+      "out": 8,
+      "betweenness": 0.01972222222222222
+    },
+    {
+      "airport": "JFK",
+      "out": 7,
+      "betweenness": 0.008333333333333333
+    },
+    {
+      "airport": "HYA",
+      "out": 2,
+      "betweenness": 0
+    },
+    {
+      "airport": "EWB",
+      "out": 2,
+      "betweenness": 0
+    },
+    {
+      "airport": "PVC",
+      "out": 1,
+      "betweenness": 0
+    },
+    {
+      "airport": "LIH",
+      "out": 6,
+      "betweenness": 0
+    },
+    {
+      "airport": "KOA",
+      "out": 6,
+      "betweenness": 0
+    },
+    {
+      "airport": "ITO",
+      "out": 3,
+      "betweenness": 0
+    }
+  ]
+}
