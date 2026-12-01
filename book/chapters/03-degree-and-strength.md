@@ -2,6 +2,9 @@
 
 Instructional draft. Prerequisites: Chapters 1–2. All numerical teaching fixtures are synthetic.
 
+### Aviation scenario and airport key
+Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver). Consider a selected domestic carrier service sample, not the entire airport network. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
+
 ## Learning objectives
 Compute degree, density and strength; distinguish directed from undirected incidence; distinguish seat capacity, observed records and unique transmissions.
 
@@ -11,21 +14,21 @@ For binary adjacency A, with rows as sources, k_out(i)=sum_j A_ij and k_in(i)=su
 ## 3.2 Weighted transportation graphs
 Define strength s_i=sum_j A_ij w_ij. If every present edge has weight c, then s_i=c k_i. In an undirected graph sum_i s_i=2 sum_edges w_e, because each edge is incident on two vertices.
 
-Consider four fictional airports with weekly combined-direction available seats AB=100, AC=200, BC=50, CD=300.
+Consider four real airports in the selected hypothetical service sample with weekly combined-direction available seats AB=100, AC=200, BC=50, CD=300.
 
 | Airport | Degree | Strength (seats/week) |
 |---|---:|---:|
-| A | 2 | 300 |
-| B | 2 | 150 |
-| C | 3 | 550 |
-| D | 1 | 300 |
+| BOS (A) | 2 | 300 |
+| JFK (B) | 2 | 150 |
+| ORD (C) | 3 | 550 |
+| DEN (D) | 1 | 300 |
 
 Mean degree is 2 and density is 2/3. Total strength is 1300, twice the 650 seats counted over distinct edges. D has half the degree of B but twice its strength. Available seats are capacity, not realized passenger flow.
 
 Barrat et al. (2004), pp. 3747–3748, equation (2), analyzed 3,880 airports and 18,810 connections using 2002 available-seat data. Their empirical mean degree was 9.70. DOI: 10.1073/pnas.0400087101. The fixture above illustrates their distinction without reproducing their data.
 
 ## 3.3 Aircraft–receiver observation graph
-Let rows represent fictional aircraft X,Y,Z and columns ground receivers R1,R2. Recorded message counts in a fixed window are M=[[8,4],[0,6],[2,0]], with binary incidence B=[[1,1],[0,1],[1,0]]. Aircraft degrees are (2,1,1), receiver degrees (2,2), aircraft strengths (12,6,2) and receiver strengths (10,10). Bipartite density is 4/6.
+Consider a hypothetical observation exercise involving three aircraft on selected BOS/JFK/ORD services and two simulated regional receiving stations in the Boston and New York areas. Let rows represent fictional aircraft X,Y,Z and columns the simulated receivers R1,R2. No real receiver installation or actual flight is asserted. Recorded message counts in a fixed window are M=[[8,4],[0,6],[2,0]], with binary incidence B=[[1,1],[0,1],[1,0]]. Aircraft degrees are (2,1,1), receiver degrees (2,2), aircraft strengths (12,6,2) and receiver strengths (10,10). Bipartite density is 4/6.
 
 The projection BB^T=[[2,1,1],[1,1,0],[1,0,1]] counts shared receivers off the diagonal. It does not establish aircraft-to-aircraft communication. Twenty receiver records need not equal twenty unique transmissions; zero observed records does not prove absence of broadcasts.
 
