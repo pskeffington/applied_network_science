@@ -85,3 +85,6 @@ All-source BFS takes O(n(n+m)) graph operations and stores O(n^2) distances and 
 
 ## Review gate
 Historical source claims checked against supplied Guimera et al. pages 7794–7796. The mathematical fixture is independently authored. Embedded laboratory execution, spectral implementation, historical primary-source crosswalk and independent review remain pending. No operational aviation performance or routing inference is claimed.
+
+## Primary empirical aviation example
+See [dataset provenance and filters](../data/README.md). Use regional17-raw.csv and regional17-metrics.json as the primary empirical example. BOS out-degree 10, normalized directed hop betweenness 0.4958333; LAX out-degree 11, betweenness 0.1230556; ACK out-degree 4, betweenness 0.0666667. The ordered-pair denominator is 240. The selected regional nodes drive these results; no global ranking is implied. The original hypothetical example remains a hand-calculation exercise.
