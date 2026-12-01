@@ -57,3 +57,22 @@ python -m unittest -v test_weighted_null_labs test_route_labs test_enriched
 Seven new test methods cover the weighted two-hop contribution of 32, ORD clustering of 1/3 versus weighted 5/22, uniform-weight equivalence and zero-strength handling, random graph boundary conditions, swap degree invariants, Chapter 7 modularity of 7/18, and 1008 exhaustive directed/undirected modularity comparisons (63 nonempty three-vertex digraphs times 8 binary label assignments times 2 direction conventions). The historical run checks fixture size and reproducibility. All tests are authored, not executed; no new empirical modularity or simulation statistics are asserted. Capture tool version, source hashes, stdout and failures in the acceptance record.
 
 R06.4 READY: spatial and temporal laboratories using synthetic timetables and explicit coordinate conventions; populated enriched coordinate input remains blocked.
+
+
+## R06.4 — Spatial and temporal networks
+
+[spatial_temporal_labs.py](spatial_temporal_labs.py) implements Cartesian distance and elapsed time, an independent spherical distance oracle using unit-vector dot/cross products, chronological finite-duration leg scanning, an expanded event-state graph, static reachability, instantaneous contact slices and half-open observation windows.
+
+The time-expanded graph distinguishes arrival from boarding-ready states, applies the minimum transfer delay after each arrival, and allows a zero-transfer transition at equal timestamps only from arrival to ready. The lexicographic (time, state order) invariant proves acyclicity even when a transfer consumes zero minutes. Legs themselves must have positive durations. Time is an integer minute index on a declared common UTC timeline; cross-midnight examples require increasing indices rather than resetting the clock. No live schedule or navigation inference.
+
+Run from repository root:
+
+```sh
+python laboratories/flight_routes/spatial_temporal_labs.py
+cd laboratories/flight_routes
+python -m unittest -v test_spatial_temporal_labs test_weighted_null_labs test_route_labs test_enriched
+```
+
+Eight regression methods are authored, including 3600 seeded timetable/query comparisons (300 fixtures, four origins, three transfer settings), static-versus-temporal counterexamples, simultaneous contact semantics, zero-transfer edge cases, nested observation windows and independent spherical distance checks. No execution evidence yet. The Chapter 8 synthetic timetable requires earliest modeled arrival 20:00 for a 30-minute transfer and 19:10 for a 10-minute transfer. Coordinate acquisition, projection distortion analysis and measured aviation events remain separate pending tasks.
+
+R06.5 READY: optimization laboratory, independent shortest-path, spanning-tree, flow-cut and assignment certificates on synthetic and permitted historical fixtures.
