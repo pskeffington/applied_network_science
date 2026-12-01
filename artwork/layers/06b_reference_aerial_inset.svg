@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2700" viewBox="0 0 1800 2700">
+  <title>Airfield inset schematic</title>
+  <desc>Editable illustrative airfield panel positioned to match the upper-left inset in the supplied cover reference. Runway and field geometry are invented graphic elements and do not represent Beale AFB or a surveyed site.</desc>
+  <defs>
+    <linearGradient id="aerial-base" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17364a"/>
+      <stop offset=".55" stop-color="#0c2940"/>
+      <stop offset="1" stop-color="#244052"/>
+    </linearGradient>
+    <pattern id="aerial-grain" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="1.2" fill="#a4c8d8" opacity=".12"/>
+      <circle cx="17" cy="15" r="1" fill="#8fb7c9" opacity=".10"/>
+      <path d="M0 22L24 18" stroke="#a4c8d8" stroke-width=".7" opacity=".08"/>
+    </pattern>
+    <clipPath id="aerial-clip"><rect x="74" y="146" width="302" height="328" rx="2"/></clipPath>
+  </defs>
+  <g id="reference-aerial-inset">
+    <g clip-path="url(#aerial-clip)">
+      <rect x="74" y="146" width="302" height="328" fill="url(#aerial-base)"/>
+      <path d="M55 212L146 174L196 195L127 245L79 256Z M270 156L392 180L370 230L302 212Z M63 325L144 294L183 327L103 367Z M250 347L393 303L408 357L325 403L256 391Z M152 474L215 415L278 430L244 490Z" fill="#71907e" opacity=".30"/>
+      <path d="M92 172L133 171L117 221L79 240Z M319 228L370 226L358 275L305 282Z M186 155L236 155L224 182L170 190Z M82 389L130 374L158 398L113 431Z" fill="#b3a77d" opacity=".22"/>
+      <path d="M145 393L254 204L270 213L161 402Z" fill="#172b37" stroke="#aac4cd" stroke-opacity=".62" stroke-width="2"/>
+      <path d="M153 387L260 211" stroke="#dce8e6" stroke-opacity=".56" stroke-width="1.2" stroke-dasharray="9 8"/>
+      <path d="M176 340L141 316L121 278 M204 293L246 313L274 346 M230 248L281 238L307 218" fill="none" stroke="#b3c9c8" stroke-opacity=".50" stroke-width="3"/>
+      <path d="M87 267C132 251 171 253 208 266S281 291 358 270 M96 366C143 341 191 353 227 369S299 386 359 361" fill="none" stroke="#b1d8e6" stroke-opacity=".17" stroke-width="2"/>
+      <g fill="#c6e5ef" opacity=".68">
+        <circle cx="104" cy="229" r="2.2"/><circle cx="298" cy="196" r="2"/>
+        <circle cx="113" cy="344" r="2"/><circle cx="281" cy="384" r="2.4"/>
+        <circle cx="333" cy="322" r="1.8"/><circle cx="185" cy="220" r="1.7"/>
+      </g>
+      <rect x="74" y="146" width="302" height="328" fill="url(#aerial-grain)"/>
+      <rect x="74" y="430" width="302" height="44" fill="#061a2a" opacity=".78"/>
+      <text x="90" y="457" fill="#d6e9f1" font-family="sans-serif" font-size="13" letter-spacing="1.4">AIRFIELD DETAIL · SCHEMATIC</text>
+    </g>
+    <rect x="74" y="146" width="302" height="328" rx="2" fill="none" stroke="#a8ddf4" stroke-width="2" opacity=".88"/>
+    <path d="M74 166V146H94 M356 146H376V166 M74 454V474H94 M356 474H376V454" fill="none" stroke="#e1f6ff" stroke-width="2" opacity=".8"/>
+  </g>
+</svg>
