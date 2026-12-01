@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "bd4a7c7a16f66c4a57993056e360706c2011c3cf",
+  "baseline_commit": "f50ffd32c93e3bc234674d207f75ad21a5f8deeb",
   "source_id_semantics": "Literal register IDs in source, not exhaustive citation matching or validation",
   "chapters": [
     {

@@ -36,13 +36,35 @@ $$
 This vanishes exactly when $\mathbf x$ is constant on each connected component. Since $\mathbf L=\mathbf D\mathbf D^{\mathsf T}$, the kernel equals that of $\mathbf D^{\mathsf T}$, so its dimension is the number of connected components. This is a spectral characterization of undirected connectivity, not a general directed SCC algorithm.
 
 ## 2.3 Boolean reachability and an independent oracle
-Let $\mathbf P$ be a binary presence matrix, independent of numerical edge weights. Initialize $\mathbf R^{(0)}=\mathbf I\lor\mathbf P$, with entrywise Boolean OR. Number vertices $1$ through $n$. For $k=1,\ldots,n$, set
+
+Let P be a binary presence matrix, independent of numerical edge weights. Initialize the Boolean reachability matrix by taking the entrywise logical OR of the identity and presence matrices:
 
 $$
-R^{(k)}_{ij}=R^{(k-1)}_{ij}\lor
-\left(R^{(k-1)}_{ik}\land R^{(k-1)}_{kj}\right).
+\mathbf R(0)=\mathbf I\lor\mathbf P.
 $$
-Induction: after step k, an entry is true exactly when there is a walk with internal vertices drawn from {1,...,k}. A walk can be made a path by removing cycles, so when the new vertex k is needed it divides the path into two subpaths using earlier internal vertices. After n steps R is reflexive transitive closure. The cubic-time, quadratic-space Boolean Warshall method (H022, historical source locator pending) is useful as an independent small-graph oracle rather than an assumed scalable production method.
+
+Number the vertices from 1 through n. Let the entry in row i and column j after step k be denoted by
+
+$$
+R_{ij}(k).
+$$
+
+For each successive step, from 1 through n, apply the Boolean Warshall recurrence:
+
+$$
+R_{ij}(k)=R_{ij}(k-1)\lor
+\bigl(R_{ik}(k-1)\land R_{kj}(k-1)\bigr).
+$$
+
+**Induction.** After step k, an entry is true exactly when there is a walk whose internal vertices belong to the first k vertices. A walk can be shortened to a path by removing cycles. If the new vertex k is needed, it divides that path into two subpaths whose internal vertices belong to the earlier steps.
+
+After n steps, the matrix represents the reflexive transitive closure:
+
+$$
+R_{ij}(n)=1\iff i\leadsto j.
+$$
+
+The cubic-time, quadratic-space Boolean Warshall method (H022, historical source locator pending) is useful as an independent small-graph oracle rather than an assumed scalable production method.
 
 ## 2.4 Component condensation
 Let $\phi$ map each vertex to its SCC. Construct a reduced graph with an arc $C\to D$ whenever an original arc joins distinct components $C$ and $D$.
