@@ -29,8 +29,8 @@
       "status": "synthetic source-linked SVG draft; composite review pending"
     },
     {
-      "id": "06b_header_ornament",
-      "status": "reference-aligned editable vector draft; visual review pending"
+      "id": "06b_reference_aerial_inset",
+      "status": "editable schematic inset draft; source image not embedded; visual review pending"
     },
     {
       "id": "07_annotations",
@@ -49,7 +49,7 @@
     "04_california",
     "05_analytics",
     "06_network",
-    "06b_header_ornament",
+    "06b_reference_aerial_inset",
     "07_annotations",
     "08_typography"
   ]
