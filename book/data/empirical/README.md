@@ -13,7 +13,7 @@ Source numbers are attributed to the issuing federal agencies. These small factu
 
 ## Acquisition gate
 
-Next acquire the official FAF6 state CSV (2022; agency lists approximately 7 MB archive) and metadata, then select dated T-100 cargo segments. Record actual download URL, checksum, archive members, units, license and row counts. Public links are not evidence of downloaded bytes. Obtain NEMSIS through its official request channel and DoDTR only with authorized sponsorship and approvals; keep restricted records in approved storage outside Git.
+Next acquire the official FAF6 state CSV (2022; agency lists approximately 7 MB archive) and metadata, then select dated T-100 cargo segments. Record actual download URL, checksum, archive members, units, license and row counts. Public links are not evidence of downloaded bytes. Restricted NEMSIS record requests and DoDTR access are deferred. Acquire the publicly posted NEMSIS dictionaries/XSD and CDC NHAMCS/NHCS public-use files and codebooks instead. See [public-data and synthetic contract](PUBLIC-SCHEMA-CONTRACT.md).
 
 ## Teaching gate
 

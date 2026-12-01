@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "review_date": "2026-12-01",
-  "scope": "Historical aggregate humanitarian rescue, clinical research under authorization, civilian freight and public scientific data. No live or operational military network reconstruction.",
+  "scope": "Directly accessible public historical rescue, civilian logistics, public-use health data and public schema documentation. Restricted records are not acquisition prerequisites. Schema-inspired synthetic records remain explicitly fictional.",
   "columns": [
     "id",
     "source",
@@ -49,9 +49,9 @@
       "https://nemsis.org/using-ems-data/request-research-data/",
       "2025",
       "Deidentified EMS activations",
-      "REQUEST_REQUIRED",
+      "DEFERRED_RESTRICTED_OR_UNVERIFIED",
       "",
-      "63,635,893 activations per provider. Request one year initially; no named hospitals/agencies/states. Review terms before storage."
+      "63,635,893 activations per provider. Request one year initially; no named hospitals/agencies/states. Review terms before storage. Excluded from active acquisition; do not request access. Use independently verified public documentation only for schema research, not restricted records."
     ],
     [
       "EMP-D05",
@@ -59,9 +59,9 @@
       "https://jts.health.mil/index.cfm/data/data_requests",
       "Approved historical cohort",
       "Trauma patient records",
-      "CONTROLLED_ACCESS",
+      "DEFERRED_RESTRICTED_OR_UNVERIFIED",
       "",
-      "Eligible requestor or government sponsor; approvals and data-sharing agreement. Never store restricted patient records in public Git."
+      "Eligible requestor or government sponsor; approvals and data-sharing agreement. Never store restricted patient records in public Git. Excluded from active acquisition; do not request access. Use independently verified public documentation only for schema research, not restricted records."
     ],
     [
       "EMP-D06",
@@ -149,9 +149,63 @@
       "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/perf_analysis/perf_data",
       "Unverified",
       "Flight-level fuel candidate",
-      "ACCESS_UNVERIFIED",
+      "DEFERRED_RESTRICTED_OR_UNVERIFIED",
       "",
-      "No data acquired. Verify access and coverage."
+      "No data acquired. Verify access and coverage. Excluded from active acquisition; do not request access. Use independently verified public documentation only for schema research, not restricted records."
+    ],
+    [
+      "EMP-D15",
+      "NEMSIS public EMS data dictionaries and XSD",
+      "https://nemsis.org/technical-resources/version-3/version-3-data-dictionaries/",
+      "3.5.1.251001CP2",
+      "Public schema, enumerations and element definitions",
+      "PUBLIC_SCHEMA_LINKS_VERIFIED",
+      "",
+      "Not patient data. Inspect exact field definitions and version before implementing a synthetic subset."
+    ],
+    [
+      "EMP-D16",
+      "CDC NHAMCS emergency department public-use data",
+      "https://www.cdc.gov/nchs/nhamcs/documentation/index.html",
+      "2022",
+      "Public-use ED visit survey and documentation",
+      "PUBLIC_DOWNLOAD_LINKS_VERIFIED",
+      "",
+      "Inspect codebook and survey design before analysis; not linked military or EMS patient pathways."
+    ],
+    [
+      "EMP-D17",
+      "CDC NHCS emergency department public-use data",
+      "https://www.cdc.gov/nchs/nhcs/data/",
+      "2022",
+      "Public-use hospital ED files and codebooks",
+      "PUBLIC_DOWNLOAD_LINKS_VERIFIED",
+      "",
+      "Public-use files only; restricted linked mortality data excluded. Verify specific fields and permitted redistribution."
+    ],
+    [
+      "EMP-D18",
+      "FAF6 archived supporting files",
+      "https://rosap.ntl.bts.gov/view/dot/92758",
+      "2022",
+      "State and regional commodity-flow archives",
+      "PUBLIC_DOWNLOAD_LINKS_VERIFIED",
+      "",
+      "Official archive lists state and regional ZIPs; verify exact bytes, metadata, and terms. Estimates, not observed individual shipments."
     ]
-  ]
+  ],
+  "active_policy": {
+    "include": "No-login public downloads, public aggregate tables, and freely accessible dictionaries/schemas; verify redistribution before committing bytes.",
+    "exclude": "Application-based, sponsor-based, credentialed or restricted record acquisition; sensitive operational datasets.",
+    "priority": [
+      "EMP-D15",
+      "EMP-D16",
+      "EMP-D17",
+      "EMP-D03",
+      "EMP-D18",
+      "EMP-D06",
+      "EMP-D12"
+    ],
+    "synthetic": "Document source schema version and field crosswalk, then generate explicitly fictional records with deterministic seeds, declared assumptions and logical constraints. Public aggregate calibration only when units and populations match; never infer hidden joint distributions."
+  }
 }

@@ -202,3 +202,7 @@ Owner: Real World Problem Finder; author approves acceptance. EMP-01 inventory s
 ## Mission-oriented empirical acquisition stage
 
 Stage 1 is acquisition-first: obtain historical aggregate rescue, humanitarian airlift, civilian cargo and authorized medical evidence before constructing textbook problems. See book/data/empirical/acquisition-targets.json. Four aggregate CSV extracts committed; full freight downloads and restricted clinical requests remain open. No live military topology or operational logistics planning. Stage 2 begins after source, schema and independent reproduction gates; then develop conceptual drawings, mathematical normalization, graph representation and student-facing problems.
+
+## Public-only acquisition decision
+
+Supersedes request-based clinical acquisition. Prioritize no-login public observations and public schemas; defer NEMSIS research-data requests, DoDTR and unverified FAA Fuel Burn access. Implement schema-inspired synthetic teaching datasets only after inspecting public field definitions. See book/data/empirical/PUBLIC-SCHEMA-CONTRACT.md and acquisition-targets.json. New links verified at catalog level; files not yet downloaded. PUB-01 ready; PUB-02 through PUB-05 depend on evidence.

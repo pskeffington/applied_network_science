@@ -29,3 +29,7 @@ Use references/case-record.md for the acceptance record. Save candidate records 
 ## Mission-oriented acquisition priority
 
 Prioritize publicly documented historical humanitarian rescue, Pararescue-related retrospective patient-care research, civilian freight and space-enabled emergency services. Read book/data/empirical/acquisition-targets.json. Acquire actual permissible data before writing problems; record restrictions and do not infer patient outcomes from aggregate rescue counts. Use conceptual care and scientific communication diagrams, not operational military networks. Require graph definitions, normalization semantics and reproducibility before teaching-case acceptance.
+
+## Public-only acquisition rule (supersedes earlier request-based acquisition language)
+
+Use directly accessible public datasets and public dictionaries only. Defer application-based and restricted records. When suitable observations cannot be acquired, construct a clearly labeled schema-inspired teaching dataset using the contract at book/data/empirical/PUBLIC-SCHEMA-CONTRACT.md. Verify field definitions first; deterministic generator and invariants required. Preserve empirical/synthetic separation and never claim clinical or operational validation from simulation.
