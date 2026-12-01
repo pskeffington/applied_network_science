@@ -69,8 +69,8 @@ def inspect(path):
                     errors["invalid_"+k] += 1
                     row[k] = None
             rows.append(row)
-    report.update(errors=dict(errors),missing_values=dict(missing),
-                  distinct_values={k:len(v) for k,v in unique.items()},numeric_range=bounds)
+    report.update(errors=dict(errors),missing_values={k:missing[k] for k in fields},
+                  distinct_values={k:len(unique[k]) for k in fields},numeric_range=bounds)
     return report,rows
 
 def networks(rows):
@@ -87,6 +87,11 @@ def networks(rows):
         if a is None or b is None or not a.is_integer() or not b.is_integer() or min(a,b)<=0:
             issues["invalid_endpoint_id"] += 1
             continue
+        if r["stops"] is None or r["stops"]<0 or not r["stops"].is_integer():
+            issues["invalid_stops"] += 1
+            continue
+        if r["has_stops"] is not None and r["has_stops"]!=(r["stops"]>0):
+            issues["has_stops_mismatch"]+=1
         if r["stops"]!=0 or a==b:
             issues["nonstop_or_nonloop_filter"] += 1
             continue
@@ -131,6 +136,8 @@ def networks(rows):
                     issues["lat_gap_mismatch"]+=1
                 if r["lon_gap"] is not None and abs(r["lon_gap"]-(w-y))>1e-5:
                     issues["raw_lon_gap_review"]+=1
+                if r["crosses_equator"] is not None and r["crosses_equator"]!=(x*z<0):
+                    issues["equator_endpoint_sign_review"]+=1
                 # Direction is deliberately not accepted as a physical heading.
                 if r["eastbound"] is not None and r["eastbound"]!=(((w-y+180)%360-180)>0):
                     issues["wrapped_eastbound_review"]+=1
@@ -139,10 +146,10 @@ def networks(rows):
         if r["source_altitude_ft"] is not None and r["destination_altitude_ft"] is not None and r["altitude_gap_ft"] is not None:
             if r["altitude_gap_ft"]!=r["destination_altitude_ft"]-r["source_altitude_ft"]:
                 issues["altitude_gap_mismatch"]+=1
-        if r["is_codeshare"] is not None and r["is_codeshare"]!=(r["codeshare"]=="Y"):
+        if r["codeshare"] not in (None,"Y","N"):
+            issues["codeshare_flag_review"]+=1
+        elif r["codeshare"] is not None and r["is_codeshare"] is not None and r["is_codeshare"]!=(r["codeshare"]=="Y"):
             issues["codeshare_mismatch"]+=1
-        if r["has_stops"] is not None and r["has_stops"]!=(r["stops"]>0):
-            issues["has_stops_mismatch"]+=1
     if not accepted:
         raise ValueError("No usable nonstop, nonloop routes")
     issues["airport_identity_conflicts"]=sum(len(v)>1 for v in airports.values())
