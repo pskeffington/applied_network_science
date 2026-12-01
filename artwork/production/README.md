@@ -1,11 +1,9 @@
 # Production artwork
 
-Proof 16 is the current editable review candidate; proof 15 remains its source and historical version. The graph remains compact in the upper-right inset. California city nodes are registered to the outline's EPSG:3310 projection, and the Golden Coast Flights callout remains at the exact retained Beale coordinate. Analytical panels remain unlabeled.
+Proof 17 is the current editable review candidate; proof 16 remains its historical source. The upper-right graph, California city network, U-2, Golden Coast Flights callout, and unlabeled analytical panels remain.
 
-The communications dot has been replaced by a small background-layer shack with a visible antenna mast, door, and windows on the valley floor. The city network, signal beams, and shack are all ordered behind the U-2 layer. The aircraft therefore occludes the beams where they meet it. The cyan path shows the shack-to-aircraft uplink; the amber path returns from the aircraft to the Golden Coast Flights map marker.
+The communications shack, antenna mast, ground-to-air beam, and aircraft return path have been removed from the current composition. The Golden Coast Flights marker remains at the retained map coordinate. The former proof 16 layer files remain in the repository so that its historical builder can still reproduce that version; they are excluded from the proof 17 manifest and composition.
 
-The city micro-network uses the supplied coordinates (398 unique city locations plus the retained anchor; 780 schematic links). Population hubs are lightly emphasized from the supplied 2024 ACS sample workbook. Links are illustrative, not measured traffic. The Beale coordinate is regionally rounded to 0.1 degree.
+The city micro-network uses the supplied coordinates (398 unique city locations plus the retained anchor; 780 schematic links). Population hubs are lightly emphasized from the supplied 2024 ACS sample workbook. Links are illustrative, not measured traffic. The Beale source coordinate is regionally rounded to 0.1 degree.
 
-The shack and signal paths are illustrative vector artwork, not a surveyed communications facility, specific aircraft sortie, actual RF path, or measured data. The Beale airfield inset remains a simplified cover illustration, not a navigation chart.
-
-From the repository root, run `python artwork/production/build_proof16.py`. The builder reads proof 15 and editable layers `10_air_ground_comms.svg` and `11_ground_comm_shack.svg`, then writes `artwork/production/cover-proof16.svg`, the full-size root PNG, preview and thumbnail PNGs, and `proof16-evidence.json`. Requirements: lxml, Pillow, and Inkscape. Proof 16 is a review candidate; no print acceptance is implied.
+From the repository root, run `python artwork/production/build_proof17.py`. The builder reads proof 16 and removes the communications shack and signal layers, then writes `artwork/production/cover-proof17.svg`, the full-size root PNG, preview and thumbnail PNGs, and `proof17-evidence.json`. Requirements: lxml, Pillow, and Inkscape. Proof 17 is a review candidate; no print acceptance is implied.

@@ -37,20 +37,12 @@
       "status": "398 city nodes plus retained anchor; 780 connected schematic links; position-calibrated to outline"
     },
     {
-      "id": "10_air_ground_comms",
-      "status": "Illustrative uplink and return paths drawn behind the U-2; routes do not depict measured transmission"
-    },
-    {
       "id": "07_annotations",
       "status": "Golden Coast Flights callout at the exact retained Beale map coordinate; map anchor unchanged"
     },
     {
       "id": "08_typography",
       "status": "book title and author line"
-    },
-    {
-      "id": "11_ground_comm_shack",
-      "status": "Small background-layer communications shack with antenna mast on the valley floor, ordered behind the U-2"
     }
   ],
   "reference": "Signals Over California.png",
@@ -60,12 +52,22 @@
     "04_california",
     "06b_beale_airfield",
     "09_california_micro_network",
-    "10_air_ground_comms",
-    "11_ground_comm_shack",
     "03_u2",
     "05_analytics",
     "06_network",
     "07_annotations",
     "08_typography"
+  ],
+  "historical_layers": [
+    {
+      "id": "10_air_ground_comms",
+      "source": "artwork/layers/10_air_ground_comms.svg",
+      "status": "Historical proof16 source only; excluded from proof17."
+    },
+    {
+      "id": "11_ground_comm_shack",
+      "source": "artwork/layers/11_ground_comm_shack.svg",
+      "status": "Historical proof16 source only; excluded from proof17."
+    }
   ]
 }

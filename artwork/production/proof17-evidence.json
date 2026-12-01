@@ -1,0 +1,21 @@
+{
+  "proof": 17,
+  "source_svg": "cover-proof16.svg",
+  "removed_from_current_composition": [
+    "communications shack",
+    "antenna mast",
+    "ground-to-air beam",
+    "aircraft-to-marker return path"
+  ],
+  "golden_coast_flights_marker_retained": true,
+  "marker_coordinate": [
+    313.84,
+    1301.8
+  ],
+  "marker_coordinate_changed": false,
+  "city_network_unchanged": true,
+  "aircraft_layer_unchanged": true,
+  "analytical_panels_unlabeled": true,
+  "historical_proof16_layers_retained": true,
+  "print_acceptance": false
+}
