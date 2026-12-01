@@ -36,3 +36,10 @@ Learning objectives, prerequisites, definitions and notation, propositions and p
 - Chapter 4: [Centrality and aviation hubs](chapters/04-centrality-and-aviation-hubs.md) — instructional draft; laboratory execution and spectral implementation pending. Introduces Part III concepts without changing the five-part spine.
 
 - Chapter 5: [Weighted aviation networks](chapters/05-weighted-networks.md) — worldwide empirical route-record weights, weighted walks, clustering and cost semantics; independent replication pending.
+
+- Chapter 6: [Probability and random aviation networks](chapters/06-probability-and-random-networks.md) — instructional draft.
+- Chapter 7: [Community structure in aviation networks](chapters/07-community-structure.md) — instructional draft.
+- Chapter 8: [Spatial and temporal aviation networks](chapters/08-spatial-and-temporal-networks.md) — instructional draft.
+
+## Execution policy
+Author chapters in sequence using historical flight routes as the primary empirical example. Reserve all computational tests, simulations, independent replication and evidence generation for Codex runs. See [Codex handoff](../laboratories/flight_routes/CODEX-HANDOFF.md). Existing analytical results remain provisional until independently replicated.
