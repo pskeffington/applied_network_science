@@ -56,3 +56,7 @@ Read the [data guide](../data/README.md), [model alignment](../model-alignment.t
 The [laboratory register](../../laboratories/flight_routes/BOOK-R06.md) contains a recorded 43-test historical local regression. Students must record their own run rather than reproduce its status claim. Full PDF compilation, independent mathematical review and empirical validation remain open. The Markdown chapters are the assigned readings.
 
 [Five-week intensive](five-week.md) · [Ten-week course](ten-week.md)
+
+## Supplementary case study
+
+[Emergency medical information continuity](case-studies/ems-record-continuity.md) and [instructor solutions](case-studies/ems-record-continuity-solutions.md) provide an optional integrated laboratory. The dataset is entirely fictional and does not replace the historical aviation laboratories.

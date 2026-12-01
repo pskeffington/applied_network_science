@@ -41,6 +41,10 @@ The instructional examples distinguish observed records, synthetic fixtures, hyp
 | 9 | [Optimization of aviation networks](chapters/09-network-optimization.md) | Synthetic path, forest, flow, and assignment problems; [optimization laboratory](../laboratories/flight_routes/optimization_labs.py) |
 | 10 | [Multilayer aviation and satellite communication networks](chapters/10-multilayer-aviation-and-satellite-networks.md) | Typed observation, processing, communication, and time layers; [multilayer laboratory](../laboratories/flight_routes/multilayer_labs.py) |
 
+## Supplementary applied laboratory
+
+[Emergency medical information continuity](teaching/case-studies/ems-record-continuity.md) — schema-inspired fictional event records, graph construction, normalization, temporal reasoning and loss-aware representation.
+
 ## Reading the examples
 
 - **Historical route records** describe a pinned OpenFlights snapshot. They are not current schedules, actual performed flights, passenger counts, or capacity measures.
