@@ -210,3 +210,5 @@ Supersedes request-based clinical acquisition. Prioritize no-login public observ
 PUB-01 partial: direct CDC archive link verified; actual download blocked by DNS. Five NEMSIS 3.5.0 field labels inspected and mapped; NHCS/FAF6 archive listings verified, bytes pending. PUB-02 remains incomplete; no synthetic generator acceptance.
 
 PUB-02 partial: five-field EMS teaching contract and 17 parent-element cardinalities recorded; numeric missing codes, raw XSD and full archives outstanding. PUB-03 bounded fictional event-record integrity exercise READY; no patient outcome simulation or empirical claims.
+
+PUB-03 implementation: fictional event fixture, deterministic generator, eight test methods and provenance manifest committed. 120 episodes / 600 rows; JS generation and row checks observed; Python execution and independent review pending. PUB-04 not accepted until reproduction gate. Public archive acquisition remains open in parallel.

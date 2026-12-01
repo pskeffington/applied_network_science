@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "data_class": "fictional_schema_inspired",
+  "source_contract": "book/data/empirical/public-schema/ems-times-contract.json",
+  "source_contract_git_blob": "0f8647248a955207aa93de338d626fbe1400da28",
+  "source_version": "3.5.0 teaching subset",
+  "generator": "generators/generate_ems.py",
+  "seed": 20261201,
+  "episodes": 120,
+  "rows": 600,
+  "counts": {
+    "recorded": 526,
+    "not_applicable": 35,
+    "not_recorded": 39
+  },
+  "complete_episodes": 62,
+  "algorithm": "32-bit LCG, multiplier 1664525, increment 1013904223, upper 16-bit draws; arbitrary classroom offsets 1–9; missing labels by residue modulo 20",
+  "empirical_calibration": "none",
+  "limitations": "No actual patient, clinical outcomes, military locations, or clinical response targets. Arbitrary numeric fixtures only. Not full NEMSIS XML compliance.",
+  "verification": "JS independent generation and row-level checks performed; Python runtime and independent reviewer pending."
+}

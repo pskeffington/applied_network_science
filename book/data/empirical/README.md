@@ -22,3 +22,5 @@ After acquisition and independent reproduction, use these observations for workl
 See [PUB-01 evidence](PUB-01.md) and [download manifest](public-download-manifest.json) for the first file-level acquisition attempt and public EMS field crosswalk.
 
 See [PUB-02 schema review](PUB-02.md) for the constrained teaching subset and parent-cardinality comparison. Full archive acquisition is still outstanding.
+
+The bounded fictional teaching fixture is separate under [synthetic data](../synthetic/README.md); no clinical observations were generated or acquired.
