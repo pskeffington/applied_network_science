@@ -1,0 +1,50 @@
+{
+  "source": "cover-proof09.svg",
+  "source_sha256": "e8de8e748eabb8d446bb2c1340f3f480fd1688346c8548c3cd49d37e703078c8",
+  "unchanged_groups": {
+    "01_02_landscape_atmosphere": "d8eeef363d9b90eac9f8ff7f5ecf4f07cbb7307b5c32735c26a5725e2559662e",
+    "geographic-halo": "ff8d8cc3bb1bc48494f46668b8b83cdd904bd7635502157a1b9ac7ab2348607d",
+    "09_marker_lighting": "cde0335e5a58ba1fc8b1d1c5e1b93f33a6ead9631a60fcf11073fc870072cf74",
+    "04_07_locked_geography": "1c01e85fa72077cc40b8f83ea9b81e773df7d07d9e65699007e0f5b5b4c17edd",
+    "09_cartographic_texture": "ba896d01e86858ca7bca9bed3f5432d47f28a23cdb620f7a142b855b440102b6",
+    "03_aircraft": "dc4f43fd5adbd214b77c2bbb5a2ab229e7f927573381e2c57b2e5ad495a4c9b4",
+    "rf-motif": "81a7c514115853bcef062ad4f69a103104e91b3b59f25b36c3f2c248887bf9c5",
+    "06_network": "790a55f76f019e1ec6cccf8594a2eec7951c77bb4d3b213e5dfd021695fe6d4d",
+    "06b_illustrative_valley_links": "3c65e88d22590dda417ca4f64c1d730644779b413af066ec1734f31a66fcd783",
+    "09_valley_lighting": "f010b730d240b25341f237e7437efeae19688a293419a1c42d79a3e7631c4212",
+    "05_analytics": "01ab84757a1dc141600b8a542b4245438507f6653be21c94ae0131d0cd6a0a79",
+    "08_typography": "6c1d87407345598e68710dda93fccb7b25411c96589fc0987896070c1141ae3d"
+  },
+  "added_layers": [
+    "10_atmospheric_grade",
+    "10_foreground_haze",
+    "10_technical_grid"
+  ],
+  "exports": [
+    {
+      "file": "cover-proof10.png",
+      "pixels": [
+        1800,
+        2700
+      ],
+      "sha256": "8cd4978e4cecd50cf2290a0fddcd078238aec26b9c68829288ce32822d37d809"
+    },
+    {
+      "file": "cover-proof10-preview.png",
+      "pixels": [
+        800,
+        1200
+      ],
+      "sha256": "42a3dedeb222312217f87f7e20bf6de664ea423581a53a205647aa4e5b7a6ac9"
+    },
+    {
+      "file": "cover-proof10-thumbnail.png",
+      "pixels": [
+        240,
+        360
+      ],
+      "sha256": "2a2c0579f738f6a2c27e30da00e05cd09b9b601752a9f1b7b52b059b83cf1312"
+    }
+  ],
+  "scope": "Decorative foreground haze, cool grading and side grid; no geographic, aircraft, chart or typographic changes."
+}

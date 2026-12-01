@@ -1,0 +1,53 @@
+{
+  "source": "cover-proof10.svg",
+  "source_sha256": "80e94d6825e78b33c05f39082d56ad44cc239af1296748918fe71337a7fedf4a",
+  "unchanged_groups": [
+    "01_02_landscape_atmosphere",
+    "10_atmospheric_grade",
+    "10_foreground_haze",
+    "10_technical_grid",
+    "geographic-halo",
+    "09_marker_lighting",
+    "04_07_locked_geography",
+    "09_cartographic_texture",
+    "03_aircraft",
+    "rf-motif",
+    "06b_illustrative_valley_links",
+    "09_valley_lighting",
+    "05_analytics",
+    "08_typography"
+  ],
+  "weighted_graph_children_unchanged": true,
+  "geography_sha256": "1c01e85fa72077cc40b8f83ea9b81e773df7d07d9e65699007e0f5b5b4c17edd",
+  "new_foreground_nodes": 17,
+  "new_foreground_edges": 30,
+  "existing_valley_nodes_highlighted": 8,
+  "unique_ids": true,
+  "exports": [
+    {
+      "file": "cover-proof11.png",
+      "pixels": [
+        1800,
+        2700
+      ],
+      "sha256": "aa7b99cf8104ba49620e73aca053f61227df38ae5a06b860151855cd317b694f"
+    },
+    {
+      "file": "cover-proof11-preview.png",
+      "pixels": [
+        800,
+        1200
+      ],
+      "sha256": "0cadc71f8650d40a4e3b263339de4b1970191310f45743cb286e160f71d3d18e"
+    },
+    {
+      "file": "cover-proof11-thumbnail.png",
+      "pixels": [
+        240,
+        360
+      ],
+      "sha256": "9c28b8691e88061259556b7a86f596cde1917c10c1c13927e08e81c50852d96e"
+    }
+  ],
+  "scope": "Graph position only; decorative synthetic trace and foreground texture; existing valley nodes highlighted; no operational links or empirical RF data."
+}
