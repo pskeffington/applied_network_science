@@ -13,3 +13,5 @@ Omit --check only to regenerate intentionally. Use the manifest for seed, algori
 
 ## Evidence
 120 fictional episodes, 600 records, 62 complete episodes. Status counts: {"recorded":526,"not_applicable":35,"not_recorded":39}. Generation and row checks executed in JavaScript during repository authoring; Python implementation and tests await actual execution. No empirical calibration. PUB-04 depends on successful reproduction and review.
+
+See [PUB-04](PUB-04.md) for the abstract graph, count and normalization matrices. JavaScript reproduction checked all committed parsed records; Python runtime remains pending.
