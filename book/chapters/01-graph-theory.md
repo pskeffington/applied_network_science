@@ -129,7 +129,7 @@ counts shared aircraft off the diagonal. Neither projection demonstrates aircraf
 **Theorem 1.3 (Undirected Laplacian).**
 
 $$
-\mathbf L=\mathbf D\mathbf D^{\mathsf T}=\operatorname{diag}(k)-\mathbf A.
+\mathbf L=\mathbf D\mathbf D^{\mathsf T}=\mathrm{diag}(k)-\mathbf A.
 $$
 
 **Proof.** Diagonal entries count incident edges; off-diagonal entries are $-1$ for adjacent distinct vertices and $0$ otherwise. For any real vector $\mathbf x$,

@@ -13,7 +13,7 @@ Chapter 8 distinguished static connectivity from time-constrained feasibility. O
 **Definition 9.1 (Minimization).** Given a feasible set $X$ and a real objective $f$, seek
 
 $
-x^\star\in\operatorname*{arg\,min}_{x\in X}f(x).
+x^\star\in\mathrm{arg\,min}_{x\in X}f(x).
 $
 
 Equivalently, $f(x^\star)\le f(x)$ for every $x\in X$. Existence is immediate for nonempty finite X. The objective, units, constraints and decision variables define the problem. A shortest path, minimum-cost assignment and maximum flow solve different problems, even on the same airport graph.

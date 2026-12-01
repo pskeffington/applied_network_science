@@ -14,7 +14,9 @@ Distinguish walks and reachability from temporal feasibility; construct connecte
 
 Chapter 1 counted walks of a specified length. Connectivity asks whether at least one walk exists, regardless of its length. This distinction motivates Boolean reachability rather than arithmetic walk counts.
 
-**Definition 2.1 (Reachability).** Write u ->* v when a directed walk connects u to v, including the length-zero walk. Reachability is reflexive and transitive, not necessarily symmetric. A directed walk can be shortened to a path by removing cycles. Weak connectedness ignores edge direction. Strong connectedness requires u ->* v and v ->* u. **Proposition 2.1 (Mutual reachability).** Mutual reachability is an equivalence relation: reflexivity follows from the empty walk, symmetry from the two directions, and transitivity from concatenation in each direction. Its equivalence classes are strongly connected components (SCCs).
+**Definition 2.1 (Reachability).** Write $u\leadsto v$ when a directed walk connects $u$ to $v$, including the length-zero walk. Reachability is reflexive and transitive, not necessarily symmetric. A directed walk can be shortened to a path by removing cycles. Weak connectedness ignores edge direction. Strong connectedness requires $u\leadsto v$ and $v\leadsto u$.
+
+**Proposition 2.1 (Mutual reachability).** Mutual reachability is an equivalence relation: reflexivity follows from the empty walk, symmetry from the two directions, and transitivity from concatenation in each direction. Its equivalence classes are strongly connected components (SCCs).
 
 **Worked aviation example.** In the directed four-airport fixture of Chapter 1, BOS, JFK and ORD form one SCC: each can reach the other two. DEN forms a singleton SCC because it has no outgoing edge in the selected sample. The condensation contains one arc from the three-airport component to DEN. All four airports belong to one weakly connected component. These statements describe the illustrative weekly topology only, not actual route availability.
 
@@ -24,29 +26,42 @@ Chapter 1 counted walks of a specified length. Connectivity asks whether at leas
 
 Depth-first search (DFS) and breadth-first search (BFS) each determine the vertices reachable from a selected source in O(n+m) time with adjacency lists, marking visited vertices. DFS uses a stack and BFS a queue; BFS additionally finds minimum hop count in an unweighted graph. Tarjan (H023) provides primary literature on linear-time DFS-based SCC computation. The laboratory implements a two-pass DFS (Kosaraju-style) method, not Tarjan's stack/lowlink algorithm. Sharir (H024) is a primary SCC/data-flow reference; exact historical attribution and proof locators remain pending.
 
-**Theorem 2.2 (Laplacian nullity).** For undirected graphs, Chapter 1 established x^T L x=sum_edges (x_u-x_v)^2. This vanishes exactly when x is constant on each connected component. Since L=DD^T, the kernel equals that of D^T, so its dimension is the number of connected components. This is a spectral characterization of undirected connectivity, not a general directed SCC algorithm.
+**Theorem 2.2 (Laplacian nullity).** For undirected graphs, Chapter 1 established
+
+$$
+\mathbf x^{\mathsf T}\mathbf L\mathbf x
+=\sum_{\{u,v\}\in E}(x_u-x_v)^2.
+$$
+
+This vanishes exactly when $\mathbf x$ is constant on each connected component. Since $\mathbf L=\mathbf D\mathbf D^{\mathsf T}$, the kernel equals that of $\mathbf D^{\mathsf T}$, so its dimension is the number of connected components. This is a spectral characterization of undirected connectivity, not a general directed SCC algorithm.
 
 ## 2.3 Boolean reachability and an independent oracle
-Let P be a binary presence matrix, independent of numerical edge weights. Initialize R^(0)=I OR P, with entrywise Boolean OR. Number vertices 1 through n. For k=1,...,n set
+Let $\mathbf P$ be a binary presence matrix, independent of numerical edge weights. Initialize $\mathbf R^{(0)}=\mathbf I\lor\mathbf P$, with entrywise Boolean OR. Number vertices $1$ through $n$. For $k=1,\ldots,n$, set
 
-$
+$$
 R^{(k)}_{ij}=R^{(k-1)}_{ij}\lor
 \left(R^{(k-1)}_{ik}\land R^{(k-1)}_{kj}\right).
-$
+$$
 Induction: after step k, an entry is true exactly when there is a walk with internal vertices drawn from {1,...,k}. A walk can be made a path by removing cycles, so when the new vertex k is needed it divides the path into two subpaths using earlier internal vertices. After n steps R is reflexive transitive closure. The cubic-time, quadratic-space Boolean Warshall method (H022, historical source locator pending) is useful as an independent small-graph oracle rather than an assumed scalable production method.
 
 ## 2.4 Component condensation
-Let phi map each vertex to its SCC. Construct a reduced graph with an arc C->D whenever an original arc joins distinct components C and D.
+Let $\phi$ map each vertex to its SCC. Construct a reduced graph with an arc $C\to D$ whenever an original arc joins distinct components $C$ and $D$.
 **Theorem 2.3 (Condensation preserves reachability).** For every $u,v\in V$,
 
-$
+$$
 u\leadsto v\quad\Longleftrightarrow\quad\phi(u)\leadsto\phi(v).
-$
+$$
 Proof: map an original path to a component walk, deleting repeated consecutive component labels. Conversely choose a witnessing original edge for each reduced arc. Within each component, strong connectivity joins the incoming and outgoing witnesses and connects the original endpoints. Concatenation is an original walk. A cycle of distinct components would make them mutually reachable and thus a single SCC, contradicting maximality. Global condensation is therefore acyclic.
 If a declared sector partition must be preserved, compute SCCs of the sector-induced subgraphs and contract those blocks instead, retaining all original interblock arcs and the original-to-block map. The same lifting proof applies because each contracted block is strongly connected in the original graph. Cross-sector cycles can remain; the sector-preserving quotient is not necessarily a DAG.
 
 ## 2.5 Sector aggregation is not reachability
-Let H be the n-by-s sector membership matrix, with H_ic=1 if vertex i belongs to sector c and 0 otherwise. Each vertex belongs to exactly one sector. For additive weighted adjacency A, Q=H^T A H is the s-by-s aggregate matrix. Its entry Q_cd sums all weights from sector c to sector d. Since H times the s-dimensional all-ones vector equals the n-dimensional all-ones vector, summing Q over both indices preserves total matrix weight, including diagonal entries. For undirected symmetric adjacency this matrix total counts each non-loop edge twice. The reduced topology must use edge presence rather than positive weight when zero is a legitimate value. Example: vertices a,b1,b2,c with labels A,B,B,C and arcs a->b1 and b2->c. The sector graph shows A->B->C but a cannot reach c. Even the exact existential sector relation (there exists some endpoint pair with a path) contains A->B and B->C but not A->C; it need not be transitive. Do not take its transitive closure as exact sector reachability.
+Let $\mathbf H$ be the $n\times s$ sector membership matrix, with $H_{ic}=1$ if vertex $i$ belongs to sector $c$ and $0$ otherwise. Each vertex belongs to exactly one sector. For additive weighted adjacency $\mathbf A$, the aggregate matrix is
+
+$$
+\mathbf Q=\mathbf H^{\mathsf T}\mathbf A\mathbf H.
+$$
+
+Its entry $Q_{cd}$ sums all weights from sector $c$ to sector $d$. Since H times the s-dimensional all-ones vector equals the n-dimensional all-ones vector, summing Q over both indices preserves total matrix weight, including diagonal entries. For undirected symmetric adjacency this matrix total counts each non-loop edge twice. The reduced topology must use edge presence rather than positive weight when zero is a legitimate value. Example: vertices a,b1,b2,c with labels A,B,B,C and arcs a->b1 and b2->c. The sector graph shows A->B->C but a cannot reach c. Even the exact existential sector relation (there exists some endpoint pair with a path) contains A->B and B->C but not A->C; it need not be transitive. Do not take its transitive closure as exact sector reachability.
 
 ## 2.6 Boundary-state reduction
 Let B include every endpoint of an intersector edge plus designated query terminals. Preserve each intersector edge. For every distinct x,y in B in the same sector, add a shortcut x->y if y is reachable from x entirely within that induced sector.
@@ -61,7 +76,11 @@ The graph is defined by the scientific question, not by the equipment name. A sc
 Time matters: events B->C at time 1 and A->B at time 2 imply static A->C reachability but not a time-respecting path when times must increase. Thus static condensation does not certify a temporal communication chain. Separate time-respecting reachability, permitted transfers, layer transitions and uncertainty in later chapters.
 
 ## 2.8 Communication glyphs as separate visual encodings
-Incoming vertex degree counts distinct source vertices; incoming sector degree counts distinct source-sector labels. The CG-03 six-role notation is invariant under consistent relabeling but not repartitioning. The CG-05.1 polygon glyph encodes distinct non-self source degree d using d sides (where legible). For circumradius R, adjacent midpoint port spacing is R sin(2 pi/d) for d>=3. For sector counts c_s, display perimeter fractions c_s/sum c_s independently. Role labels, geometric ports, proportions, processing capability and observation uncertainty are different channels. The current display cap is a design prototype, not a human-readability standard. Changing glyphs does not reduce the underlying mathematical graph.
+Incoming vertex degree counts distinct source vertices; incoming sector degree counts distinct source-sector labels. The CG-03 six-role notation is invariant under consistent relabeling but not repartitioning. The CG-05.1 polygon glyph encodes distinct non-self source degree d using d sides (where legible). For circumradius $R$, adjacent midpoint port spacing is
+
+$$
+R\sin\left(\frac{2\pi}{d}\right),\qquad d\ge 3.
+$$ For sector counts c_s, display perimeter fractions c_s/sum c_s independently. Role labels, geometric ports, proportions, processing capability and observation uncertainty are different channels. The current display cap is a design prototype, not a human-readability standard. Changing glyphs does not reduce the underlying mathematical graph.
 
 ### 2.8.1 A geometric drawing is not an adjacency relation
 
@@ -95,7 +114,20 @@ Reachability describes whether connections can be chained. Component contraction
 The mathematical proofs are original instructional derivations; independent review, exact primary-source proof locators, typesetting, full model empirical validation and instructor acceptance remain pending. The local implementation passed exhaustive small-graph and seeded tests; neither actual aviation deployment nor performance gain is claimed. Exercises use synthetic relations and abstract vertex aliases; the airport scenario key supplies real-world context.
 
 ## Spectral connectivity: supplementary mathematical development
-Fiedler (1973), sections 1–2, printed pp. 298–299 (ANS-S090; MX030–MX031), defines algebraic connectivity for a finite simple undirected graph with at least two vertices. In the book's notation L=D-A=UU^T, where U is the oriented incidence matrix, and algebraic connectivity is the second smallest eigenvalue lambda_2(L). The original paper denotes the Laplacian by A(G), not the binary adjacency matrix. The Rayleigh characterization is lambda_2=min x^T L x over unit vectors orthogonal to the all-ones vector. Since x^T L x=sum over unordered edges of (x_i-x_j)^2, null vectors are constant on each connected component. Consequently lambda_2=0 exactly when the graph is disconnected. The complete undirected core7 airport projection has L=7I-J, with eigenvalues 0 and 7 (multiplicity 6), so lambda_2=7 by direct algebra. This is an analytical teaching result from the previously recorded complete topology, not a new empirical run. Do not apply this undirected criterion to directed strong connectivity, or infer traffic, communication reliability or safety from it. No spectral software test is claimed.
+Fiedler (1973), sections 1–2, printed pp. 298–299 (ANS-S090; MX030–MX031), defines algebraic connectivity for a finite simple undirected graph with at least two vertices. Using Chapter 1's notation, with $\mathbf D$ the oriented incidence matrix and $k$ the degree vector,
+
+$$
+\mathbf L=\mathrm{diag}(k)-\mathbf A=\mathbf D\mathbf D^{\mathsf T}.
+$$
+
+Algebraic connectivity is the second smallest eigenvalue $\lambda_2(\mathbf L)$. The original paper denotes the Laplacian by A(G), not the binary adjacency matrix. The Rayleigh characterization is
+
+$$
+\lambda_2(\mathbf L)=
+\min_{\substack{\|\mathbf x\|_2=1\\
+\mathbf x^{\mathsf T}\mathbf 1=0}}
+\mathbf x^{\mathsf T}\mathbf L\mathbf x.
+$$ Since x^T L x=sum over unordered edges of (x_i-x_j)^2, null vectors are constant on each connected component. Consequently lambda_2=0 exactly when the graph is disconnected. The complete undirected core7 airport projection has L=7I-J, with eigenvalues 0 and 7 (multiplicity 6), so lambda_2=7 by direct algebra. This is an analytical teaching result from the previously recorded complete topology, not a new empirical run. Do not apply this undirected criterion to directed strong connectivity, or infer traffic, communication reliability or safety from it. No spectral software test is claimed.
 
 ---
 

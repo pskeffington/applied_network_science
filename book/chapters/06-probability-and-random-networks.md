@@ -10,18 +10,18 @@ Distinguish observed topology from a probability model; derive the directed Bern
 ## 6.2 From observed topology to probability
 Chapter 5 treated weights and adjacency as recorded quantities. A probability model instead describes how an uncertain or counterfactual graph might be generated. An adjacency entry in the historical graph is a fixed recorded value. A random graph instead specifies a distribution over possible adjacency matrices. The empirical density is a descriptive statistic; it becomes a probability parameter only under a declared model. The pinned worldwide graph has n=3330 and m=37273 directed non-self arcs (Chapter 5, previously computed; independent replication pending).
 
-**Definition 6.1 (Directed independent-edge model).** Let $A_{ij}\sim\operatorname{Bernoulli}(p)$ independently for $i\ne j$, with $A_{ii}=0$. The directed Erdős–Rényi model $G(n,p)$ has $N=n(n-1)$ possible arcs.
+**Definition 6.1 (Directed independent-edge model).** Let $A_{ij}\sim\mathrm{Bernoulli}(p)$ independently for $i\ne j$, with $A_{ii}=0$. The directed Erdős–Rényi model $G(n,p)$ has $N=n(n-1)$ possible arcs.
 
 **Proposition 6.1 (Edge and degree distributions).** The random edge count $M$ and outgoing degree $K_i$ satisfy
 
 $
 \begin{aligned}
-M&\sim\operatorname{Binomial}(N,p),&
-K_i&\sim\operatorname{Binomial}(n-1,p),\\
+M&\sim\mathrm{Binomial}(N,p),&
+K_i&\sim\mathrm{Binomial}(n-1,p),\\
 \mathbb E[M]&=Np,&
 \mathbb E[K_i]&=(n-1)p,\\
-\operatorname{Var}(M)&=Np(1-p),&
-\operatorname{Var}(K_i)&=(n-1)p(1-p).
+\mathrm{Var}(M)&=Np(1-p),&
+\mathrm{Var}(K_i)&=(n-1)p(1-p).
 \end{aligned}
 $ These identities follow from independence and the Bernoulli moments.
 
