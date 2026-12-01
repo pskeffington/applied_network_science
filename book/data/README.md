@@ -1,5 +1,7 @@
 # Data guide: sources, files, and limits
 
+[Project home](../../README.md) · [Book contents](../outline.md) · [Flight-route laboratories](../../laboratories/flight_routes/README.md)
+
 This folder contains historical route examples, derived teaching fixtures, and an audit of an incomplete enriched-data upload. It does **not** contain a validated FAA flight-level fuel dataset. Keep the transportation network, flight operations, and fuel measures separate unless a source provides compatible records and join keys.
 
 ## Source map

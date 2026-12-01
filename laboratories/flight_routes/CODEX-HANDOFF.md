@@ -1,6 +1,8 @@
 # Codex execution register
 
-Authoring passes do not execute tests. Codex owns implementation, execution and evidence collection. All entries below are pending; no pass results asserted.
+[Laboratory guide](README.md) · [Recorded chapter tests](BOOK-R06.md) · [Data guide](../../book/data/README.md) · [Roadmap](../../ROADMAP.md)
+
+This is an execution and acceptance checklist, not a run log. The finite local regression for the implemented chapter laboratories is recorded in BOOK-R06. FR02–FR06 and FR08 have partial fixture evidence; their full empirical, source and independent-review gates remain open. FR12–FR13 are design/acquisition tasks. Do not treat any checklist entry as a completed gate without its evidence.
 
 | Gate | Scope | Acceptance evidence |
 |---|---|---|

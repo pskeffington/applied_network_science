@@ -1,5 +1,7 @@
 # Production artwork
 
+[Project home](../../README.md) · [Artwork index](../README.md) · [Proof 16](cover-proof16.svg) · [Composition evidence](proof16-evidence.json)
+
 Proof 16 is the current editable review candidate; proof 15 remains its source and historical version. The graph remains compact in the upper-right inset. California city nodes are registered to the outline's EPSG:3310 projection, and the Golden Coast Flights callout remains at the exact retained Beale coordinate. Analytical panels remain unlabeled.
 
 The communications dot has been replaced by a small background-layer shack with a visible antenna mast, door, and windows on the valley floor. The city network, signal beams, and shack are all ordered behind the U-2 layer. The aircraft therefore occludes the beams where they meet it. The cyan path shows the shack-to-aircraft uplink; the amber path returns from the aircraft to the Golden Coast Flights map marker.

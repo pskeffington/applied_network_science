@@ -1,5 +1,7 @@
 # BOOK-R06 — Enriched route laboratory integration
 
+[Laboratory guide](README.md) · [Book contents](../../book/outline.md) · [Data guide](../../book/data/README.md) · [Execution register](CODEX-HANDOFF.md)
+
 Status: implementation source committed; enriched empirical execution BLOCKED by empty partial export. Existing pinned historical results remain authoritative for their stated filters. The 44-field dictionary is a schema contract, not evidence of a populated dataset.
 
 Run from repository root with Python 3:
@@ -97,7 +99,7 @@ python -m unittest -v test_weighted_null_labs test_route_labs test_enriched
 
 Seven regression methods cover the weighted two-hop contribution of 32, ORD clustering of 1/3 versus weighted 5/22, uniform-weight equivalence and zero-strength handling, random graph boundary conditions, swap degree invariants, Chapter 7 modularity of 7/18, and 1008 exhaustive directed/undirected modularity comparisons (63 nonempty three-vertex digraphs times 8 binary label assignments times 2 direction conventions). All seven methods passed in the combined 43-test run recorded above. This verifies finite synthetic fixtures, not new empirical modularity or simulation statistics; the separate historical-data demonstration and full enriched-data validation remain distinct gates.
 
-R06.4 READY: spatial and temporal laboratories using synthetic timetables and explicit coordinate conventions; populated enriched coordinate input remains blocked.
+R06.4 is implemented and has recorded synthetic regression results (see below). Populated enriched coordinate input remains blocked.
 
 
 ## R06.4 — Spatial and temporal networks
@@ -116,4 +118,4 @@ python -m unittest -v test_spatial_temporal_labs test_weighted_null_labs test_ro
 
 Eight regression methods, including 3600 seeded timetable/query comparisons (300 fixtures, four origins, three transfer settings), static-versus-temporal counterexamples, simultaneous contact semantics, zero-transfer edge cases, nested observation windows and independent spherical distance checks, passed in the combined 43-test run recorded above. The Chapter 8 synthetic timetable requires earliest modeled arrival 20:00 for a 30-minute transfer and 19:10 for a 10-minute transfer. Coordinate acquisition, projection distortion analysis and measured aviation events remain separate pending tasks.
 
-R06.5 READY: optimization laboratory, independent shortest-path, spanning-tree, flow-cut and assignment certificates on synthetic and permitted historical fixtures.
+R06.5 is implemented and has recorded finite synthetic optimization tests (see above). Empirical optimization and independent review remain open.
