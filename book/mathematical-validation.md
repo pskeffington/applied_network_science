@@ -1,0 +1,111 @@
+# Mathematical validation record
+
+**Review date:** 2026-12-01  
+**Scope:** Mathematical statements, derivations, worked arithmetic, and proof sketches in the ten canonical chapters listed in [the book outline](outline.md). This checks internal mathematical validity under each chapter's stated assumptions. It is not an independent source-citation audit, empirical data reproduction, code audit, or publication review.
+
+**Method:** Re-derive identities from definitions, check domains and units, recompute finite examples, and check implications against their hypotheses. Data-derived observations and software behavior retain separate evidence gates.
+
+**Overall result:** Reviewed derivations and displayed synthetic examples are valid under their stated assumptions, with one notation correction in Chapter 2. Empirical totals, literature attributions, and implementations are not certified by this mathematical pass.
+
+| Chapter | Sectors reviewed | Result |
+|---|---|---|
+| 1 | Degree/strength sums, walk counts, bipartite projection, incidence Laplacian, examples | Verified |
+| 2 | Reachability, SCCs/condensation, Boolean closure, sector and boundary reduction, spectral test, port geometry | Verified; notation corrected |
+| 3 | Directed/undirected degree, density, strength, observation matrix | Verified |
+| 4 | Degree, distance, betweenness, Perron/PageRank, finite example | Verified |
+| 5 | Weighted walks, strengths, Barrat clustering, cost semantics | Verified mathematically |
+| 6 | Bernoulli/fixed-edge models, Poisson limit, degree swaps, geometric reception | Verified |
+| 7 | Clustering, modularity, participation, finite example | Verified |
+| 8 | Euclidean distance, temporal feasibility, DAG, Boolean temporal product | Verified |
+| 9 | Minimization, Dijkstra, MST, max-flow/min-cut, assignment, passenger model algebra | Verified under stated model conditions |
+| 10 | Typed/supra-adjacency, latency/throughput, reliability, information and queue equations | Verified under stated model conditions |
+
+## Chapter 1 — Graph theory and aviation network representation
+
+**Degree and strength conservation.** With rows as sources, summing row sums of a directed adjacency matrix gives the sum of all entries, counting each arc once; summing column sums gives the same double sum. Thus total in-degree and out-degree both equal |E|. For an undirected graph, each edge appears at both endpoints, so total degree is 2|E|. The same argument with weights gives equal directed in/out-strength totals and twice the undirected edge-weight total. In the displayed directed fixture, the degree vectors are (2,1,2,0) and (1,1,2,1); both total 5. Its weights total 580, and both total directed strengths equal 580.
+
+**Walk theorem.** A^0=I counts length-zero walks. If (A^r)_ih counts length-r walks, then (A^(r+1))_ij = sum_h (A^r)_ih A_hj partitions all walks by their unique penultimate vertex. Induction proves the result. The displayed A-to-D two-step walk A-C-D is unique. The complete loopless digraph has n-1 intermediate choices for a return walk and n-2 for distinct endpoints.
+
+**Bipartite projections.** (BB^T)_xy sums products over receivers and counts shared receivers; (B^TB)_rs counts shared aircraft. Diagonals are degrees, not self-communication. The displayed products and the recomputed aircraft projection after deleting (X,R) match the stated matrices.
+
+**Incidence Laplacian.** With one -1/+1 pair per edge, DD^T has degrees on its diagonal and -1 at adjacent off-diagonal entries, hence L=diag(k)-A. For any x, x^T L x = ||D^T x||^2 = sum_{edges {u,v}}(x_u-x_v)^2 >= 0. Therefore L is positive semidefinite and L1=0. On the U-V-W path, zero energy forces all three coordinates equal, proving the stated nullspace.
+
+## Chapter 2 — Connectivity, reduction, and aviation models
+
+**Reachability and SCCs.** Reachability is reflexive by the empty walk and transitive by concatenation. Mutual reachability is an equivalence relation (both directions are part of the relation); its classes are SCCs. In the Chapter 1 fixture A, B, C form one SCC and D a singleton. For an undirected graph, zero Laplacian energy is equivalent to equality across every edge, hence constancy on each component. Since ker(L)=ker(D^T), nullity equals component count.
+
+**Boolean closure.** At iteration k, the recurrence preserves all relations already found and adds paths routed through k, concatenating an i-to-k and k-to-j path with earlier internal vertices. Any walk can have cycles removed to become a path. After all vertices are allowed, this is reflexive transitive closure. The n-stage triple loop is O(n^3) time and O(n^2) space.
+
+**Condensation theorem.** An original path maps to a component walk. Conversely, choose an original edge witnessing each quotient arc and connect successive witnesses inside each SCC using strong connectivity; this lifts the quotient path to an original walk. A cycle among distinct quotient components would make them mutually reachable, contradicting maximal SCCs. Thus global SCC condensation is acyclic. A sector-preserving quotient need not be acyclic because cross-sector cycles may remain.
+
+**Sector and boundary reduction.** Q=H^T A H sums all weights from each source sector to each destination sector. Since H1_s=1_n, the sum of all Q entries equals the sum of all A entries, including diagonal weights. This does not preserve vertex-level reachability: a->b1 and b2->c yield sector arcs A->B->C while a cannot reach c. For boundary reduction, split an original path at inter-sector edges and replace each within-sector segment with its retained endpoint shortcut. Conversely, expand each shortcut to its witness path. This proves reachability equivalence for retained endpoints only. With p inputs and q outputs linked only through a hub, p+q original arcs become pq shortcuts; fill-in occurs when pq>p+q. No distance, cost, timing, capacity, or probability preservation is implied.
+
+**Port geometry and spectral connectivity.** For regular-polygon side midpoints, radial distance is R cos(pi/d), with adjacent angles 2pi/d, giving chord spacing 2R cos(pi/d) sin(pi/d)=R sin(2pi/d), as stated. The dot-product inequality is only a local supporting-half-plane condition; the chapter properly does not claim global obstacle clearance. For an undirected graph, the Rayleigh minimum on vectors orthogonal to 1 is zero exactly when a nonzero vector can be constant on each component while orthogonal to 1, which requires disconnection. For K7, L=7I-J has eigenvalues 0 and 7 (multiplicity 6), so lambda_2=7.
+
+**Correction.** The condensation statement contained \nu\leadsto v, i.e. Greek nu, where its vertex variable u was intended. The canonical chapter has been corrected to u\leadsto v. The mathematical claim is unchanged.
+
+## Chapter 3 — Degree, strength, and traffic
+
+For n>=2, a loopless directed simple graph has n(n-1) possible arcs and an undirected graph has n(n-1)/2 possible edges; the density denominators follow. In the four-airport undirected fixture, degrees (2,2,3,1), strengths (300,150,550,300), mean degree 2, density 2/3, distinct-edge weight total 650, and total vertex strength 1300 are correct. Removing BC leaves degrees (2,1,2,1), strengths (300,100,500,300), and density 3/6=1/2. For any rectangular additive-count matrix, summing all row totals and all column totals are the same finite double sum.
+
+## Chapter 4 — Centrality and hubs
+
+In the two-triangle fixture, D's distances sum to 10, giving closeness 6/10=3/5; A's sum is 15 and C's is 11, giving the table values. Nine cross-cluster unordered pairs pass through D, so its raw betweenness is 9 and normalized value 9/15. C and E each broker eight pairs. Two equal shortest paths split a pair's contribution as 1/2 each. In a tree, a pair's unique path uses v exactly when endpoints lie in different components after deleting v, so b(v)=sum_{i<j} n_i n_j.
+
+BFS path counts add only from the preceding distance layer; every shortest path has exactly one final predecessor. For an internal v, shortest-path decomposition gives contribution sigma_sv sigma_vt/sigma_st exactly when d_st=d_sv+d_vt. The listed fixture outputs and complexity bounds follow from all-source BFS plus the explicit pair/vertex loop.
+
+For connected undirected nonnegative adjacency, Perron–Frobenius yields a positive principal eigenvector unique up to scale. PageRank's transition matrix is T=alpha P+(1-alpha)1q^T; q_i>0 makes T strictly positive. A positive stochastic matrix has a unique stationary distribution, and summing the fixed-point equation preserves unit mass. The chapter's domain and model caveats are appropriate.
+
+## Chapter 5 — Weighted networks
+
+Expanding matrix products shows (W^r)_ij is the sum over all length-r vertex sequences of the product of edge weights; induction establishes the identity. The BOS-JFK-LAX contribution 4*8=32 is correct and is not itself an itinerary count.
+
+For equal positive weights w, s_i=k_iw. Every triangle at i appears as two ordered neighbor pairs, contributing w each, so Barrat's numerator is 2wt_i. Dividing by k_iw(k_i-1) recovers 2t_i/[k_i(k_i-1)], ordinary clustering. In the fixture BOS's coefficient is 1; ORD's numerator 250 and denominator 1100 give 5/22. Zero strength lies outside the formula's domain, correctly identified. Worldwide source counts and airport rankings are data-derived and remain pending independent reproduction.
+
+## Chapter 6 — Probability and random networks
+
+There are N=n(n-1) independent Bernoulli arcs, so M is Binomial(N,p); each outgoing degree is Binomial(n-1,p). Their means and variances follow by summing independent Bernoulli moments. In G(n,m), each possible arc has inclusion probability m/N, so E[K_i]=(n-1)m/N=m/n; the stated hypergeometric law has n-1 marked outgoing arcs among N possible arcs.
+
+For p=lambda/(n-1) and fixed k, the binomial coefficient term converges to lambda^k/k!, while (1-p)^(n-1-k) converges to exp(-lambda), proving the Poisson limit. The calibrated expected degree is 37273/3330 approximately 11.19, and density approximately 0.0033623.
+
+A directed double-edge swap preserves the multiset of sources and destinations, hence each in/out-degree. It does not imply mixing or uniform sampling. Under independent constant-p reception trials, P(X=i)=p(1-p)^(i-1) and E[X]=sum_{j>=0}P(X>j)=1/p. At p=.8, P(X=3)=.032 and three misses have probability .008.
+
+## Chapter 7 — Community structure
+
+There are choose(k_i,2) unordered neighbor pairs, and each triangle closes one, yielding C_i=2t_i/[k_i(k_i-1)]. In modularity, each internal undirected edge appears twice; summing the degree-product block gives d_c^2. Thus Q=sum_c[l_c/m-(d_c/(2m))^2]. A single block has l=m,d=2m and Q=0. The two-region fixture has each term 4/9-(9/18)^2=7/36, total 7/18. BOS's participation is 1-(2/3)^2-(1/3)^2=4/9; ACK's is zero. Clustering values BOS=1, ACK=1/3, HYA=0 by convention are correct.
+
+## Chapter 8 — Spatial and temporal networks
+
+Planar distance is the Euclidean norm of horizontal coordinate differences; adding altitude adds its squared difference. Distance/speed has units of time. The 300-400-500 example yields 500 km and one hour at 500 km/h. If every time-expanded edge strictly increases time, a cycle would imply t0<t1<...<tr=t0, impossible. The strict-time condition matters; zero-time edges need separate treatment.
+
+With 30-minute transfer, the 14:40 connection is infeasible and 15:30 feasible, arriving 20:00. With 10 minutes, both are feasible and earliest arrival is 19:10. Boolean products of I OR A_t allow waiting and compose one transition per time slice under the stated semantics. Nested observation windows with fixed record inclusion have monotone union edge sets.
+
+## Chapter 9 — Optimization
+
+A real objective on a nonempty finite feasible set attains its minimum. For Dijkstra, if a shorter path to a supposedly settled vertex existed, its first unsettled vertex would have a tentative label no greater than that path prefix; nonnegative remaining costs contradict selection of the smallest tentative label. The fixture costs are 9 direct, 8 via ORD, and 9 via DEN.
+
+Leaf deletion and induction prove a finite tree has n-1 edges. Kruskal's exchange argument replaces a heavier cut-crossing edge with a minimum crossing edge without increasing cost; ties can yield multiple trees. Fixture cost is 1+2+3=6.
+
+For any feasible flow and cut S, conservation cancels internal flows; net crossing flow equals value and cannot exceed outgoing cut capacity. If no residual s-to-t path exists, residual-reachable S has all outgoing original arcs saturated and incoming original arcs at zero flow (otherwise a reverse residual arc would expand S). Thus flow value equals cut capacity, certifying maximum flow. The fixture sends 7 and matches cut 4+3. Removing ORD->DEN limits the two branches to 3+3=6, matching the stated cut.
+
+The assignment row minima sum to 2+2+1=5, a lower bound; the feasible diagonal assignment attains 5 and is optimal. Pareto dominance is the componentwise partial order; weighted sums can miss nondominated points in discrete/nonconvex feasible sets.
+
+In the passenger example, large-minus-small incremental contribution is 20*120-1000-300p=1400-1000-300p. Thus incremental break-even passengers are (1000+300p)/120: 11.9083... at p=1.43, requiring 12 integer passengers; 16.7333... at p=3.36, requiring 17. Expanding (F0+deltaF)(m0+deltam)-F0m0 proves the longitudinal decomposition. These derivations do not validate data inputs or solver output.
+
+## Chapter 10 — Multilayer networks and communication mathematics
+
+The restricted four-node chain has one length-three walk from ISS to mission control and no length-four walk, so (A^3)_1,4=1 and A^4=0. Supra-adjacency blocks have dimensions nO-by-nO, nO-by-nP, nP-by-nO, nP-by-nP; the full matrix is square and off-diagonal blocks encode only declared transitions.
+
+For each store-and-forward link, d/c, S/R, queue, and processing terms have units of seconds when rates are positive. Serialization is .10+.05+.01=.16 s; propagation .12+.12+.01=.25 s; plus .02 s gives .43 s. Doubling message size adds .16 s, giving .59 s. Steady pipeline throughput cannot exceed the minimum link rate, 10 Mbit/s; it is distinct from single-message latency.
+
+Series delivery is the intersection of link-success events; only independence licenses multiplying marginal probabilities. .99*.98*.995=.965349. For two independent alternative paths, at least one succeeds with probability 1-(1-p1)(1-p2); shared components may break independence.
+
+Shannon B log2(1+P/N) has bit/s units when B is Hz and P/N is dimensionless linear ratio. Free-space loss 20 log10(4 pi d/lambda) has a dimensionless logarithm argument when d and lambda use matching units and yields dB. Little's law L=lambda W is dimensionally records = records/s times seconds; with the stated example it gives 20*.25=5 records, subject to stable long-run population, boundary, and finite-mean conditions. These are model checks, not measured performance.
+
+## Open validation boundaries
+
+This mathematical review does not independently certify OpenFlights counts/checksums, airport rankings, reachability or centrality previously computed; source metadata and equation/page attributions; implemented algorithms, runtimes or laboratory outputs; passenger-allocation inputs or solver results; or claims about current operational aviation/communications systems. Those require the source and code/test gates recorded elsewhere in the repository.
+
+## Review record
+
+This dossier is committed alongside the canonical chapters to preserve the reasoning. Update the affected proof entry and record the new chapter revision if the mathematics changes.
