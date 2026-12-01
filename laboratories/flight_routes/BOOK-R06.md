@@ -25,3 +25,18 @@ Outputs: profile.json (raw SHA-256, header, row quality, missingness, distinct c
 Seven representations: adjacency, record weights, geographic distance candidates, airline-airport affiliation, country counts, airport-equipment affiliation, carrier layers. Export formats are sparse tuples, not dense matrices. Country self-edges represent domestic records. Equipment codes are listed types, not realized aircraft operations. Carrier identities require numeric IDs; unknowns do not become invented nodes.
 
 Acceptance requires populated full CSV, upstream revision and join/filter documentation, licensing/attribution, source digest, validated entity conflicts, independent calculations, and dated execution evidence. No timestamps, actual departures, capacity, ADS-B or ACARS records are supplied. Do not replace existing pinned datasets until reconciled.
+
+## R06.1 — Enriched regression gate
+Source revisions c5f0f17 and d739407 introduce eight synthetic test methods. Execution remains pending; full enriched input remains blocked.
+
+## R06.2 — Historical graph laboratories
+[route_labs.py](route_labs.py) and [test_route_labs.py](test_route_labs.py) implement Chapters 1–4 using existing populated historical fixtures. Run from repository root:
+
+```sh
+python laboratories/flight_routes/route_labs.py core7
+python laboratories/flight_routes/route_labs.py regional17
+cd laboratories/flight_routes
+python -m unittest -v test_route_labs test_enriched
+```
+
+Five historical regression methods include exact count-table reconciliation, regional metric comparison, tied shortest paths, disconnected vertices and exhaustive enumeration of all 4096 loopless directed graphs on four labeled vertices. Brandes scores are compared using exact fractions against a separate shortest-path counting oracle; BFS reachability is compared with Boolean closure. These are authored checks, not executed results. The small-graph closure and pair oracle are not intended for worldwide analysis. Preserve source hashes, stdout, test results and Python version in the acceptance record. R06.3 READY: weighted networks, null models and community statistics on these fixtures; acceptance of R06.2 remains pending.
