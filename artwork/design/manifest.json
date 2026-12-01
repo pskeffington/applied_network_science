@@ -18,27 +18,35 @@
     },
     {
       "id": "04_california",
-      "status": "blocked: Census archive unavailable in execution environment; provenance reporting added"
+      "status": "source-derived California outline; coordinate alignment review pending"
     },
     {
       "id": "05_analytics",
-      "status": "synthetic source-linked SVG draft; composite review pending"
+      "status": "unlabeled synthetic signal and reception illustration; composite review pending"
     },
     {
       "id": "06_network",
-      "status": "synthetic source-linked SVG draft; composite review pending"
+      "status": "weighted graph compressed into the upper-right analytical inset; unlabeled"
     },
     {
       "id": "06b_beale_airfield",
-      "status": "unlabeled Beale airfield vector schematic; runway and broad facility layout source-linked; visual review pending"
+      "status": "unlabeled Beale airfield vector schematic; runway and broad facility layout source-linked"
+    },
+    {
+      "id": "09_california_micro_network",
+      "status": "398 city nodes plus Beale anchor; 774 schematic nearest-neighbor links; unlabeled"
+    },
+    {
+      "id": "10_air_ground_comms",
+      "status": "illustrative ground-station-to-aircraft signal and aircraft return path to Beale; unlabeled"
     },
     {
       "id": "07_annotations",
-      "status": "blocked: Census archive unavailable in execution environment; provenance reporting added"
+      "status": "Beale AFB geographic callout retained; source validation recorded"
     },
     {
       "id": "08_typography",
-      "status": "draft"
+      "status": "book title and author line"
     }
   ],
   "reference": "Signals Over California.png",
@@ -46,11 +54,13 @@
     "02_atmosphere",
     "01_terrain",
     "03_u2",
+    "10_air_ground_comms",
     "04_california",
     "05_analytics",
     "06_network",
     "06b_beale_airfield",
+    "09_california_micro_network",
     "07_annotations",
     "08_typography"
   ]
-}
+}\n

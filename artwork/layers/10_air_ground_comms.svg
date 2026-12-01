@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2700" viewBox="0 0 1800 2700">
+<g id="air-ground-communications" fill="none">
+  <desc>Illustrative two-way communications: a conceptual ground radio station beams to the aircraft, which returns a link to the Beale AFB map node. This schematic does not depict surveyed facilities, a specific flight, or measured transmissions.</desc>
+  <path d="M790 1393 Q810 1190 1020 1095" stroke="#8dd6f5" stroke-width="13" stroke-opacity=".12"/>
+  <path d="M790 1393 Q810 1190 1020 1095" stroke="#a5e3ff" stroke-width="2.8" stroke-opacity=".82" stroke-dasharray="10 9"/>
+  <path d="M1030 1097 Q680 1255 313.84 1581.8" stroke="#ffc875" stroke-width="13" stroke-opacity=".11"/>
+  <path d="M1030 1097 Q680 1255 313.84 1581.8" stroke="#ffc875" stroke-width="2.8" stroke-opacity=".84" stroke-dasharray="9 10"/>
+  <g id="ground-radio-station" transform="translate(790 1393)" stroke="#b8eaff" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="21" fill="#092a46" fill-opacity=".72" stroke="#8dd6f5" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M0 7V-25 M-12 8H12 M-7 7L0-25L7 7 M-5-13H5" stroke-width="2.5"/>
+    <path d="M-12-29 A17 17 0 0 1 -12-5 M12-29 A17 17 0 0 0 12-5" stroke-width="1.8" opacity=".78"/>
+    <circle cy="-25" r="3.5" fill="#e5fbff" stroke="none"/>
+  </g>
+  <g id="aircraft-radio-endpoint" transform="translate(1020 1095)" stroke="#a5e3ff" stroke-linecap="round">
+    <path d="M-18-5Q0-20 18-5 M-11 1Q0-8 11 1" stroke-width="2" opacity=".86"/>
+    <circle r="4" fill="#e5fbff" stroke="none"/>
+  </g>
+  <circle cx="313.84" cy="1581.8" r="11" fill="#ffc875" fill-opacity=".22"/>
+  <circle cx="313.84" cy="1581.8" r="4.5" fill="#fff0cb"/>
+</g></svg>
