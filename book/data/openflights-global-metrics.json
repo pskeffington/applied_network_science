@@ -1,0 +1,73 @@
+{
+  "source_rows": 67663,
+  "accepted_rows": 67228,
+  "excluded_rows": 435,
+  "n": 3330,
+  "m": 37273,
+  "density": 0.003362298916519403,
+  "mean_out_degree": 11.193093093093093,
+  "scc_count": 45,
+  "largest_scc": 3259,
+  "top_out_degree": [
+    {
+      "id": "340",
+      "airport": "FRA",
+      "degree": 239,
+      "record_strength": 497
+    },
+    {
+      "id": "1382",
+      "airport": "CDG",
+      "degree": 237,
+      "record_strength": 524
+    },
+    {
+      "id": "580",
+      "airport": "AMS",
+      "degree": 232,
+      "record_strength": 453
+    },
+    {
+      "id": "1701",
+      "airport": "IST",
+      "degree": 225,
+      "record_strength": 356
+    },
+    {
+      "id": "3682",
+      "airport": "ATL",
+      "degree": 217,
+      "record_strength": 915
+    },
+    {
+      "id": "3830",
+      "airport": "ORD",
+      "degree": 206,
+      "record_strength": 558
+    },
+    {
+      "id": "3364",
+      "airport": "PEK",
+      "degree": 206,
+      "record_strength": 535
+    },
+    {
+      "id": "346",
+      "airport": "MUC",
+      "degree": 191,
+      "record_strength": 368
+    },
+    {
+      "id": "4029",
+      "airport": "DME",
+      "degree": 187,
+      "record_strength": 322
+    },
+    {
+      "id": "3670",
+      "airport": "DFW",
+      "degree": 187,
+      "record_strength": 469
+    }
+  ]
+}
