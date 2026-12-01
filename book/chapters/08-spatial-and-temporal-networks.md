@@ -58,5 +58,13 @@ Codex: acquire pinned airport coordinates; validate IDs and coordinate bounds; c
 
 A path in a static graph is a structural possibility. Adding explicit coordinates and event times permits different questions about modeled distances and feasible sequences. Chapter 9 uses these distinctions to formulate objectives and constraints rather than equating every graph path with an optimum.
 
+## 8.8 Temporal reachability and chronological order
+
+Holme and Saramäki (2012), sections 4.2–4.3, printed p. 105, Figure 5 (ANS-S088; MX027), review time-respecting paths and empirical airline connectivity under waiting-time constraints. Their instantaneous-contact convention allows nondecreasing contact times. For finite-duration flight and data-transfer events, require arrival plus any declared processing or transfer delay to precede the next departure. A static union can contain a path that cannot occur in chronological order.
+
+For a synthetic data-delivery scenario, a storm-research instrument reports to a field archive at time 2. The archive's earlier contact with a downstream scientific repository at time 1 cannot forward that report. A later contact at time 3 can do so if the report is retained and all modeled transfer constraints hold. The same logical distinction appears in delay-tolerant networks. These times are fictional event indices, not actual campaign logs.
+
+For a discrete instantaneous-contact model permitting at most one traversal per time slice and unlimited waiting, define B_t=I OR A_t and use Boolean matrix multiplication in chronological order B_1 B_2 ... B_T under the row-source convention. The identity permits waiting; the product describes the existence of an eligible walk. It is an original instructional derivation, not a quoted source equation. Other within-slice semantics require a different construction. Neither OpenFlights nor the Starling abstracts supply actual contact schedules.
+
 ## Review gate
 No tests, coordinate downloads or numerical distance calculations performed. Airport coordinate provenance and temporal dataset acquisition pending. All examples involving schedules or receivers are hypothetical.
