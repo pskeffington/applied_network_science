@@ -23,7 +23,7 @@ The existing numbered Markdown statements are preserved as authored. Native theo
 ## Acceptance
 Record source commit, tool versions, exact command, exit status, PDF SHA-256, page count, unresolved references, overfull boxes and visual review of cover, equations, tables and figures. Computational laboratory tests remain a separate gate. See [R03 handoff](R03-HANDOFF.md).
 
-The selected PDF cover raster is [`artwork/exports/cover-proof11.png`](../../artwork/exports/cover-proof11.png). Its relocation does not change the selected cover or its bytes.
+The selected PDF cover raster is [`artwork/exports/cover-proof11.png`](../../artwork/exports/cover-proof11.png). Its relocation does not change the selected cover or its bytes. Proof 11 is the sole authoritative working cover; all proofs 12–17 are IN ERROR by author direction and ineligible for release. See [artwork disposition](../../artwork/design/manifest.json). Print acceptance remains open.
 
 ## Release workflow
 

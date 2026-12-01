@@ -1,9 +1,30 @@
 # Cover artwork
 
-[Project home](../README.md) · [Production artwork](production/README.md) · [Geographic control](geography/README.md) · [Selected SVG proof 11](production/cover-proof11.svg)
+[Project home](../README.md) · [Production artwork](production/README.md) · [Geographic control](geography/README.md) · [Authoritative SVG proof 11](production/cover-proof11.svg) · [Proof disposition and layer manifest](design/manifest.json)
 
-Editable SVG layers, 1800 × 2700 design units (2:3). The [original rendering](references/Signals%20Over%20California.png) is a visual reference, not a master. Raster proofs are stored in [exports/](exports/); editable masters and builders remain in production/. Source history: https://www.beale.af.mil/Information/Fact-Sheets/Display/Article/279933/beales-history-past-to-present/ and https://www.beale.af.mil/Information/Fact-Sheets/Display/Article/279932/9th-reconnaissance-wing/. U-2 assignment July 1, 1976; first arrival July 12, 1976. U-2S proportions: https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104560/u-2stu-2s/ (105 ft span, 63 ft length). Geographic source: https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html. Beale is east of Marysville: https://www.airnav.com/airport/BAB. Use public city-scale geography only, no operational details. Network links are synthetic. No specific flight or airframe is depicted.
+## Author decision — 2026-12-01
 
-Pass 01: atmosphere and typography drafts. Pass 02: import Census state boundary, project map and annotation together, check placement against source. Pass 03: original aircraft silhouette with published proportions; review against official photos. Pass 04: terrain and synthetic graph. Pass 05: composite and visual QA. Pass 12: shape the unlabeled vector inset to the broad Beale Runway 15/33 orientation and airfield arrangement shown in the FAA airport diagram. Pass 13: integrate the Beale schematic into proof 12 and remove visible labels from analytical panels. Pass 14: compress the graph into the upper-right inset; add an unlabeled California city micro-network and illustrative ground-station-to-aircraft-to-Beale communication paths. Pass 15: recalibrate the city nodes to the California outline's EPSG:3310 projection and rename the existing Beale marker to Golden Coast Flights at the exact same map coordinate. Pass 16: place the ground communications station on the valley floor, represent it with a small background-layer shack and antenna, and retain both signal directions behind the U-2. Pass 17: remove the shack, antenna, uplink and return path while retaining the map marker. City links are schematic; population hubs are lightly emphasized. No print acceptance yet.
+**Proof 11 is the sole authoritative working master. Every subsequent cover proof (12–17) is IN ERROR.** These rejected files are preserved as historical evidence, not alternatives, candidates, or bases for future artwork. Do not delete or overwrite the selected SVG or its raster. Any new cover revision must begin from proof 11, maintain independent editable layers, and receive explicit author review before selection.
 
-Reference layout measurements, the FAA source, and geographic control are documented in artwork/design/reference-layout.md. The landing page uses [proof 11](production/cover-proof11.svg). Proofs 16 and 17 are archived editable development alternatives. See the [production guide](production/README.md), [proof 16 evidence](production/proof16-evidence.json) and [proof 17 evidence](production/proof17-evidence.json).
+The [original rendering](references/Signals%20Over%20California.png) is a visual reference, not a master. The authoritative 1800 × 2700 (2:3) cover consists of the self-contained SVG with 16 named Inkscape layers. The California outline and BEALE AFB annotation remain locked together. The aircraft, atmospheric elements, analytical insets, decorative synthetic networks, and typography remain separate groups. Numeric layer IDs (including 10 and 11) are independent of cover proof numbers.
+
+## Proof status
+
+| Proof | Disposition |
+|---|---|
+| 06–10 | Historical raster proofs; not selected |
+| 11 | AUTHORITATIVE WORKING BASELINE; selected SVG and raster; print approval pending |
+| 12 | **IN ERROR** — rejected, historical only |
+| 13 | **IN ERROR** — rejected, historical only |
+| 14 | **IN ERROR** — rejected, historical only |
+| 15 | **IN ERROR** — rejected, historical only |
+| 16 | **IN ERROR** — rejected, historical only |
+| 17 | **IN ERROR** — rejected, historical only |
+
+[Design manifest](design/manifest.json) records each rejected proof's SVG, builder, evidence blob and rejected layer sources, as well as the exact selected proof 11 stack. The old loose-layer composition is not a reconstruction of proof 11. Rejected assets remain byte-preserved, and historical evidence describes development work only; it confers no acceptance.
+
+## Source and modeling boundary
+
+The source history, design provenance and geographic controls remain recorded in [reference layout](design/reference-layout.md) and [production evidence](production/proof11-evidence.json). Beale/U-2 context: https://www.beale.af.mil/Information/Fact-Sheets/Display/Article/279933/beales-history-past-to-present/ and https://www.beale.af.mil/Information/Fact-Sheets/Display/Article/279932/9th-reconnaissance-wing/. Public U-2S proportions: https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104560/u-2stu-2s/ (105 ft span, 63 ft length). California geographic source: https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html. Use public city-scale geography only. Network links and analytical models are illustrative, not operational or empirical. No specific flight or airframe is depicted.
+
+Next acceptance gate: inspect the proof 11 layer stack and render from that master, check typography, geographic lock and raster output, then request author approval. No new print acceptance or artwork change is claimed by this disposition correction.

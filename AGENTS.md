@@ -19,7 +19,7 @@ Use machine/chapter-map.json for chapter-to-code links and machine/repository-ma
 - Keep transportation, observation, communication, navigation and processing edges distinct. Historical route records are not current schedules, departures, passenger volume or seat capacity.
 - Distinguish synthetic fixtures, proposed models, source descriptions and observed data. No operational flight guidance or private communications interception.
 - Never mark a planned or historical test as a new pass. Record exact commands, input revision and outputs. Preserve the rejected enriched-data audit; do not invent FAA fuel data.
-- Cover proof 11 is selected for the landing page and PDF builder. Later proofs are retained development alternatives.
+- Cover proof 11 is the sole authoritative working baseline for the landing page and PDF builder. Proofs 12–17 and their derivative assets are **IN ERROR** by author direction (2026-12-01), retained only as rejected historical evidence. Never resume from, export for release, or promote a post-11 proof. Use the actual editable proof 11 master and its locked layers; consult `artwork/design/manifest.json`. Numeric layer IDs are not proof numbers. Print acceptance remains open.
 - The Chapter 11 research crosswalk is not an eleventh canonical chapter.
 - Refresh machine indexes when paths or mappings change. Run the index validator and relevant scoped tests before asserting acceptance.
 

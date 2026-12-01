@@ -14,7 +14,9 @@ The [supplied original rendering](../references/Signals%20Over%20California.png)
 | Beale callout in reference | near (240, 820) | use the geographic source contract, not this visual position |
 | Author line | centered near y 1,430 | centered near y 2,514 |
 
-## Pass 12 — Beale airfield inset
+## Pass 12 — Beale airfield inset (IN ERROR; rejected history)
+
+Author decision, 2026-12-01: all proofs after 11 are IN ERROR. The following section is retained solely as a historical design record; do not apply its changes to proof 11 or treat it as current source guidance.
 
 The editable layer artwork/layers/06b_beale_airfield.svg now follows the broad layout shown in the FAA Beale AFB airport diagram: the single Runway 15/33 alignment runs northwest to southeast; a parallel taxiway and diagonal connectors lead to a central apron and facility group on the east side; warm-up areas sit near the northwest and southeast runway areas. Runway and facility shapes are simplified for the cover, not a navigation chart or surveyed drawing. The inset contains no visible titles, labels, or legend.
 

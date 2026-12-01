@@ -216,3 +216,7 @@ PUB-03 implementation: fictional event fixture, deterministic generator, eight t
 PUB-04 implementation: abstract adjacent-event graph, count and normalization matrices, conceptual Mermaid drawing and three additional Python tests committed. JS reproduction matched 600 parsed records, 372 adjacent recorded pairs (248 complete, 124 incomplete). Python runtime and independent review pending; PUB-05 instructional drafting may use this scoped fictional fixture but publication acceptance remains blocked.
 
 PUB-05 supplementary laboratory and instructor solutions implemented; committed CSV calculations independently recomputed in JavaScript against PUB-04 manifest. Canonical chapters unchanged. Python execution, independent review, rendered acceptance and outstanding public archives remain open. Next: runtime and source acquisition gates, then integrate only accepted cases.
+
+## Cover artwork correction — 2026-12-01
+
+Author directed that all cover proofs after 11 be marked IN ERROR. Proof 11 is the sole working master; preserve its 16 named layers, locked California/Beale geography and selected raster. Proofs 12–17 and their derivative artwork are rejected history only; no further work from that chain. See [cover status and layer manifest](artwork/design/manifest.json) and [production workflow](artwork/production/README.md). Next gate: render and review proof 11 from its existing self-contained master; publisher specification and author print approval remain open. No new render or print acceptance claimed.

@@ -1,4 +1,263 @@
 {
+  "status": "PROOF_11_ONLY",
+  "decision_date": "2026-12-01",
+  "decision": "Author directed that every cover proof after 11 be marked in error. Preserve proof 11 and historical rejected assets unchanged; no promotion or further development from rejected proofs.",
+  "selected_proof": {
+    "proof": 11,
+    "status": "AUTHORITATIVE_WORKING_BASELINE",
+    "master": {
+      "path": "artwork/production/cover-proof11.svg",
+      "git_blob_sha": "872e579ea224ffc4ff9535c506e5676327e24959"
+    },
+    "raster": {
+      "path": "artwork/exports/cover-proof11.png",
+      "git_blob_sha": "97f66fe73c02e498fa50566b68913bffde6e8713"
+    },
+    "canvas": {
+      "width": 1800,
+      "height": 2700
+    },
+    "production_layers_back_to_front": [
+      {
+        "order": 1,
+        "id": "01_02_landscape_atmosphere",
+        "label": "01_02_landscape_atmosphere"
+      },
+      {
+        "order": 2,
+        "id": "10_atmospheric_grade",
+        "label": "Cool atmospheric grade"
+      },
+      {
+        "order": 3,
+        "id": "10_foreground_haze",
+        "label": "Procedural atmospheric mist"
+      },
+      {
+        "order": 4,
+        "id": "10_technical_grid",
+        "label": "Decorative technical grid"
+      },
+      {
+        "order": 5,
+        "id": "09_marker_lighting",
+        "label": "Beale annotation accent"
+      },
+      {
+        "order": 6,
+        "id": "04_07_locked_geography",
+        "label": "California + Beale (locked geographic pair)"
+      },
+      {
+        "order": 7,
+        "id": "09_cartographic_texture",
+        "label": "Synthetic cartographic texture"
+      },
+      {
+        "order": 8,
+        "id": "03_aircraft",
+        "label": "03_aircraft"
+      },
+      {
+        "order": 9,
+        "id": "11_analytical_inset",
+        "label": "Analytical inset and synthetic signal"
+      },
+      {
+        "order": 10,
+        "id": "06_network",
+        "label": "06_network"
+      },
+      {
+        "order": 11,
+        "id": "06b_illustrative_valley_links",
+        "label": "Illustrative valley links"
+      },
+      {
+        "order": 12,
+        "id": "09_valley_lighting",
+        "label": "Synthetic network illumination"
+      },
+      {
+        "order": 13,
+        "id": "05_analytics",
+        "label": "05_analytics"
+      },
+      {
+        "order": 14,
+        "id": "11_valley_highlights",
+        "label": "Valley node highlights"
+      },
+      {
+        "order": 15,
+        "id": "11_foreground_mesh",
+        "label": "Decorative foreground connectivity"
+      },
+      {
+        "order": 16,
+        "id": "08_typography",
+        "label": "08_typography"
+      }
+    ],
+    "locked_geography_id": "04_07_locked_geography",
+    "locked_geography_sha256": "1c01e85fa72077cc40b8f83ea9b81e773df7d07d9e65699007e0f5b5b4c17edd",
+    "visible_map_label": "BEALE AFB",
+    "metadata_note": "The retained SVG's internal title says production proof 04; canonical identity is the pinned proof 11 path and Git blob, not this legacy title.",
+    "print_acceptance": false
+  },
+  "rejected_proofs": [
+    {
+      "proof": 12,
+      "status": "IN_ERROR",
+      "reason": "Author rejected all cover work after proof 11 on 2026-12-01; specific defects not adjudicated.",
+      "assets": [
+        {
+          "path": "artwork/production/cover-proof12.svg",
+          "git_blob_sha": "58516588972389eec14b9240d170c8c9221f720b"
+        },
+        {
+          "path": "artwork/production/build_proof12.py",
+          "git_blob_sha": "434607115e0f7ff608475754c0333320029e8e71"
+        },
+        {
+          "path": "artwork/production/proof12-evidence.json",
+          "git_blob_sha": "7c9bbaaecfd218ad5e06bdfe9c18c0263da3f953"
+        }
+      ],
+      "any_generated_exports": "IN_ERROR; not eligible for release, even if locally generated"
+    },
+    {
+      "proof": 13,
+      "status": "IN_ERROR",
+      "reason": "Author rejected all cover work after proof 11 on 2026-12-01; specific defects not adjudicated.",
+      "assets": [
+        {
+          "path": "artwork/production/cover-proof13.svg",
+          "git_blob_sha": "6b794683fd14a8aa7f0b7f7c1b4f93f38db3bb44"
+        },
+        {
+          "path": "artwork/production/build_proof13.py",
+          "git_blob_sha": "f2005e23618106fa76da1f33159e1a9f00f16fc4"
+        },
+        {
+          "path": "artwork/production/proof13-evidence.json",
+          "git_blob_sha": "a3cc4331a7f8ac2391331afbe187a69b4c3e5622"
+        }
+      ],
+      "any_generated_exports": "IN_ERROR; not eligible for release, even if locally generated"
+    },
+    {
+      "proof": 14,
+      "status": "IN_ERROR",
+      "reason": "Author rejected all cover work after proof 11 on 2026-12-01; specific defects not adjudicated.",
+      "assets": [
+        {
+          "path": "artwork/production/cover-proof14.svg",
+          "git_blob_sha": "f1abcde1622b3b1fafb0e80eda052cdff83f4d43"
+        },
+        {
+          "path": "artwork/production/build_proof14.py",
+          "git_blob_sha": "fa5ae11c1e7f6036c39ae747bad7361bb707b3d2"
+        },
+        {
+          "path": "artwork/production/proof14-evidence.json",
+          "git_blob_sha": "d15882bd0c052d8d7afa6753edf2ca8c70c897b3"
+        }
+      ],
+      "any_generated_exports": "IN_ERROR; not eligible for release, even if locally generated"
+    },
+    {
+      "proof": 15,
+      "status": "IN_ERROR",
+      "reason": "Author rejected all cover work after proof 11 on 2026-12-01; specific defects not adjudicated.",
+      "assets": [
+        {
+          "path": "artwork/production/cover-proof15.svg",
+          "git_blob_sha": "624e68d0c4c01747600e1d5de3f2617d81bb69ca"
+        },
+        {
+          "path": "artwork/production/build_proof15.py",
+          "git_blob_sha": "fd2352e912462d576737c6a7184ee5c74ee1a570"
+        },
+        {
+          "path": "artwork/production/proof15-evidence.json",
+          "git_blob_sha": "4fbe9d91c20546e408b5f81a139d067647be8beb"
+        }
+      ],
+      "any_generated_exports": "IN_ERROR; not eligible for release, even if locally generated"
+    },
+    {
+      "proof": 16,
+      "status": "IN_ERROR",
+      "reason": "Author rejected all cover work after proof 11 on 2026-12-01; specific defects not adjudicated.",
+      "assets": [
+        {
+          "path": "artwork/production/cover-proof16.svg",
+          "git_blob_sha": "b0dda606506b2a65341400f0e32860731d8df10b"
+        },
+        {
+          "path": "artwork/production/build_proof16.py",
+          "git_blob_sha": "f26784f6fcad407daf4a3eab9c9c7827a68d0a79"
+        },
+        {
+          "path": "artwork/production/proof16-evidence.json",
+          "git_blob_sha": "88f004278f6e6a2c9851e100cfbd0b178d557a35"
+        }
+      ],
+      "any_generated_exports": "IN_ERROR; not eligible for release, even if locally generated"
+    },
+    {
+      "proof": 17,
+      "status": "IN_ERROR",
+      "reason": "Author rejected all cover work after proof 11 on 2026-12-01; specific defects not adjudicated.",
+      "assets": [
+        {
+          "path": "artwork/production/cover-proof17.svg",
+          "git_blob_sha": "4d17df76fbef815511d0831415b7a934d2dbd622"
+        },
+        {
+          "path": "artwork/production/build_proof17.py",
+          "git_blob_sha": "a02b2ba91929ec2449d22369f0b0a1aeb8957ec9"
+        },
+        {
+          "path": "artwork/production/proof17-evidence.json",
+          "git_blob_sha": "f116c955ddab0e9f7d0efc4db7cee1ba900e5089"
+        }
+      ],
+      "any_generated_exports": "IN_ERROR; not eligible for release, even if locally generated"
+    }
+  ],
+  "rejected_post11_layer_sources": [
+    {
+      "path": "artwork/layers/06b_beale_airfield.svg",
+      "git_blob_sha": "5e41add7e8be29cc62a4a3436727da4ce785306f",
+      "id": "06b_beale_airfield",
+      "status": "IN_ERROR_FOR_COVER",
+      "reason": "Post-proof-11 development source; retained as historical material only."
+    },
+    {
+      "path": "artwork/layers/09_california_micro_network.svg",
+      "git_blob_sha": "867af1d6dfafefbd22a3c7e8a762062660e815bc",
+      "id": "09_california_micro_network",
+      "status": "IN_ERROR_FOR_COVER",
+      "reason": "Post-proof-11 development source; retained as historical material only."
+    },
+    {
+      "path": "artwork/layers/10_air_ground_comms.svg",
+      "git_blob_sha": "08f3e79db049e059ca8e67acc566ff8f89ed44c1",
+      "id": "10_air_ground_comms",
+      "status": "IN_ERROR_FOR_COVER",
+      "reason": "Post-proof-11 development source; retained as historical material only."
+    },
+    {
+      "path": "artwork/layers/11_ground_comm_shack.svg",
+      "git_blob_sha": "44baadca75b6e8f2ffe45af3db99555e4276f37c",
+      "id": "11_ground_comm_shack",
+      "status": "IN_ERROR_FOR_COVER",
+      "reason": "Post-proof-11 development source; retained as historical material only."
+    }
+  ],
+  "composition_status": "IN_ERROR_FOR_PRODUCTION: legacy loose-layer composition includes rejected post-11 assets; never use to reconstruct proof 11. The following legacy fields are kept for draft/history compatibility.",
   "canvas": {
     "width": 1800,
     "height": 2700
@@ -6,43 +265,53 @@
   "layers": [
     {
       "id": "01_terrain",
-      "status": "stylized vector landscape draft; geographic and visual review pending"
+      "status": "stylized vector landscape draft; geographic and visual review pending",
+      "disposition": "HISTORICAL_LOOSE_LAYER_NOT_AUTHORITATIVE"
     },
     {
       "id": "02_atmosphere",
-      "status": "draft"
+      "status": "draft",
+      "disposition": "HISTORICAL_LOOSE_LAYER_NOT_AUTHORITATIVE"
     },
     {
       "id": "03_u2",
-      "status": "editable orthographic draft; visual review pending"
+      "status": "editable orthographic draft; visual review pending",
+      "disposition": "HISTORICAL_LOOSE_LAYER_NOT_AUTHORITATIVE"
     },
     {
       "id": "04_california",
-      "status": "Source-derived California outline; city nodes recalibrated to its EPSG:3310 projection"
+      "status": "Source-derived California outline; city nodes recalibrated to its EPSG:3310 projection",
+      "disposition": "HISTORICAL_LOOSE_LAYER_NOT_AUTHORITATIVE"
     },
     {
       "id": "05_analytics",
-      "status": "unlabeled synthetic signal and reception illustration; composite review pending"
+      "status": "unlabeled synthetic signal and reception illustration; composite review pending",
+      "disposition": "HISTORICAL_LOOSE_LAYER_NOT_AUTHORITATIVE"
     },
     {
       "id": "06_network",
-      "status": "weighted graph compressed into the upper-right analytical inset; unlabeled"
+      "status": "weighted graph compressed into the upper-right analytical inset; unlabeled",
+      "disposition": "HISTORICAL_LOOSE_LAYER_NOT_AUTHORITATIVE"
     },
     {
       "id": "06b_beale_airfield",
-      "status": "unlabeled Beale airfield vector schematic; runway and broad facility layout source-linked"
+      "status": "unlabeled Beale airfield vector schematic; runway and broad facility layout source-linked",
+      "disposition": "IN_ERROR_FOR_COVER"
     },
     {
       "id": "09_california_micro_network",
-      "status": "398 city nodes plus retained anchor; 780 connected schematic links; position-calibrated to outline"
+      "status": "398 city nodes plus retained anchor; 780 connected schematic links; position-calibrated to outline",
+      "disposition": "IN_ERROR_FOR_COVER"
     },
     {
       "id": "07_annotations",
-      "status": "Golden Coast Flights callout at the exact retained Beale map coordinate; map anchor unchanged"
+      "status": "Golden Coast Flights callout at the exact retained Beale map coordinate; map anchor unchanged",
+      "disposition": "HISTORICAL_LOOSE_LAYER_NOT_AUTHORITATIVE"
     },
     {
       "id": "08_typography",
-      "status": "book title and author line"
+      "status": "book title and author line",
+      "disposition": "HISTORICAL_LOOSE_LAYER_NOT_AUTHORITATIVE"
     }
   ],
   "reference": "artwork/references/Signals Over California.png",
@@ -62,12 +331,14 @@
     {
       "id": "10_air_ground_comms",
       "source": "artwork/layers/10_air_ground_comms.svg",
-      "status": "Historical proof16 source only; excluded from proof17."
+      "status": "Historical proof16 source only; excluded from proof17.",
+      "disposition": "IN_ERROR_FOR_COVER"
     },
     {
       "id": "11_ground_comm_shack",
       "source": "artwork/layers/11_ground_comm_shack.svg",
-      "status": "Historical proof16 source only; excluded from proof17."
+      "status": "Historical proof16 source only; excluded from proof17.",
+      "disposition": "IN_ERROR_FOR_COVER"
     }
   ]
 }

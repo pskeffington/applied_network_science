@@ -26,5 +26,5 @@
 - [Roadmap](ROADMAP.md): planned work and gates.
 
 ## Optional
-- [Artwork guide](artwork/README.md): selected proof 11 and historical alternatives. Retrieve large SVG and raster files only for visual tasks.
+- [Artwork guide](artwork/README.md): authoritative proof 11 and rejected post-11 history (IN ERROR). Retrieve large SVG and raster files only for visual tasks.
 - [RSNR research program](research/RSNR-research-program.md): research scope and acceptance gates.

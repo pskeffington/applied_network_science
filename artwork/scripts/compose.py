@@ -7,6 +7,7 @@ p.add_argument("--draft",action="store_true")
 p.add_argument("--hide",action="append",default=[])
 p.add_argument("--output",type=Path,default=root/"cover.svg")
 a=p.parse_args()
+if not a.draft: p.error('IN ERROR for production: loose-layer composition is historical; use artwork/production/cover-proof11.svg. --draft is required for archival review.')
 m=json.loads((root/"design/manifest.json").read_text())
 order=m["composition_order"]
 if len(order)!=len(set(order)) or set(order)!={x["id"] for x in m["layers"]}: p.error("Invalid order")
@@ -36,7 +37,7 @@ for i in order:
     if i in a.hide: g.set("display","none")
     g.extend(list(src))
 if a.draft:
-    E.SubElement(out,"{"+ns+"}text",{"x":str(w/2),"y":str(h-40),"text-anchor":"middle","fill":"#f2efe8","font-size":"28"}).text="DRAFT - "+("MISSING "+", ".join(missing) if missing else "REVIEW PENDING")
+    E.SubElement(out,"{"+ns+"}text",{"x":str(w/2),"y":str(h-40),"text-anchor":"middle","fill":"#f2efe8","font-size":"28"}).text="IN ERROR - HISTORICAL DRAFT - "+("MISSING "+", ".join(missing) if missing else "REVIEW PENDING")
 a.output.parent.mkdir(parents=True,exist_ok=True)
 E.ElementTree(out).write(a.output,encoding="utf-8",xml_declaration=True)
 print(json.dumps({"missing":missing,"hidden":a.hide,"draft":a.draft}))

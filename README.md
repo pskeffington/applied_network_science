@@ -63,7 +63,7 @@ Both formats cover all ten chapters, with shared [learning outcomes, assessment 
 | Python exercises | [Combined regression](laboratories/flight_routes/BOOK-R06.md): 43 tests passed across six flight-route modules, recorded November 30, 2026. |
 | Empirical data | [Enriched route upload](book/data/README.md) rejected; populated export, provenance and flight-level fuel acquisition pending. |
 | References | [Literature registers](research/README.md) maintained; focused Chapter 9 source audit completed, broader verification open. |
-| Publication | [Static chapter check passed; full PDF build failed](book/production/R03-HANDOFF.md) on November 30, 2026. Landing artwork uses selected proof 11; proof 16 remains an editable development asset. |
+| Publication | [Static chapter check passed; full PDF build failed](book/production/R03-HANDOFF.md) on November 30, 2026. Landing artwork uses proof 11, the sole authoritative working cover. Proofs 12–17 are IN ERROR and retained only for historical traceability. |
 
 ## Machine-readable navigation
 
