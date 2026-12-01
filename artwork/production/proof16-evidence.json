@@ -1,0 +1,36 @@
+{
+  "proof": 16,
+  "source_svg": "cover-proof15.svg",
+  "background_shack": {
+    "position": [
+      850,
+      1665
+    ],
+    "antenna_tip": [
+      881,
+      1541
+    ],
+    "visible_structure": "Small hut with roof, door, windows, and antenna mast."
+  },
+  "signal_paths": {
+    "uplink": "shack antenna to aircraft",
+    "return": "aircraft to Golden Coast Flights marker at the retained Beale coordinate",
+    "layer_order": [
+      "California micro-network",
+      "signal beams",
+      "shack",
+      "U-2"
+    ],
+    "beams_behind_aircraft": true
+  },
+  "marker_coordinate": [
+    313.84,
+    1301.8
+  ],
+  "marker_coordinate_changed": false,
+  "aircraft_layer_unchanged": true,
+  "analytical_panels_unlabeled": true,
+  "unique_ids": true,
+  "rendering": "Render with artwork/production/build_proof16.py",
+  "print_acceptance": false
+}

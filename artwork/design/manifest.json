@@ -38,7 +38,7 @@
     },
     {
       "id": "10_air_ground_comms",
-      "status": "Valley-floor ground station; illustrative signal to aircraft and return path to Golden Coast Flights marker at retained map location"
+      "status": "Illustrative uplink and return paths drawn behind the U-2; routes do not depict measured transmission"
     },
     {
       "id": "07_annotations",
@@ -47,19 +47,24 @@
     {
       "id": "08_typography",
       "status": "book title and author line"
+    },
+    {
+      "id": "11_ground_comm_shack",
+      "status": "Small background-layer communications shack with antenna mast on the valley floor, ordered behind the U-2"
     }
   ],
   "reference": "Signals Over California.png",
   "composition_order": [
     "02_atmosphere",
     "01_terrain",
-    "03_u2",
-    "10_air_ground_comms",
     "04_california",
-    "05_analytics",
-    "06_network",
     "06b_beale_airfield",
     "09_california_micro_network",
+    "10_air_ground_comms",
+    "11_ground_comm_shack",
+    "03_u2",
+    "05_analytics",
+    "06_network",
     "07_annotations",
     "08_typography"
   ]
