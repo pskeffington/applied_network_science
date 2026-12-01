@@ -46,3 +46,5 @@ Author chapters in sequence using historical flight routes as the primary empiri
 
 - Chapter 9: [Optimization of aviation networks](chapters/09-network-optimization.md) — instructional draft, Codex validation pending.
 - [Flight model conventions](flight-model-conventions.md) — NASA Langley source ANS-S015, equation crosswalk MX016–MX021.
+
+- Chapter 10: [Multilayer aviation and satellite communication networks](chapters/10-multilayer-aviation-and-satellite-networks.md) — NASA relay architecture, typed multilayer graphs, and hypothetical Boston-area research station data delivery; Codex validation pending.
