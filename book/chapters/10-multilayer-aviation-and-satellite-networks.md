@@ -106,5 +106,13 @@ Little (1961), ANS-S087, establishes L=lambda_arrival*W under stated conditions,
 
 Exercises: distinguish bits, bit/s, dB, records/s, seconds and occupancy; explain why an ideal channel bound cannot determine observed delivery latency; explain why Little's law does not determine the tail of the delay distribution. Codex will validate synthetic examples offline, never against live communications systems.
 
+## 10.10 Formal multilayer networks and scientific data processing
+
+Kivelä et al. (2014), printed p. 210, Figure 2 and accompanying definition (ANS-S089; MX028–MX029), define M=(V_M,E_M,V,L), with present node-layer tuples V_M contained in the Cartesian product of entities and layer aspects. The supra-adjacency is the adjacency matrix of the graph on these tuples. A platform absent from a layer is not automatically an isolated vertex in that layer. The book uses one aspect for relation class initially and may add a separate time aspect. Distinguish observational, processing and communication edges; no implicit interlayer transitions.
+
+For a fictional storm-research archive, use (sensor, observation), (archive, processing), (archive, delivery) and (researcher, human). Define only sensor-observation to archive-processing, archive-processing to archive-delivery, and archive-delivery to researcher-human. The logical chain has one three-edge walk, conditional on the modeled transitions; it does not establish actual transmission or comprehension. VORTEX2 and NASA Starling are separately documented research examples (ANS-S019 and ANS-S082–083); no joint deployment is asserted.
+
+Olfati-Saber, Fax and Murray (2007), ANS-S091, survey consensus and distributed sensor fusion. Kalman (1960), ANS-S092, develops recursive linear estimation and estimation-error covariance. Both are registered at abstract level for future mathematical development. Consensus on numerical estimates does not establish their accuracy, and state estimation does not establish communication connectivity. Detailed equation attribution is deferred until primary pages can be inspected. Applications remain offline scientific data aggregation and estimation, not operational aircraft or spacecraft control.
+
 ## Review gate
 NASA architecture grounded in public source descriptions; no actual Boston-to-NASA service is asserted. Flight-route data remain historical. All mathematical checks, simulations, implementation and independent review are pending Codex or reviewer execution.
