@@ -1,0 +1,13 @@
+# Codex execution register
+
+Authoring passes do not execute tests. Codex owns implementation, execution and evidence collection. All entries below are pending; no pass results asserted.
+
+| Gate | Scope | Acceptance evidence |
+|---|---|---|
+| FR01 | Pinned OpenFlights source | Raw-byte SHA-256, revision, licensing and parsing report; airport-ID checks |
+| FR02 | Chapters 1–5 | Reproduce core7, regional17 and worldwide counts; independent centrality and SCC oracle; weighted clustering fixture and code assertions |
+| FR03 | Chapter 6 | Seeded G(n,p), G(n,m), degree-preserving swaps; exact small-graph invariants, null-model comparisons, log-scale probability computations |
+| FR04 | Chapter 7 | Directed and undirected modularity checks; hand-example oracle, community partitions, seed/resolution and null sensitivity |
+| FR05 | Chapter 8 | Pinned airport coordinates, join audit, spherical distance verification, synthetic timetable and time-expanded reachability tests |
+
+Record command, environment, input digest, seed, expected/observed output, exit code and commit per gate. Never overwrite historical fixtures or imply a passing result from code existence. Report discrepancies before changing book numerical claims. Keep observed route records distinct from hypothetical schedules, receiver events and costs. Do not introduce live operational aviation guidance. Independent mathematical and source reviews remain separate gates.
