@@ -97,5 +97,14 @@ Implement an offline typed-edge schema with strict unit validation, a synthetic 
 
 The ten-chapter instructional sequence begins with graph representation and ends with multiple interacting network layers. An aviation system may generate transportation records, observations, messages and processing dependencies, but the corresponding graphs need not have the same vertices, edges, units or clocks. A defensible analysis declares those relationships first, applies a compatible mathematical method, and reports the limits of the evidence. The laboratory integration pass will connect these concepts to reproducible synthetic and permitted historical datasets.
 
+## 10.9 Communication mathematics: capacity, propagation and queues
+The source-pinned mathematical register (../../research/mathematical-crosswalk.tsv, MX022–MX026) separates three quantities that cannot be exchanged as edge weights. Shannon (1948), corrected reprint sec. 6 theorem 2 and sec. 25 theorem 17 (ANS-S049, ANS-S086), defines discrete entropy H=-sum p_i log2(p_i) in bits and establishes ideal white-noise channel capacity C=B log2(1+P/N) in bit/s. Here B is bandwidth in Hz and P/N is a linear power ratio. Entropy is not human comprehension; capacity is not observed application throughput.
+
+ITU-R P.525-5 (2024), Annex sec. 2.3 eqs. 4–6, printed p. 3 (ANS-S008), gives basic free-space loss 20 log10(4*pi*d/lambda) dB. Keep wavelength and distance in identical units. The aviation point-mass model supplies Cartesian distances only within its declared approximation; space links use supplied path lengths rather than planar orbital predictions. Free-space loss alone does not establish reception.
+
+Little (1961), ANS-S087, establishes L=lambda_arrival*W under stated conditions, with mean system occupancy L, rate lambda_arrival and mean system sojourn W. In an offline storm-observation processing queue, suppose a stationary admitted stream averages 20 records/s and records spend 0.25 s in the system. The implied mean occupancy is 5 records, subject to the theorem conditions. The numbers are hypothetical; neither the VORTEX2 nor NASA networks are asserted to have these parameters. Use a consistent population and boundary, including service if sojourn includes service.
+
+Exercises: distinguish bits, bit/s, dB, records/s, seconds and occupancy; explain why an ideal channel bound cannot determine observed delivery latency; explain why Little's law does not determine the tail of the delay distribution. Codex will validate synthetic examples offline, never against live communications systems.
+
 ## Review gate
 NASA architecture grounded in public source descriptions; no actual Boston-to-NASA service is asserted. Flight-route data remain historical. All mathematical checks, simulations, implementation and independent review are pending Codex or reviewer execution.
