@@ -1,0 +1,11 @@
+claim_id	sector_ids	source_ids	chapters	source_locator	teaching_model	evidence_status	limits
+AS001	SP01	ANS-S057,ANS-S058	1,2,8,10	DSN Complexes; PDS Description	Typed spacecraft-ground-processing graph	official_text_checked	No live contact data; PDS version mismatch pending
+AS002	SP02,AV13	ANS-S059,ANS-S040	2,5,8,10	NASA DTN overview; RFC9171 introduction	Time-expanded store-and-forward graph	official_text_checked	No protocol implementation or performance replication
+AS003	SP03,AV06	ANS-S060,ANS-S026	1,2,9,10	Earth Science Data; EOSDIS DAACs	Typed data provenance and processing DAG	official_text_checked	No actual transfer logs or dataset schema inspected
+AS004	SP04,AV11	ANS-S061,ANS-S009	1,6,8,10	GNSS Use in Space; Space Service Volume	Bipartite measurement and uncertainty model	official_text_checked	Physical orbit geometry outside planar aviation approximation
+AS005	SP05	ANS-S062,ANS-S031	6,10,11	CARA research and development; situation awareness abstract	Uncertainty and human review dependencies	official_text_checked	Handbook equations pending; no operational trajectory recommendations
+AS006	SP06,AV14,AV19	ANS-S063	2,7,9,11	ATO Space Collaborative Decision Making	Organizational information-exchange graph	official_text_checked	No actual message edges or current launch plan
+AS007	AV14,AV17	ANS-S064	5,9,11	Surface Collaborative Decision Making	Abstract resource assignment and information graph	official_text_checked	No operational schedule or measured weights
+AS008	AV16,AV06	ANS-S019,ANS-S020,ANS-S025,ANS-S026	3,5,6,8,10,11	Existing storm-network-case-study.md	Dynamic sensor graph with separate observation and communication relations	prior_evidence_inherited	Distinct campaigns; raw data pending
+AS009	AV19,AV20	ANS-S041,ANS-S051,ANS-S054,ANS-S056	2,7,10,11	Existing chapter-11-human-element-crosswalk.tsv	Typed authority, resource, information and coordination graphs	prior_evidence_inherited	Historical editions; civilian SAR distinct from military recovery
+AS010	AV01,AV02	ANS-S001,ANS-S002,ANS-S003	1,2,3,4,5,6,7,8,9	Existing mathematical crosswalk; book/data/README.md	Historical flight route baseline	prior_evidence_inherited	OpenFlights record counts not traffic capacity; BTS acquisition pending
