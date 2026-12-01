@@ -40,3 +40,20 @@ python -m unittest -v test_route_labs test_enriched
 ```
 
 Five historical regression methods include exact count-table reconciliation, regional metric comparison, tied shortest paths, disconnected vertices and exhaustive enumeration of all 4096 loopless directed graphs on four labeled vertices. Brandes scores are compared using exact fractions against a separate shortest-path counting oracle; BFS reachability is compared with Boolean closure. These are authored checks, not executed results. The small-graph closure and pair oracle are not intended for worldwide analysis. Preserve source hashes, stdout, test results and Python version in the acceptance record. R06.3 READY: weighted networks, null models and community statistics on these fixtures; acceptance of R06.2 remains pending.
+
+
+## R06.3 — Weighted networks, probability and communities
+
+[weighted_null_labs.py](weighted_null_labs.py) implements weighted walk sums, combined-direction record weights, ordinary and Barrat weighted clustering, transitivity, seeded directed Bernoulli and fixed-edge graphs, directed degree-preserving swaps, exact directed and undirected modularity, and deterministic greedy community merging. Geographic labels are comparison partitions, not detected communities. The greedy merge routine is not Louvain; swap invariants do not establish mixing or uniform sampling. Generators enumerate possible arcs and are restricted to small teaching fixtures.
+
+From repository root:
+
+```sh
+python laboratories/flight_routes/weighted_null_labs.py --seed 20261130 --replicates 20
+cd laboratories/flight_routes
+python -m unittest -v test_weighted_null_labs test_route_labs test_enriched
+```
+
+Seven new test methods cover the weighted two-hop contribution of 32, ORD clustering of 1/3 versus weighted 5/22, uniform-weight equivalence and zero-strength handling, random graph boundary conditions, swap degree invariants, Chapter 7 modularity of 7/18, and 1008 exhaustive directed/undirected modularity comparisons (63 nonempty three-vertex digraphs times 8 binary label assignments times 2 direction conventions). The historical run checks fixture size and reproducibility. All tests are authored, not executed; no new empirical modularity or simulation statistics are asserted. Capture tool version, source hashes, stdout and failures in the acceptance record.
+
+R06.4 READY: spatial and temporal laboratories using synthetic timetables and explicit coordinate conventions; populated enriched coordinate input remains blocked.
