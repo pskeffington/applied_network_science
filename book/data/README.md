@@ -8,3 +8,7 @@ Use core7 for Chapters 1 and 3; regional17 for connectivity, centrality and comm
 
 ## Worldwide graph
 Global analysis uses numeric airport IDs and excludes nonzero stops, malformed rows, missing/non-numeric endpoint IDs and self-loops. Accepted 67,228 of 67,663 records; 3,330 vertices, 37,273 distinct arcs, 45 SCCs, largest 3,259. See openflights-global-metrics.json. The vertex count differs from the provider's descriptive airport count because it is computed from this pinned revision and explicit filter; no reconciliation claimed. Reproduce with `python laboratories/flight_routes/analyze.py --source routes.dat --download --verify-global` from repository root. The Python script is authored but not yet executed against the full source; it emits a raw-byte SHA-256 on execution.
+
+## Enriched route dataset (BOOK-R06)
+
+The [44-field schema](enriched-schema.json) records the author-supplied dictionary. The [upload audit](enriched-upload-audit.json) identifies the partial, empty CSV; it is not an empirical dataset. See [ingestion and chapter laboratory contract](../../laboratories/flight_routes/BOOK-R06.md). Existing historical datasets above retain their original scope and provenance.
