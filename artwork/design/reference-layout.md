@@ -14,9 +14,9 @@ The supplied original rendering is a 1024 × 1536 portrait composition. The edit
 | Beale callout in reference | near (240, 820) | use the geographic source contract, not this visual position |
 | Author line | centered near y 1,430 | centered near y 2,514 |
 
-## Pass 12 — header ornament
+## Pass 12 — upper-left inset
 
-Added artwork/layers/06b_header_ornament.svg, a standalone editable vector layer for the top-center node motif and fine horizontal rules. The motif follows the reference's scale and negative space while remaining explicitly synthetic and decorative. It is inserted between the weighted graph and map annotations, well above the title block.
+Added artwork/layers/06b_reference_aerial_inset.svg, an editable schematic panel placed in the empty upper-left area visible in proof 11. It follows the reference's inset size and framing. Runway and field geometry are invented, and the panel is labeled schematic; it does not depict Beale AFB or a surveyed location. The source image crop is not embedded in this draft.
 
 ## Geographic control
 
