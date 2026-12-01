@@ -6,12 +6,28 @@ Instructional draft; Chapters 1–7 prerequisites. All tests and empirical compu
 Distinguish geographic distance, route topology and temporal feasibility; derive Cartesian distance; construct event graphs and time-expanded graphs; understand sampling and observation windows.
 
 ## 8.2 Spatial representation: flat, non-rotating reference frame
-All instructional flight calculations use a flat, non-rotating Cartesian approximation. This is a mathematical idealization, not a statement about Earth's physical shape. Let airport i have projected horizontal coordinates (x_i,y_i) in kilometers, with altitude z_i measured relative to a declared common datum. Horizontal distance is d_ij=sqrt((x_j-x_i)^2+(y_j-y_i)^2). Three-dimensional straight-line distance adds (z_j-z_i)^2 under the square root. At constant ground speed v>0, idealized elapsed time is d_ij/v. Wind and acceleration are excluded unless modeled explicitly. Earth rotation and Coriolis terms are omitted.
+Chapter 7 showed that geographic grouping and graph structure are different descriptions. Spatial and temporal networks add coordinates and event times without treating them as substitutes for adjacency.
+
+All instructional flight calculations use a flat, non-rotating Cartesian approximation. This is a mathematical idealization, not a statement about Earth's physical shape. Let airport i have projected horizontal coordinates (x_i,y_i) in kilometers, with altitude z_i measured relative to a declared common datum. **Definition 8.1 (Planar distance).**
+
+$
+d_{ij}=\sqrt{(x_j-x_i)^2+(y_j-y_i)^2}.
+$
+
+Three-dimensional straight-line distance adds $(z_j-z_i)^2$ under the square root. At constant horizontal ground speed $v>0$, idealized elapsed time for the planar segment is $d_{ij}/v$. Wind and acceleration are excluded unless modeled explicitly. Earth rotation and Coriolis terms are omitted.
 
 Worked scenario: BOS–ACK, BOS–ORD and ORD–SFO are real airport pairs. Obtain geographic coordinates from a pinned catalog by airport ID and transform to a declared planar coordinate reference system before applying Euclidean distance. Latitude and longitude in degrees are not Cartesian distances. Local projected calculations are approximations; distortion increases or varies with extent and projection. For continental or global graphs retain published segment distances as empirical edge attributes or use explicitly labeled schematic planar coordinates; do not imply a single flat projection preserves worldwide distances. Codex will document the projection, units, extent and limitations. No operational navigation use.
 
 ## 8.3 Temporal event graphs
-Represent a scheduled leg as (u,v,t_depart,t_arrive), with timestamps in a common time scale and t_arrive>=t_depart. A sequence is feasible in this simplified model when arrival plus minimum transfer time is no later than the next departure. Static reachability does not imply temporal reachability. A time-expanded graph has nodes (airport,time), waiting edges forward in time and service edges from departure to arrival events. If all edges advance time strictly, it is a DAG because a directed cycle would require time to increase and return to its initial value. Zero-time edges require separate treatment.
+**Definition 8.2 (Temporal leg).** Represent a scheduled leg as $(u,v,t_{\mathrm{dep}},t_{\mathrm{arr}})$, with timestamps in a common time scale and $t_{\mathrm{arr}}\ge t_{\mathrm{dep}}$. A sequence is feasible in this simplified model when each arrival plus minimum transfer time $\tau\ge0$ is no later than the next departure:
+
+$
+t_{\mathrm{arr},i}+\tau\le t_{\mathrm{dep},i+1}.
+$
+
+Consecutive legs must also meet at the same airport. Static reachability does not imply temporal reachability. A time-expanded graph has nodes (airport,time), waiting edges forward in time and service edges from departure to arrival events. **Theorem 8.1 (Strict temporal acyclicity).** If every edge in the time-expanded graph advances time strictly, the graph is a DAG.
+
+**Proof.** Following a directed cycle would strictly increase time at each step, yet return to the initial vertex and its original timestamp. This is impossible. Zero-time edges require separate treatment.
 
 ## 8.4 Worked timetable
 Hypothetical, UTC on a single teaching day, not a real timetable: BOS->ORD 12:00–14:30; ORD->SFO 14:40–19:10 and 15:30–20:00. Assume 30 minutes minimum transfer. The first connection fails because 10 minutes is insufficient; the second is feasible with 60 minutes. Earliest modeled arrival is 20:00. This example does not establish a bookable itinerary or operational transfer standard. The temporal rule differs from the static two-hop path.
@@ -24,7 +40,23 @@ Geographic proximity can be a predictor of connection existence but does not est
 
 ## 8.7 Laboratory and exercises
 Codex: acquire pinned airport coordinates; validate IDs and coordinate bounds; calculate route distance distribution and document unmatched endpoints; verify Euclidean distances against independent Cartesian calculations and document projection distortion separately; construct a synthetic timetable with UTC timestamps and transfer rules; compare static versus temporal reachability. Preserve raw source and checksums. No operational planning application.
-Exercises: distance from a point to itself is zero; explain why planar straight-line distance is not flown distance; derive time-expanded acyclicity under strict time increase; determine feasible connection in 8.4; explain how changing bin width changes observation counts. Solutions embedded in sections above.
+### Exercises
+1. **Foundation.** Show that planar distance from a point to itself is zero.
+2. **Calculation.** For a schematic displacement of 300 km east and 400 km north, calculate distance and idealized elapsed time at 500 km/h.
+3. **Application.** Determine the feasible connection in section 8.4, then repeat with a 10-minute minimum transfer.
+4. **Proof.** Derive time-expanded acyclicity under strict time increase.
+5. **Interpretation.** Explain how aggregating observation windows affects the number of distinct recorded edges.
+
+### Solutions
+1. Both coordinate differences vanish.
+2. 500 km and one hour. These are schematic coordinates, not measured airport positions.
+3. At 30 minutes only the second connection is feasible; at 10 minutes both are feasible, with earliest arrival 19:10.
+4. See Theorem 8.1.
+5. For nested windows with fixed identities and record inclusion, the union of observed edges cannot shrink as the window grows. Degree and record counts are distinct summaries.
+
+## Chapter synthesis
+
+A path in a static graph is a structural possibility. Adding explicit coordinates and event times permits different questions about modeled distances and feasible sequences. Chapter 9 uses these distinctions to formulate objectives and constraints rather than equating every graph path with an optimum.
 
 ## Review gate
 No tests, coordinate downloads or numerical distance calculations performed. Airport coordinate provenance and temporal dataset acquisition pending. All examples involving schedules or receivers are hypothetical.
