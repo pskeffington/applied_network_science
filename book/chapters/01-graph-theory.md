@@ -7,12 +7,12 @@ Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/in
 Define a graph with explicit semantics, distinguish directed and undirected relations, construct adjacency and incidence matrices, prove degree identities and walk-counting results, and interpret an aviation observation graph without confusing observations with communication links.
 
 ## 1.1 From aviation systems to mathematical objects
-A graph G=(V,E) represents a finite collection of objects and relationships. For a simple undirected graph, E is a subset of the two-element subsets of V. For a loopless directed graph, E is a subset of ordered pairs (u,v), u != v. A multigraph permits parallel edges; a temporal event graph retains occurrence times instead of collapsing repeated events. An airport route graph has airports as vertices and scheduled nonstop legs as edges. A surveillance observation graph instead has aircraft and receivers as disjoint vertex classes; an edge denotes a recorded observation during an explicitly declared time window. These graphs answer different questions.
+A graph G=(V,E) represents a finite collection of objects and relationships. For a simple undirected graph, E is a subset of the two-element subsets of V. For a loopless directed graph, E is a subset of ordered pairs (u,v), u != v. A multigraph permits parallel edges; a temporal event graph retains occurrence times instead of collapsing repeated events. An airport route graph has airports as vertices and scheduled nonstop legs as edges. A surveillance observation graph instead has aircraft and receivers as disjoint vertex classes; an edge denotes a recorded observation during an explicitly declared time window. These graphs answer different questions. A route graph describes connectivity between airports, whereas an observation graph describes which receivers recorded signals from which aircraft. Before constructing either graph, specify the vertex classes, edge relation, direction, observation or service window, and treatment of missing records. The hypothetical route example below represents one illustrative week; it does not describe an actual historical week.
 
 Barrat et al. (2004), pp. 3747–3748, use airports and direct connections with available seat capacity as edge weights; their analysis uses a symmetric representation. Guimerà et al. (2005), pp. 7794–7795, aggregate airports into cities and symmetrize their adjacency matrix. Neither result establishes current routes or reception performance. See ANS-S001, ANS-S002 and MX001–MX004.
 
 ## 1.2 Adjacency and degree
-For vertex order (A,B,C,D), take a hypothetical selected directed scheduled-leg graph E={(A,B),(A,C),(B,C),(C,A),(C,D)}. Define A_ij=1 when (i,j) belongs to E and 0 otherwise, with rows as sources.
+For vertex order (A,B,C,D), take a hypothetical selected directed scheduled-leg graph E={(A,B),(A,C),(B,C),(C,A),(C,D)}. Use the bold mathematical symbol $\mathbf{A}$ for the adjacency matrix, distinct from airport alias A. Define A_ij=1 when (i,j) belongs to E and 0 otherwise, with rows as sources.
     
     A = [[0,1,1,0],
          [0,0,1,0],
@@ -31,7 +31,7 @@ Proof: r=0 follows from A^0=I. Assuming the statement at r, matrix multiplicatio
 Example: (A^2)_AD=1, from A to C to D. This is a graph walk, not a guarantee of a feasible airline itinerary: schedules, transfer times and other constraints are absent.
 
 ## 1.4 Weighted graphs
-Assign synthetic seat capacities w_AB=100, w_AC=200, w_BC=80, w_CA=150, w_CD=50 per declared period. Out-strength of A is 300 seats per period, versus out-degree 2. In-strength of C is 280. A weight representing capacity is not automatically a shortest-path cost. Zero-weight edges must remain distinguishable from absent edges when zero is valid. Barrat et al. equation 2 is a symmetric weighted-network definition; the directed sums here are an original teaching extension.
+Assign synthetic seat capacities w_AB=100, w_AC=200, w_BC=80, w_CA=150, w_CD=50 per illustrative week. Out-strength of A is 300 seats per period, versus out-degree 2. In-strength of C is 280 seats per illustrative week. The total directed out-strength and total directed in-strength each equal the sum of edge weights, 580 seats per week. A weight representing capacity is not automatically a shortest-path cost. Zero-weight edges must remain distinguishable from absent edges when zero is valid. Barrat et al. equation 2 is a symmetric weighted-network definition; the directed sums here are an original teaching extension.
 
 ## 1.5 Bipartite observation graphs
 Let fictional aircraft X,Y,Z and receivers R,S have binary observation matrix B=[[1,1],[1,0],[0,1]] over one synthetic interval. BB^T=[[2,1,1],[1,1,0],[1,0,1]] counts shared receivers off diagonal; B^TB=[[2,1],[1,2]] counts shared aircraft off diagonal. Neither projection demonstrates aircraft-to-aircraft or receiver-to-receiver communication. A missing observation is not proof of absence. The diagonal gives observation degree, not self-communication.
@@ -52,8 +52,13 @@ Transportation research: Barrat et al. measured weighted topology; Guimerà et a
 
 Selected answers: 1: both 5. 2: 1 and 1 (A-C-A and A-B-C). 3: (300,80,200,0), sum 580. 4: [[1,0,1],[0,1,0],[1,0,1]]. 5: L=[[1,-1,0],[-1,2,-1],[0,-1,1]], zero quadratic form forces x_U=x_V=x_W. 6: no emission or no successful observation; neither is established from missing data alone.
 
+## 1.9 Historical route-data exercise
+
+See [dataset provenance and filters](../data/README.md). Construct the adjacency matrix from [openflights-core7-counts.csv](../data/openflights-core7-counts.csv). The pinned historical sample contains all 42 ordered distinct airport pairs: A=J-I, where J is the all-ones matrix of order seven. Each in-degree and out-degree is 6, and density is 1. For r=2, diagonal entries are 6 and off-diagonal entries are 5. Compare with the regional17 graph to see why sample selection matters. These are route-record relationships, not current schedules or guaranteed transfers.
+
+## Chapter synthesis
+
+Adjacency represents the declared edge relation; degree counts its incidences, and matrix powers count walks. The next chapter uses those walks to determine which vertices can reach one another and when a smaller graph preserves that information.
+
 ## Review status
 Original teaching draft; proof algebra checked by inspection only. Independent numerical test, primary graph-theory textbook acquisition, exact Pinheiro section mapping, editing and LaTeX production pending. No live operational use.
-
-## Primary empirical aviation example
-See [dataset provenance and filters](../data/README.md). Construct the adjacency matrix from core7-counts.csv: all 42 ordered distinct pairs exist. A=J-I, k_in=k_out=6, density=1. For r=2, diagonal entries are 6 and off-diagonal entries are 5. Compare with the regional17 graph to see why sample selection matters.
