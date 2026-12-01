@@ -1,0 +1,28 @@
+{
+  "proof": 15,
+  "source_svg": "cover-proof14.svg",
+  "graph_transform": "translate(755 -599) scale(.58 .83)",
+  "marker_label": "GOLDEN COAST FLIGHTS",
+  "marker_coordinate": [
+    313.84,
+    1301.8
+  ],
+  "marker_coordinate_changed": false,
+  "ground_station_position": [
+    850,
+    1665
+  ],
+  "ground_station_on_valley_floor": true,
+  "ground_to_aircraft_link": true,
+  "aircraft_return_to_marker_link": true,
+  "panel_text_remaining": 0,
+  "california_outline_unchanged": true,
+  "city_network": {
+    "city_nodes": 398,
+    "retained_anchor_node": 1,
+    "total_nodes": 399,
+    "links": 780,
+    "position_registration": "EPSG:3310 Albers aligned to existing outline and Beale anchor"
+  },
+  "print_acceptance": false
+}
