@@ -18,3 +18,5 @@ The canonical text is the ten Markdown chapters in [chapters/](chapters/). The [
 | [Book production](production/README.md) | Markdown-to-LaTeX build and acceptance records |
 
 The chapter drafts are the source of truth. Generated TeX and PDF are not separate manuscripts. See the [roadmap](../ROADMAP.md#textbook-production-refinement-track) for review gates.
+
+Internal maintainer resources: [proof validation protocol](production/PROOF-VALIDATION.md), [revision-pinned proof register](production/proof-register.json), and [editorial release protocol](production/EDITORIAL-RELEASE.md). These are not reader-facing chapter content.

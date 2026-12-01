@@ -33,3 +33,7 @@ python book/production/build.py --check --all
 ```
 
 See laboratories/README.md for laboratory commands and evidence. Full PDF compilation is a separate acceptance gate.
+
+## Production release instructions
+
+Read `book/production/PROOF-VALIDATION.md` and `book/production/EDITORIAL-RELEASE.md` before textbook polishing. Run `python book/production/validate_release.py --proof --editorial`. Preserve the proof dossier and concurrent evidence; do not repin stale records without documented review. Remove internal editorial material from reader-facing chapters only after relocating it to internal records. No automatic deletion, invented test results or release claims.

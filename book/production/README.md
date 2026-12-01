@@ -22,3 +22,7 @@ The existing numbered Markdown statements are preserved as authored. Native theo
 Record source commit, tool versions, exact command, exit status, PDF SHA-256, page count, unresolved references, overfull boxes and visual review of cover, equations, tables and figures. Computational laboratory tests remain a separate gate. See [R03 handoff](R03-HANDOFF.md).
 
 The selected PDF cover raster is [`artwork/exports/cover-proof11.png`](../../artwork/exports/cover-proof11.png). Its relocation does not change the selected cover or its bytes.
+
+## Release workflow
+
+Follow [proof dossier validation](PROOF-VALIDATION.md) and the [production editorial protocol](EDITORIAL-RELEASE.md). Run `python book/production/validate_release.py --proof --editorial` before release. This static gate reports stale proof pins and editorial residue; it does not certify mathematics, test execution or PDF rendering. Development builds remain available while the release gates are open.
