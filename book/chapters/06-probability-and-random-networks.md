@@ -6,23 +6,46 @@ Instructional draft. Prerequisites: Chapters 1–5. Use the pinned historical Op
 Distinguish observed topology from a probability model; derive the directed Bernoulli graph degree distribution and its moments; distinguish independent-edge and degree-preserving null models; examine small-world and preferential-attachment hypotheses; explain how imperfect surveillance changes an observed network.
 
 ## 6.2 From observed topology to probability
-An adjacency entry in the historical graph is a fixed recorded value. A random graph instead specifies a distribution over possible adjacency matrices. The empirical density is a descriptive statistic; it becomes a probability parameter only under a declared model. The pinned worldwide graph has n=3330 and m=37273 directed non-self arcs (Chapter 5, previously computed; independent replication pending).
+Chapter 5 treated weights and adjacency as recorded quantities. A probability model instead describes how an uncertain or counterfactual graph might be generated. An adjacency entry in the historical graph is a fixed recorded value. A random graph instead specifies a distribution over possible adjacency matrices. The empirical density is a descriptive statistic; it becomes a probability parameter only under a declared model. The pinned worldwide graph has n=3330 and m=37273 directed non-self arcs (Chapter 5, previously computed; independent replication pending).
 
-Let A_ij independently follow Bernoulli(p) for i != j, with A_ii=0. The directed Erdos–Renyi model G(n,p) has N=n(n-1) possible arcs. Thus M=sum_{i != j} A_ij follows Binomial(N,p), E[M]=Np and Var(M)=Np(1-p). The outgoing degree K_i=sum_{j != i} A_ij follows Binomial(n-1,p), with mean (n-1)p and variance (n-1)p(1-p). These identities follow from independence and the Bernoulli moments.
+**Definition 6.1 (Directed independent-edge model).** Let $A_{ij}\sim\operatorname{Bernoulli}(p)$ independently for $i\ne j$, with $A_{ii}=0$. The directed Erdős–Rényi model $G(n,p)$ has $N=n(n-1)$ possible arcs.
+
+**Proposition 6.1 (Edge and degree distributions).** The random edge count $M$ and outgoing degree $K_i$ satisfy
+
+$
+\begin{aligned}
+M&\sim\operatorname{Binomial}(N,p),&
+K_i&\sim\operatorname{Binomial}(n-1,p),\\
+\mathbb E[M]&=Np,&
+\mathbb E[K_i]&=(n-1)p,\\
+\operatorname{Var}(M)&=Np(1-p),&
+\operatorname{Var}(K_i)&=(n-1)p(1-p).
+\end{aligned}
+$ These identities follow from independence and the Bernoulli moments.
 
 ## 6.3 Calibrating a null model to the worldwide routes
 Set p_hat=m/[n(n-1)]=37273/(3330*3329), approximately 0.0033623. The expected outgoing degree is m/n, approximately 11.19. The model assigns the same connection probability to Frankfurt, Atlanta, Nantucket and every other vertex. This deliberately ignores geography, airline economics and hub structure. It is a reference distribution, not a realistic generator of aviation services.
 
-For k=0,...,n-1,
-P(K_i=k)=choose(n-1,k) p^k (1-p)^(n-1-k).
+For $k=0,\ldots,n-1$,
+
+$
+\Pr(K_i=k)=\binom{n-1}{k}p^k(1-p)^{n-1-k}.
+$
 For large n and small p with lambda=(n-1)p fixed, this converges to exp(-lambda) lambda^k/k!. Derive by writing the binomial coefficient as a falling factorial divided by k!, using (1-lambda/(n-1))^(n-1) -> exp(-lambda). The approximation must be checked in the relevant range; tail accuracy is not guaranteed by matching means.
 
 Worked comparison: the previous worldwide analysis reports FRA out-degree 239 and ATL 217. Both greatly exceed the null mean of 11.19. This is a descriptive contrast, not a computed p-value. Estimate or calculate tail probabilities using stable log-scale arithmetic in the Codex laboratory; account for inspecting many airports and estimating p from the same graph. No significance conclusion is asserted here.
 
 ## 6.4 Fixed-edge and degree-preserving null models
-In G(n,m), sample exactly m of N possible ordered arcs uniformly without replacement. For any vertex, outgoing degree has a hypergeometric distribution with population N, marked items n-1 and draws m. Its mean is m/n. Unlike G(n,p), total edge count is fixed.
+**Definition 6.2 (Fixed-edge null model).** In $G(n,m)$, sample exactly $m$ of $N$ possible ordered arcs uniformly without replacement. For any vertex, outgoing degree has a hypergeometric distribution with population N, marked items n-1 and draws m. Its mean is $m/n$. More explicitly, for feasible integer $k$,
 
-A directed degree-preserving null model retains all in/out degrees. Select distinct arcs a->b and c->d and propose a->d and c->b, rejecting self-loops, duplicates and unchanged proposals. Each accepted swap preserves the two outgoing and two incoming contributions. The invariant does not establish adequate mixing or uniform sampling. Record burn-in, rejection rates, seeds and diagnostics; do not silently impose connectedness. Compare the regional17 and worldwide networks under explicitly chosen constraints.
+$
+\Pr(K_i=k)=
+\frac{\binom{n-1}{k}\binom{N-(n-1)}{m-k}}{\binom{N}{m}}.
+$
+
+Unlike $G(n,p)$, total edge count is fixed.
+
+A directed degree-preserving null model retains all in/out degrees. Select distinct arcs a->b and c->d and propose a->d and c->b, rejecting self-loops, duplicates and unchanged proposals. **Proposition 6.2 (Degree-preserving swap).** Each accepted swap preserves the two outgoing and two incoming contributions, because the multiset of source vertices and the multiset of destination vertices are unchanged. The invariant does not establish adequate mixing or uniform sampling. Record burn-in, rejection rates, seeds and diagnostics; do not silently impose connectedness. Compare the regional17 and worldwide networks under explicitly chosen constraints.
 
 ## 6.5 Small-world and preferential-attachment models
 For an undirected comparison, symmetrize the historical graph by taking an edge if either direction is present, then compute clustering and characteristic path length on the largest connected component. A Watts–Strogatz model begins from a ring lattice with even neighborhood degree and rewires eligible edges with probability beta; report the precise implementation and avoid comparing its undirected statistics directly with directed ones. Small-world evidence requires both relatively high clustering and short paths relative to an appropriate null, not simply a dense regional sample.
@@ -32,7 +55,14 @@ A Barabasi–Albert model grows an undirected graph by adding vertices with a fi
 Guimera et al. (2005), pp. 7794–7795, report historical city-network clustering and short paths relative to randomization and a truncated degree tail. Their city aggregation and source window differ from OpenFlights. Barrat et al. (2004), p. 3747, describe a historical airport network with heterogeneous degree. Do not claim replication without matching the data and definitions. Primary-source locators for random graph model history remain pending.
 
 ## 6.6 Reception as an observation process
-Let T denote an eligible transmitted position message and R successful recording by a particular receiver. Define p=P(R=1|T,context). Context may include distance, traffic, receiver state and interference. Under an idealized sequence of independent trials with constant p, X, the trial of first reception, has P(X=i)=p(1-p)^(i-1), i>=1; E[X]=1/p for p>0. This is the geometric model in Rahman et al., section 3, Eq. (4), DOI 10.59490/joas.2024.7895. At nominal interval delta=0.5 s, the idealized mean time from immediately before the first trial interval to success is delta/p. Jitter and correlated loss complicate interpretation.
+Let T denote an eligible transmitted position message and R successful recording by a particular receiver. **Definition 6.3 (Conditional reception probability).** Define $p=\Pr(R=1\mid T,\mathrm{context})$. Context may include distance, traffic, receiver state and interference. **Proposition 6.3 (Geometric waiting time).** Under independent eligible trials with constant $0<p\le1$, let $X$ be the trial index of first reception. Then
+
+$
+\Pr(X=i)=p(1-p)^{i-1},\quad i=1,2,\ldots,\qquad
+\mathbb E[X]=\frac1p.
+$
+
+The first $i-1$ trials must fail and the last must succeed. The mean follows by summing the geometric survival probabilities $\Pr(X>j)=(1-p)^j$ for $j\ge0$. This is the geometric model in Rahman et al., section 3, Eq. (4), DOI 10.59490/joas.2024.7895. At nominal interval delta=0.5 s, the idealized mean time from immediately before the first trial interval to success is delta/p. Jitter and correlated loss complicate interpretation.
 
 Hypothetical Boston-area teaching receiver: p=0.8, independent trials. Probability of missing three consecutive eligible messages is (0.2)^3=0.008. This is model-conditional, not a measured Boston reception rate. Observation counts alone do not identify p. Distinguish no transmission, failed reception and unavailable data. Use synthetic message sequences or authorized archives, not operational coverage inference.
 
@@ -46,6 +76,10 @@ Implement independent generators G(n,p), G(n,m) and degree-preserving swaps; com
 4. Show the directed swap preserves degree: each source retains one arc and each destination retains one incoming arc.
 5. For p=0.8, find the geometric probability of first reception on trial 3: 0.8*(0.2)^2=0.032.
 6. Explain why a log-log degree plot cannot establish a generative mechanism: multiple mechanisms and finite-size distributions can yield similar plots.
+
+## Chapter synthesis
+
+Null models establish a reference distribution for network properties, while reception models describe uncertainty in observation. Neither makes a recorded graph an unbiased representation of the underlying system. Chapter 7 uses explicit null comparisons to examine community structure rather than treating visually dense groups as statistical evidence.
 
 ## Review gate
 No new experiments or tests executed in this pass. Mathematical exposition and laboratory specification drafted. Codex to reproduce historical metrics, validate models and record evidence. Independent review and source-locator verification pending.
