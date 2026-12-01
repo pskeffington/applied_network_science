@@ -2,6 +2,8 @@
 
 [Project home](../../README.md) · [Book resources](../README.md) · [Acceptance record](R03-HANDOFF.md) · [Artwork](../../artwork/README.md)
 
+[Chapter-by-chapter publication review](publication-review.md) · [Mathematical validation record](../mathematical-validation.md)
+
 Canonical text remains in ../chapters/. Generated TeX and PDF are build outputs, not separately maintained chapter manuscripts.
 
 ## Build
