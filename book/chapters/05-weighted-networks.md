@@ -1,5 +1,7 @@
 # Chapter 5 — Weighted aviation networks
 
+**Reader navigation:** [← Previous chapter](./04-centrality-and-aviation-hubs.md) · [Contents](../outline.md) · [Next chapter →](./06-probability-and-random-networks.md)
+
 Prerequisites: Chapters 1–4. Chapter 4 established that centrality rankings depend on the chosen distance and edge semantics. This chapter separates additive weights from path costs before introducing weighted measures.
 
 ## Learning objectives
@@ -70,3 +72,7 @@ A weighted graph describes an explicitly defined quantity on its edges. Record m
 
 ## Review status
 Worldwide results computed in this development pass. Source checksum and independent Python replication pending. Historical route counts are not operational data; no current service or flight feasibility claims. Independent mathematical review pending.
+
+---
+
+**Reader navigation:** [← Previous chapter](./04-centrality-and-aviation-hubs.md) · [Contents](../outline.md) · [Next chapter →](./06-probability-and-random-networks.md)

@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 PROD = ROOT / "book/production"
@@ -24,11 +25,13 @@ def stage(all_chapters=False):
             target = match.group(2)
             if re.match(r"^(https?://|#|mailto:)", target):
                 return match.group(0)
-            resolved = (path.parent / target).resolve()
+            parsed = urlsplit(target)
+            resolved = (path.parent / unquote(parsed.path)).resolve()
             if not resolved.is_relative_to(ROOT) or not resolved.exists():
                 raise ValueError(f"Missing or unsafe link: {path}: {target}")
             relative = resolved.relative_to(ROOT).as_posix()
-            return match.group(1) + relative + ")"
+            suffix = (f"?{parsed.query}" if parsed.query else "") + (f"#{parsed.fragment}" if parsed.fragment else "")
+            return match.group(1) + relative + suffix + ")"
         source = re.sub(r"(!?\[[^\]\n]+\]\()([^\s)]+)\)", resolve, source)
         chunks.append(source)
     cover = ROOT / "cover-proof11.png"

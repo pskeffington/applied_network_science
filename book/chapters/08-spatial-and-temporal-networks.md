@@ -1,6 +1,8 @@
 # Chapter 8 — Spatial and temporal aviation networks
 
-Instructional draft; Chapters 1–7 prerequisites. All tests and empirical computations deferred to Codex. OpenFlights records lack departure and arrival timestamps; do not infer historical schedules from them.
+**Reader navigation:** [← Previous chapter](./07-community-structure.md) · [Contents](../outline.md) · [Next chapter →](./09-network-optimization.md)
+
+Instructional draft; Chapters 1–7 prerequisites. Finite synthetic spatial/temporal regression checks are recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md). OpenFlights records lack departure and arrival timestamps; do not infer historical schedules from them.
 
 ## 8.1 Learning objectives
 Distinguish geographic distance, route topology and temporal feasibility; derive Cartesian distance; construct event graphs and time-expanded graphs; understand sampling and observation windows.
@@ -67,4 +69,8 @@ For a synthetic data-delivery scenario, a storm-research instrument reports to a
 For a discrete instantaneous-contact model permitting at most one traversal per time slice and unlimited waiting, define B_t=I OR A_t and use Boolean matrix multiplication in chronological order B_1 B_2 ... B_T under the row-source convention. The identity permits waiting; the product describes the existence of an eligible walk. It is an original instructional derivation, not a quoted source equation. Other within-slice semantics require a different construction. Neither OpenFlights nor the Starling abstracts supply actual contact schedules.
 
 ## Review gate
-No tests, coordinate downloads or numerical distance calculations performed. Airport coordinate provenance and temporal dataset acquisition pending. All examples involving schedules or receivers are hypothetical.
+Finite synthetic regression checks, including seeded timetable/query comparisons, passed in the combined run recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md). Airport coordinate provenance, measured temporal data, projection analysis, and empirical replication remain pending. All schedules and receiver examples are hypothetical.
+
+---
+
+**Reader navigation:** [← Previous chapter](./07-community-structure.md) · [Contents](../outline.md) · [Next chapter →](./09-network-optimization.md)

@@ -1,20 +1,57 @@
-# Primary empirical teaching dataset
+# Data guide: sources, files, and limits
 
-OpenFlights historical route database: https://openflights.org/data.php . Provider says route updates ceased in June 2014; pinned repository file revision 5d623a6969a1adee7961cf1c9a8a212c4a784713 (2017-02-02 commit date, not observation date). Source: https://github.com/jpatokal/openflights/blob/5d623a6969a1adee7961cf1c9a8a212c4a784713/data/routes.dat . Attribution: OpenFlights / Airline Route Mapper; retain upstream database licensing (ODbL) and attribution; repository code license does not supersede source data rights.
+This folder contains historical route examples, derived teaching fixtures, and an audit of an incomplete enriched-data upload. It does **not** contain a validated FAA flight-level fuel dataset. Keep the transportation network, flight operations, and fuel measures separate unless a source provides compatible records and join keys.
 
-Retrieved 67,663 rows. Filter stops=0 and both endpoints in named airport set; preserve direction, include codeshare rows, exclude self loops in regional17. Counts are source records, not flights, seats, unique operating carriers or passenger counts. Core7: 210 rows, 42 distinct directed edges, density 1, all degrees in/out 6, zero hop betweenness. Regional17: core7 plus ACK, MVY, HYA, EWB, PVC, HNL, OGG, LIH, KOA, ITO. 358 rows, 112 directed edges, density 112/272, 272 reachable ordered distinct pairs. Directed unweighted Brandes calculation on this induced graph gives BOS 0.4958333, LAX 0.1230556, ACK 0.0666667, normalized by (n-1)(n-2)=240. These are subset-specific historical results, not global or contemporary airport rankings.
+## Source map
 
-Use core7 for Chapters 1 and 3; regional17 for connectivity, centrality and communities. For Chapter 5 use count weights strictly as record multiplicity; obtain dated BTS T-100 segment data for true traffic and capacity weights. No schedules or temporal ordering can be inferred from OpenFlights. Source rows and computed results are preserved here. Independent reproduction and source checksum pending.
+| Data role | Source and grain | Repository status | What it can support |
+| :--- | :--- | :--- | :--- |
+| Historical route topology | Pinned OpenFlights route records; updates reportedly ceased in June 2014. The pinned upstream revision is dated 2017-02-02, which is a repository commit date, not an observation date. | Core7 and regional17 derived CSV fixtures are included. The complete 67,663-row source snapshot is not checked in; a downloader can retrieve the pinned revision. | Historical directed adjacency and source-record multiplicity. Not a current schedule, flight count, seat count, fuel measure, or passenger count. |
+| FAA operations and fuel | FAA Performance Databases page describes ASPM flight-level operations and a Fuel Burn database with per-flight fuel consumption for selected city pairs, supplied voluntarily by airlines and cargo operators (ANS-S100). | Source identified; dataset access, release, coverage, fields, terms, and local snapshot have not been established in this repository. | Potential flight-level fuel analysis only after access, schema, coverage, and linkage are verified. |
+| Supplemental fuel benchmark | BTS TranStats, [Airline Fuel Cost and Consumption](https://www.transtats.bts.gov/fuel.asp), Form 41 Schedule P12A for U.S. scheduled carriers (ANS-S093). The supplied report covers January 2000–September 2026. | Report notes are recorded in the source register; the report is an aggregate national series, not FAA flight-level data. | Monthly or annual fuel consumption, expenditure, and price context. Cannot allocate gallons or cost to a route or flight. |
+| Enriched route table | Author-supplied 44-field dictionary and uploaded CSV. | Rejected: the uploaded CSV has 10 columns rather than 44 and 117 blank data rows. | No empirical graph or fuel analysis. See the [schema](enriched-schema.json) and [upload audit](enriched-upload-audit.json). |
 
-## Worldwide graph
-Global analysis uses numeric airport IDs and excludes nonzero stops, malformed rows, missing/non-numeric endpoint IDs and self-loops. Accepted 67,228 of 67,663 records; 3,330 vertices, 37,273 distinct arcs, 45 SCCs, largest 3,259. See openflights-global-metrics.json. The vertex count differs from the provider's descriptive airport count because it is computed from this pinned revision and explicit filter; no reconciliation claimed. Reproduce with `python laboratories/flight_routes/analyze.py --source routes.dat --download --verify-global` from repository root. The Python script is authored but not yet executed against the full source; it emits a raw-byte SHA-256 on execution.
+The FAA description is in the official [Performance Databases](https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/perf_analysis/perf_data) page. The two fuel sources above are different products and must retain their own agency, reporting unit, and coverage in any analysis. The FAA page describes the database but does not by itself establish public download access.
 
-## Enriched route dataset (BOOK-R06)
+## Historical OpenFlights fixtures
 
-The [44-field schema](enriched-schema.json) records the author-supplied dictionary. The [upload audit](enriched-upload-audit.json) identifies the partial, empty CSV; it is not an empirical dataset. See [ingestion and chapter laboratory contract](../../laboratories/flight_routes/BOOK-R06.md). Existing historical datasets above retain their original scope and provenance.
+Pinned source: [OpenFlights `routes.dat`, revision `5d623a6969a1adee7961cf1c9a8a212c4a784713`](https://github.com/jpatokal/openflights/blob/5d623a6969a1adee7961cf1c9a8a212c4a784713/data/routes.dat); provider information is on the [OpenFlights data page](https://openflights.org/data.php). Preserve OpenFlights/Airline Route Mapper attribution and the upstream ODbL terms; the repository code license does not replace data-source terms.
 
-## Economic context: BTS fuel report (ANS-S093)
+The regional filters retain nonstop source records whose endpoints both occur in the named airport set. Direction and codeshare records are preserved; the regional17 fixture excludes self-loops. Counts describe rows in this historical source, not actual departures or unique operating carriers.
 
-Author-supplied PDF, Airline Fuel Cost and Consumption (U.S. Carriers - Scheduled), January 2000–September 2026; Form 41 Schedule P12A as of 2026-11-30, pp2–8. Domestic/international consumption (million US gallons), expenditure (million nominal US dollars), price (USD/gallon). July–September 2026 preliminary; carrier detail unavailable for that period; hedging and third-party fuel payment caveats. Rightmost total columns clipped in printout. Use published aggregates for Chapters 5, 8 and 9; do not impute route-specific fuel consumption from national totals. A hypothetical route cost c_ij(t)=p(t)q_ij uses aggregate price p only as a scenario input and separately modeled gallons q. No observed route costs or contemporaneous flight-route joins claimed. For comparison with historical OpenFlights use 2014 price period explicitly; other periods are counterfactual scenarios. Codex to acquire machine-readable source, validate units, keys, preliminary flags, rounding and schema, and preserve source snapshots. No tests run in this pass.
+| Fixture | Source records | Directed edges | Interpretation |
+| :--- | ---: | ---: | :--- |
+| Core7 | 210 | 42 | Complete directed topology over the selected seven airports; each airport has in- and out-degree 6. |
+| Regional17 | 358 | 112 | Induced directed subset; density 112/272 and 272 reachable ordered distinct pairs. |
 
-The existing 44-field author dictionary is retained; the prior audit found 117 entirely blank data rows and only 10 columns in flight_routes-selected-columns.csv. A replacement populated CSV matching the dictionary remains required before empirical enriched-route exercises can run. Do not replace the existing historical examples until acceptance.
+The regional17 directed unweighted Brandes calculation gives BOS 0.4958333, LAX 0.1230556, and ACK 0.0666667 using denominator `(n−1)(n−2)=240`. These values describe this selected historical subset only. They are not global, contemporary, or operational airport rankings. See the preserved [Core7 rows](openflights-core7-raw.csv), [Core7 counts](openflights-core7-counts.csv), [Regional17 rows](openflights-regional17-raw.csv), and [metric records](openflights-regional17-metrics.json).
+
+The worldwide summary accepts nine-field records with `stops=0`, numeric endpoint IDs, and distinct endpoints. It reports 67,228 accepted rows from 67,663, 3,330 vertices, 37,273 directed arcs, 45 strongly connected components, and a largest component of 3,259. These figures are recorded results awaiting independent reproduction from the complete pinned source. The raw source is not committed here.
+
+From the repository root, reproduce the recorded worldwide summary into a temporary file:
+
+```sh
+python laboratories/flight_routes/analyze.py \
+  --source /tmp/openflights-routes.dat \
+  --download \
+  --verify-global
+```
+
+The command downloads the pinned upstream file only if the temporary path is absent, then computes and checks the recorded counts and prints the raw-byte SHA-256. Save the hash and tool version with any new reproduction record.
+
+## Fuel and economic examples
+
+For a route-level fuel study, the desired source is the FAA Fuel Burn database if access is available and its records support the proposed analysis. The current repository has not acquired or validated that dataset. Do not substitute national BTS totals for flight-level fuel.
+
+The supplied BTS report (Form 41 Schedule P12A, as of 2026-11-30) reports domestic and international consumption in million U.S. gallons, expenditure in million nominal U.S. dollars, and price in dollars per gallon. July–September 2026 is preliminary; carrier detail is unavailable for that period. The report notes hedging and third-party payment caveats, and the printed rightmost total columns are clipped. Treat the published aggregates as context or scenario inputs only. A hypothetical route cost `c_ij(t)=p(t)q_ij` uses published aggregate price `p(t)` and separately declared modeled gallons `q_ij`; it is not an observed route cost. For comparison with the historical OpenFlights topology, label 2014 as the aligned price period. Other periods are counterfactual scenarios.
+
+## Reading and chapter links
+
+- Chapters 1 and 3 use Core7 for hand-checked degree and adjacency examples.
+- Chapters 2, 4, and 7 use the declared regional subsets for connectivity, centrality, and community comparisons.
+- Chapters 5–7 use route-record multiplicity only where explicitly labeled; it is not seat capacity or fuel consumption.
+- Chapter 8 uses synthetic timetables and supplied coordinates; OpenFlights does not provide departure and arrival times.
+- Chapter 9 uses synthetic optimization costs and capacities. Its fuel-price extension uses aggregate BTS prices only as scenarios until compatible flight-level fuel data are validated.
+- Chapter 10 keeps transportation edges separate from observation, processing, and communication edges.
+
+See the [chapter outline](../outline.md), [aviation model alignment](../model-alignment.tsv), and [flight-route laboratory register](../../laboratories/flight_routes/BOOK-R06.md) for the teaching sequence, model meanings, and test evidence. Finite local tests do not establish complete-source reproduction, independent mathematical review, or operational aviation validity.

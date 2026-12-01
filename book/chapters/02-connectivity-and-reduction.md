@@ -1,5 +1,7 @@
 # Chapter 2 — Connectivity, graph reduction and aviation network models
 
+**Reader navigation:** [← Previous chapter](./01-graph-theory.md) · [Contents](../outline.md) · [Next chapter →](./03-degree-and-strength.md)
+
 Draft for independent mathematical review. Prerequisite: Chapter 1. The results below concern finite static directed graphs, not physical availability, scheduled feasibility or operational flight guidance.
 
 ### Aviation scenario and airport key
@@ -93,4 +95,8 @@ Reachability describes whether connections can be chained. Component contraction
 The mathematical proofs are original instructional derivations; independent review, exact primary-source proof locators, typesetting, full model empirical validation and instructor acceptance remain pending. The local implementation passed exhaustive small-graph and seeded tests; neither actual aviation deployment nor performance gain is claimed. Exercises use synthetic relations and abstract vertex aliases; the airport scenario key supplies real-world context.
 
 ## Spectral connectivity: supplementary mathematical development
-Fiedler (1973), sections 1–2, printed pp. 298–299 (ANS-S090; MX030–MX031), defines algebraic connectivity for a finite simple undirected graph with at least two vertices. In the book's notation L=D-A=UU^T, where U is the oriented incidence matrix, and algebraic connectivity is the second smallest eigenvalue lambda_2(L). The original paper denotes the Laplacian by A(G), not the binary adjacency matrix. The Rayleigh characterization is lambda_2=min x^T L x over unit vectors orthogonal to the all-ones vector. Since x^T L x=sum over unordered edges of (x_i-x_j)^2, null vectors are constant on each connected component. Consequently lambda_2=0 exactly when the graph is disconnected. The complete undirected core7 airport projection has L=7I-J, with eigenvalues 0 and 7 (multiplicity 6), so lambda_2=7 by direct algebra. This is an analytical teaching result from the previously recorded complete topology, not a new empirical run. Do not apply this undirected criterion to directed strong connectivity, or infer traffic, communication reliability or safety from it. Codex validation pending.
+Fiedler (1973), sections 1–2, printed pp. 298–299 (ANS-S090; MX030–MX031), defines algebraic connectivity for a finite simple undirected graph with at least two vertices. In the book's notation L=D-A=UU^T, where U is the oriented incidence matrix, and algebraic connectivity is the second smallest eigenvalue lambda_2(L). The original paper denotes the Laplacian by A(G), not the binary adjacency matrix. The Rayleigh characterization is lambda_2=min x^T L x over unit vectors orthogonal to the all-ones vector. Since x^T L x=sum over unordered edges of (x_i-x_j)^2, null vectors are constant on each connected component. Consequently lambda_2=0 exactly when the graph is disconnected. The complete undirected core7 airport projection has L=7I-J, with eigenvalues 0 and 7 (multiplicity 6), so lambda_2=7 by direct algebra. This is an analytical teaching result from the previously recorded complete topology, not a new empirical run. Do not apply this undirected criterion to directed strong connectivity, or infer traffic, communication reliability or safety from it. No spectral software test is claimed.
+
+---
+
+**Reader navigation:** [← Previous chapter](./01-graph-theory.md) · [Contents](../outline.md) · [Next chapter →](./03-degree-and-strength.md)

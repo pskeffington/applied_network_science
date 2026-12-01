@@ -1,5 +1,7 @@
 # Chapter 1 — Graph theory and aviation network representation
 
+**Reader navigation:** [Contents](../outline.md) · [Next chapter →](./02-connectivity-and-reduction.md)
+
 ### Aviation scenario and airport key
 Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver). Consider a selected domestic carrier service sample, not the entire airport network. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
 
@@ -85,4 +87,8 @@ See [dataset provenance and filters](../data/README.md). Construct the adjacency
 Adjacency represents the declared edge relation; degree counts its incidences, and matrix powers count walks. The next chapter uses those walks to determine which vertices can reach one another and when a smaller graph preserves that information.
 
 ## Review status
-Original teaching draft; proof algebra checked by inspection only. Independent numerical test, primary graph-theory textbook acquisition, exact Pinheiro section mapping, editing and LaTeX production pending. No live operational use.
+Original teaching draft. Finite route-laboratory checks are recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md); independent worldwide-source reproduction, primary graph-theory textbook acquisition, exact Pinheiro section mapping, editing, and LaTeX production remain open. No live operational use.
+
+---
+
+**Reader navigation:** [Contents](../outline.md) · [Next chapter →](./02-connectivity-and-reduction.md)

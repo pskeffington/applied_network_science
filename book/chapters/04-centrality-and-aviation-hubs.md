@@ -1,6 +1,8 @@
 # Chapter 4 — Centrality and aviation hubs
 
-Instructional draft. Prerequisites: Chapters 1–3. All worked examples are hypothetical civil transportation graphs using real airport identities, not current schedules. The chapter introduces concepts from Part III of the teaching spine; numbering remains provisional.
+**Reader navigation:** [← Previous chapter](./03-degree-and-strength.md) · [Contents](../outline.md) · [Next chapter →](./05-weighted-networks.md)
+
+Instructional draft. Prerequisites: Chapters 1–3. All worked examples are hypothetical civil transportation graphs using real airport identities, not current schedules. The chapter introduces concepts from Part III of the teaching spine.
 
 ### Aviation scenario and airport key
 Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver), E = SFO (San Francisco), F = LAX (Los Angeles), G = SEA (Seattle/Tacoma). Consider a restricted teaching network connecting selected eastern and western services through Denver. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
@@ -127,7 +129,11 @@ All-source BFS takes O(n(n+m)) graph operations and stores O(n^2) distances and 
 Centrality depends on the graph and the measure selected. The same airport can rank differently under local degree and shortest-path brokerage. Chapter 5 develops the weighted matrices and cost conventions needed when links carry more information than binary adjacency.
 
 ## Review gate
-Historical source claims checked against supplied Guimera et al. pages 7794–7796. The mathematical fixture is independently authored. Embedded laboratory execution, spectral implementation, historical primary-source crosswalk and independent review remain pending. No operational aviation performance or routing inference is claimed.
+Historical source claims checked against supplied Guimera et al. pages 7794–7796. The route-laboratory regression is recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md). Spectral implementation, a broader historical primary-source crosswalk, and independent review remain pending. No operational aviation performance or routing inference is claimed.
 
 ## Primary empirical aviation example
 See [dataset provenance and filters](../data/README.md). Use [openflights-regional17-raw.csv](../data/openflights-regional17-raw.csv) and [openflights-regional17-metrics.json](../data/openflights-regional17-metrics.json) as the primary empirical example. BOS out-degree 10, normalized directed hop betweenness 0.4958333; LAX out-degree 11, betweenness 0.1230556; ACK out-degree 4, betweenness 0.0666667. The ordered-pair denominator is 240. The selected regional nodes drive these results; no global ranking is implied. The original hypothetical example remains a hand-calculation exercise.
+
+---
+
+**Reader navigation:** [← Previous chapter](./03-degree-and-strength.md) · [Contents](../outline.md) · [Next chapter →](./05-weighted-networks.md)

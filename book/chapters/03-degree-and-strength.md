@@ -1,5 +1,7 @@
 # Chapter 3 — Degree, strength and aviation traffic
 
+**Reader navigation:** [← Previous chapter](./02-connectivity-and-reduction.md) · [Contents](../outline.md) · [Next chapter →](./04-centrality-and-aviation-hubs.md)
+
 Instructional draft. Prerequisites: Chapters 1–2. Numerical worked fixtures are synthetic. The historical OpenFlights exercise is separately identified and uses source-record counts.
 
 ### Aviation scenario and airport key
@@ -99,4 +101,8 @@ Use [openflights-core7-counts.csv](../data/openflights-core7-counts.csv) and the
 Degree counts distinct adjacent vertices, whereas strength measures the additive quantity assigned to their edges. Neither alone measures a vertex's role in connecting otherwise distant parts of a network. Chapter 4 introduces centrality measures that account for paths and brokerage.
 
 ## Review gate
-Independent mathematical review, empirical replication and execution of the embedded Python lab remain pending. Next: centrality, brokerage and hub structure.
+The route-laboratory regression is recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md). Independent mathematical review and full-source empirical replication remain pending. Next: centrality, brokerage and hub structure.
+
+---
+
+**Reader navigation:** [← Previous chapter](./02-connectivity-and-reduction.md) · [Contents](../outline.md) · [Next chapter →](./04-centrality-and-aviation-hubs.md)

@@ -1,5 +1,7 @@
 # Chapter 9 — Optimization of aviation networks
 
+**Reader navigation:** [← Previous chapter](./08-spatial-and-temporal-networks.md) · [Contents](../outline.md) · [Next chapter →](./10-multilayer-aviation-and-satellite-networks.md)
+
 Instructional draft. Prerequisites: Chapters 1–8. Historical OpenFlights topology is the primary empirical graph; modeled costs and capacities below are hypothetical. No operational flight or dispatch guidance.
 
 ## 9.1 Learning objectives
@@ -95,3 +97,7 @@ Compute leg occupancy ratio passengers/seats for positive seats, distinct from d
 
 ## Longitudinal and stochastic extension
 See [FR13 longitudinal economics laboratory](../../laboratories/flight_routes/FR13-longitudinal-economics.md). Define monthly performed-service adjacency and seat/passenger weights from BTS T-100 (ANS-S098–099), preserving reporting coverage. For positive departure counts in both periods, S=F*m gives delta S=m0*delta F+F0*delta m+delta F*delta m. Separate route entry/exit and frequency from average seating mix. Extend the earlier MILP to common first-stage departure decisions and scenario-specific itinerary allocations, with explicit scenario probabilities, expected contribution and minimum-service alternatives. The 2019–2025 panel and all solver validation remain pending Codex. These are original teaching models, not source-attributed equations.
+
+---
+
+**Reader navigation:** [← Previous chapter](./08-spatial-and-temporal-networks.md) · [Contents](../outline.md) · [Next chapter →](./10-multilayer-aviation-and-satellite-networks.md)

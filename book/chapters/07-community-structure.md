@@ -1,6 +1,8 @@
 # Chapter 7 — Community structure in aviation networks
 
-Instructional draft; Chapters 1–6 prerequisites. Empirical basis: pinned OpenFlights regional17 and worldwide datasets in [the data register](../data/README.md). All computations and tests deferred to Codex.
+**Reader navigation:** [← Previous chapter](./06-probability-and-random-networks.md) · [Contents](../outline.md) · [Next chapter →](./08-spatial-and-temporal-networks.md)
+
+Instructional draft; Chapters 1–6 prerequisites. Empirical basis: pinned OpenFlights regional17 and worldwide datasets in [the data register](../data/README.md). Finite local regression checks are recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md); they do not constitute a full empirical community-detection study.
 
 ## 7.1 Learning objectives
 Distinguish connected components from communities; derive clustering and modularity; interpret geographic and institutional grouping; compare partitions under appropriate null models.
@@ -59,7 +61,7 @@ $P_i=0$ when all connections lead to one community, whether or not it is the ver
 Explain greedy modularity optimization as repeated selection of a move or merge that increases Q. Louvain alternates local improvement and aggregation; heuristic results depend on ordering and resolution. Compare multiple seeds and a degree-preserving null; report modularity, partition agreement and sensitivity to resolution. High modularity is not proof of a unique or objectively correct partition. The resolution limit and disconnected community issues motivate alternative methods; exact primary-source locators pending.
 
 ## 7.7 Laboratory and exercises
-Codex: derive union graph from regional17, compare geographic labels with algorithmic partitions, reproduce hand example, compare directed and undirected modularity with independent implementations, document seeds and null models. Extend to worldwide graph only after provenance checks.
+Further analysis: derive the declared union graph from regional17, compare geographic labels with algorithmic partitions, compare directed and undirected modularity with independent implementations, and document seeds and null models. Extend to the worldwide graph only after source reproduction and provenance checks.
 ### Exercises
 1. **Foundation.** Prove single-block Q=0.
 2. **Calculation.** For the first regional triangle plus pendant in section 7.4 before adding the interregion edge, compute clustering at BOS, ACK and HYA.
@@ -79,4 +81,8 @@ Codex: derive union graph from regional17, compare geographic labels with algori
 Community structure compares observed connectivity with a declared reference. Geographic labels can inform that comparison, but do not determine its result. Chapter 8 introduces spatial distance and event time as additional attributes that constrain network interpretation.
 
 ## Review gate
-Draft only. No tests or community detection executed. Empirical partition values and historical source locators pending.
+Draft only. Finite synthetic regression checks, including modularity oracles, are recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md). Empirical partition values, community detection on the pinned route data, historical source locators, and independent review remain pending.
+
+---
+
+**Reader navigation:** [← Previous chapter](./06-probability-and-random-networks.md) · [Contents](../outline.md) · [Next chapter →](./08-spatial-and-temporal-networks.md)

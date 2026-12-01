@@ -1,6 +1,8 @@
 # Chapter 6 — Probability and random aviation networks
 
-Instructional draft. Prerequisites: Chapters 1–5. Use the pinned historical OpenFlights graph as the recurring empirical example. All generated graphs are counterfactual statistical models, not airline schedules. All computational execution and verification are reserved for Codex.
+**Reader navigation:** [← Previous chapter](./05-weighted-networks.md) · [Contents](../outline.md) · [Next chapter →](./07-community-structure.md)
+
+Instructional draft. Prerequisites: Chapters 1–5. Use the pinned historical OpenFlights graph as the recurring empirical example. All generated graphs are counterfactual statistical models, not airline schedules. Finite local regression checks are recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md); independent empirical replication remains separate.
 
 ## 6.1 Learning objectives
 Distinguish observed topology from a probability model; derive the directed Bernoulli graph degree distribution and its moments; distinguish independent-edge and degree-preserving null models; examine small-world and preferential-attachment hypotheses; explain how imperfect surveillance changes an observed network.
@@ -66,8 +68,8 @@ The first $i-1$ trials must fail and the last must succeed. The mean follows by 
 
 Hypothetical Boston-area teaching receiver: p=0.8, independent trials. Probability of missing three consecutive eligible messages is (0.2)^3=0.008. This is model-conditional, not a measured Boston reception rate. Observation counts alone do not identify p. Distinguish no transmission, failed reception and unavailable data. Use synthetic message sequences or authorized archives, not operational coverage inference.
 
-## 6.7 Codex laboratory (execution deferred)
-Implement independent generators G(n,p), G(n,m) and degree-preserving swaps; compare degree distributions, largest component and declared clustering/path statistics with pinned empirical graphs. For sparse independent-edge simulation avoid materializing an unnecessary dense matrix; document complexity. Use fixed seeds, multiple replicates and uncertainty summaries. Validate against small exact enumerations, invariants and an independent implementation. For reception use simulated Bernoulli trials and geometric waiting times. Record all results and failures; do not fill expected empirical outputs in advance.
+## 6.7 Laboratory and further analysis
+The implemented weighted/null laboratory and finite regression scope are listed in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md). The current checks cover small exact graph cases, degree-preserving swap invariants, modularity identities, and seeded model boundaries. Full-worldwide model comparisons, multi-seed uncertainty summaries, stable tail-probability calculations, and an independent implementation remain future empirical work. For sparse independent-edge simulation, avoid materializing an unnecessary dense matrix and report complexity. For reception, use simulated Bernoulli trials and geometric waiting times; do not interpret them as measured reception performance.
 
 ## Exercises and answers
 1. Derive E[M] and Var(M): sums of N independent Bernoulli variables.
@@ -82,4 +84,8 @@ Implement independent generators G(n,p), G(n,m) and degree-preserving swaps; com
 Null models establish a reference distribution for network properties, while reception models describe uncertainty in observation. Neither makes a recorded graph an unbiased representation of the underlying system. Chapter 7 uses explicit null comparisons to examine community structure rather than treating visually dense groups as statistical evidence.
 
 ## Review gate
-No new experiments or tests executed in this pass. Mathematical exposition and laboratory specification drafted. Codex to reproduce historical metrics, validate models and record evidence. Independent review and source-locator verification pending.
+The finite weighted/null regression methods passed in the combined 43-test run recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md). Worldwide metrics, empirical partition results, primary-source locators for random-graph history, independent review, and full-scale model validation remain open.
+
+---
+
+**Reader navigation:** [← Previous chapter](./05-weighted-networks.md) · [Contents](../outline.md) · [Next chapter →](./07-community-structure.md)

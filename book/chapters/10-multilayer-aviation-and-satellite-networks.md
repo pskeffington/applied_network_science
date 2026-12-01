@@ -1,5 +1,7 @@
 # Chapter 10 — Multilayer aviation and satellite communication networks
 
+**Reader navigation:** [← Previous chapter](./09-network-optimization.md) · [Contents](../outline.md)
+
 Instructional draft. Prerequisites: Chapters 1–9. Historical OpenFlights is the transportation baseline; NASA public descriptions establish the reference communication architecture. Hypothetical aircraft, research stations, messages and link weights are not claims of NASA access or current network state. The offline synthetic lab is implemented; independent review and empirical acquisition remain open.
 
 ## 10.1 Learning objectives
@@ -118,3 +120,7 @@ Olfati-Saber, Fax and Murray (2007), ANS-S091, survey consensus and distributed 
 
 ## Review gate
 NASA architecture is grounded in public source descriptions; no actual Boston-to-NASA service is asserted. Flight-route data remain historical. The finite synthetic code checks pass; mathematical review, NASA source locator audit, empirical communications evidence, and full-book production remain pending.
+
+---
+
+**Reader navigation:** [← Previous chapter](./09-network-optimization.md) · [Contents](../outline.md)
