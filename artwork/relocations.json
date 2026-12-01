@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "f21e4de9e845b3beaabb66b69d5ef337ba0f6e4b",
+  "reason": "Separate source reference from raster exports; preserve exact blobs",
+  "moves": [
+    {
+      "from": "Signals Over California.png",
+      "to": "artwork/references/Signals Over California.png",
+      "git_blob_sha": "71595d0dd5f4e5feb73cef96678bbc831169701f"
+    },
+    {
+      "from": "cover-proof06.png",
+      "to": "artwork/exports/cover-proof06.png",
+      "git_blob_sha": "9827d7a0b54ef3256b28e17780a7103d709f83b3"
+    },
+    {
+      "from": "cover-proof07.png",
+      "to": "artwork/exports/cover-proof07.png",
+      "git_blob_sha": "5c0e924c7576bcc71ae133c793a0516a9c2132cb"
+    },
+    {
+      "from": "cover-proof08.png",
+      "to": "artwork/exports/cover-proof08.png",
+      "git_blob_sha": "ca461f6beda6473561dfc005a2c76a595d6d4988"
+    },
+    {
+      "from": "cover-proof09.png",
+      "to": "artwork/exports/cover-proof09.png",
+      "git_blob_sha": "39e0c2719943efa17764563ca8de971b520ad97c"
+    },
+    {
+      "from": "cover-proof10.png",
+      "to": "artwork/exports/cover-proof10.png",
+      "git_blob_sha": "fdefc8aa957a82a490b3666192dbe96eeb8e30f2"
+    },
+    {
+      "from": "cover-proof11.png",
+      "to": "artwork/exports/cover-proof11.png",
+      "git_blob_sha": "97f66fe73c02e498fa50566b68913bffde6e8713"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Reference layout notes
 
-The supplied original rendering is a 1024 × 1536 portrait composition. The editable cover uses a 1800 × 2700 canvas, so reference positions map by a uniform factor of 1.7578125. These measurements guide composition only; they do not authorize copying uncertain geographic details from the rendering.
+The [supplied original rendering](../references/Signals%20Over%20California.png) is a 1024 × 1536 portrait composition. The editable cover uses a 1800 × 2700 canvas, so reference positions map by a uniform factor of 1.7578125. These measurements guide composition only; they do not authorize copying uncertain geographic details from the rendering.
 
 ## Visual anchors
 

@@ -16,7 +16,7 @@ Start with llms.txt, AGENTS.md and the chapter map. Retrieve only the relevant c
 
 ## Snapshot contract
 
-repository-map.json contains a columns array and a files array of positional rows. Each row follows the declared column order: path, role, bytes, git_blob_sha. Paths are repository-relative and case-sensitive. Blob identities describe the baseline commit; index entrypoints list additions and the modified README separately to avoid self-referential hashes. Role labels are editorial classifications, not validation results.
+repository-map.json contains a columns array and a files array of positional rows. Each row follows the declared column order: path, role, bytes, git_blob_sha. Paths are repository-relative and case-sensitive. Blob identities describe the recorded snapshot; index entrypoints list generated index files separately to avoid self-referential hashes. Files moved after a historical baseline retain their original blob identity. The artwork relocation register records original paths. Role labels are editorial classifications, not validation results.
 
 chapter-map.json records exact headings and literal source-register IDs from each chapter. Empty ID arrays mean no matching ID was found, not that a chapter lacks references. Recommended prerequisites reflect sequential reading, not institutional requirements.
 

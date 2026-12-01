@@ -69,11 +69,13 @@ ids = root.xpath("//@id")
 assert len(ids) == len(set(ids)), "SVG IDs must be unique"
 
 tree.write(str(OUT), encoding="UTF-8", xml_declaration=True)
+EXPORTS = P.parent / "exports"
+EXPORTS.mkdir(parents=True, exist_ok=True)
 exports = []
 for path, width, height in (
-    (ROOT / "cover-proof16.png", 1800, 2700),
-    (P / "cover-proof16-preview.png", 800, 1200),
-    (P / "cover-proof16-thumbnail.png", 240, 360),
+    (EXPORTS / "cover-proof16.png", 1800, 2700),
+    (EXPORTS / "cover-proof16-preview.png", 800, 1200),
+    (EXPORTS / "cover-proof16-thumbnail.png", 240, 360),
 ):
     subprocess.run([
         "inkscape", str(OUT), f"--export-filename={path}",

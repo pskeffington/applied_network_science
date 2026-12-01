@@ -67,11 +67,13 @@ city_group = city_svg.xpath('//*[@id="california-micro-city-network"]')[0]
 nodes = len(city_group.xpath('.//*[local-name()="circle"]'))
 edges = len(city_group.xpath('.//*[local-name()="path"]'))
 assert nodes == 399 and edges == 780, "Unexpected California network layer size"
+EXPORTS = P.parent / "exports"
+EXPORTS.mkdir(parents=True, exist_ok=True)
 exports = []
 for path, width, height in (
-    (ROOT / "cover-proof13.png", 1800, 2700),
-    (P / "cover-proof13-preview.png", 800, 1200),
-    (P / "cover-proof13-thumbnail.png", 240, 360),
+    (EXPORTS / "cover-proof13.png", 1800, 2700),
+    (EXPORTS / "cover-proof13-preview.png", 800, 1200),
+    (EXPORTS / "cover-proof13-thumbnail.png", 240, 360),
 ):
     subprocess.run([
         "inkscape", str(OUT), f"--export-filename={path}",

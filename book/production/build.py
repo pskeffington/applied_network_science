@@ -34,7 +34,7 @@ def stage(all_chapters=False):
             return match.group(1) + relative + suffix + ")"
         source = re.sub(r"(!?\[[^\]\n]+\]\()([^\s)]+)\)", resolve, source)
         chunks.append(source)
-    cover = ROOT / "cover-proof11.png"
+    cover = ROOT / "artwork/exports/cover-proof11.png"
     if not cover.is_file():
         raise ValueError("Missing cover proof")
     return "\n\n".join(chunks)
@@ -56,7 +56,7 @@ def main():
     cover = OUT / "cover.tex"
     cover.write_text(r"""\begin{titlepage}
 \centering
-\includegraphics[height=0.85\textheight,keepaspectratio]{cover-proof11.png}
+\includegraphics[height=0.85\textheight,keepaspectratio]{artwork/exports/cover-proof11.png}
 \end{titlepage}
 \clearpage
 \noindent Written by Paul Skeffington, with assistance from OpenAI.

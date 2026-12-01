@@ -1,0 +1,3 @@
+# Artwork exports
+
+Raster proofs and generated previews belong here. [Proof 11](cover-proof11.png) is the selected textbook cover raster; proofs 06–10 are historical. Editable SVG production masters and builders remain in [production](../production/README.md). The original supplied rendering is in [references](../references/README.md). Historical filenames are mapped in [relocations.json](../relocations.json).

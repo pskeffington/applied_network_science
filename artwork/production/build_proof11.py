@@ -5,6 +5,8 @@ import hashlib, json, math
 import cairosvg
 from PIL import Image
 P=Path(__file__).resolve().parent
+EXPORTS=P.parent/'exports'
+EXPORTS.mkdir(parents=True,exist_ok=True)
 S='http://www.w3.org/2000/svg'; I='http://www.inkscape.org/namespaces/inkscape'
 q=lambda n:f'{{{S}}}{n}'
 source=P/'cover-proof10.svg'; root=E.parse(str(source)).getroot()
@@ -53,8 +55,8 @@ ids=root.xpath('//@id'); assert len(ids)==len(set(ids))
 out=P/'cover-proof11.svg';E.ElementTree(root).write(str(out),encoding='UTF-8',xml_declaration=True)
 exports=[]
 for name,w,h in [('cover-proof11.png',1800,2700),('cover-proof11-preview.png',800,1200),('cover-proof11-thumbnail.png',240,360)]:
-    path=P/name;cairosvg.svg2png(url=str(out),write_to=str(path),output_width=w,output_height=h)
+    path=EXPORTS/name;cairosvg.svg2png(url=str(out),write_to=str(path),output_width=w,output_height=h)
     with Image.open(path) as im:assert im.size==(w,h)
-    exports.append({'file':name,'pixels':[w,h],'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+    exports.append({'file':path.relative_to(P.parents[1]).as_posix(),'pixels':[w,h],'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
 evidence={'source':source.name,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'unchanged_groups':[i for i in old if i!='06_network'],'weighted_graph_children_unchanged':True,'geography_sha256':hashlib.sha256(E.tostring(get('04_07_locked_geography'))).hexdigest(),'new_foreground_nodes':len(nodes),'new_foreground_edges':len(edges),'existing_valley_nodes_highlighted':len(points),'unique_ids':True,'exports':exports,'scope':'Graph position only; decorative synthetic trace and foreground texture; existing valley nodes highlighted; no operational links or empirical RF data.'}
 (P/'proof11-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');print(json.dumps(evidence,indent=2))
