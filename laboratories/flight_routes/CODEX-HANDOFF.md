@@ -11,5 +11,6 @@ Authoring passes do not execute tests. Codex owns implementation, execution and 
 | FR05 | Chapter 8 | Pinned airport coordinates, join audit, Cartesian distance verification with projection audit, synthetic timetable and time-expanded reachability tests |
 | FR06 | Chapter 9 | Shortest-path oracle, spanning forest, max-flow/min-cut certificate, assignment exhaustive fixtures; cost units and infeasibility checks |
 | FR07 | Flight dynamics reference | Source identity and equations MX016–MX021; frame/sign/unit audit, zero-offset limit, piecewise rigid-body assumptions; any numerical checks deferred |
+| FR08 | Chapter 10 | Offline typed multilayer graph, NASA logical-chain fixture, Boston station simulated delivery, latency/throughput/availability arithmetic, shared-dependency counterexample, unit and time-order validation; no live system connection |
 
 Record command, environment, input digest, seed, expected/observed output, exit code and commit per gate. Never overwrite historical fixtures or imply a passing result from code existence. Report discrepancies before changing book numerical claims. Keep observed route records distinct from hypothetical schedules, receiver events and costs. Do not introduce live operational aviation guidance. Independent mathematical and source reviews remain separate gates.
