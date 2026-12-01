@@ -12,20 +12,34 @@ Distinguish walks and reachability from temporal feasibility; construct connecte
 
 Chapter 1 counted walks of a specified length. Connectivity asks whether at least one walk exists, regardless of its length. This distinction motivates Boolean reachability rather than arithmetic walk counts.
 
-Write u ->* v when a directed walk connects u to v, including the length-zero walk. Reachability is reflexive and transitive, not necessarily symmetric. A directed walk can be shortened to a path by removing cycles. Weak connectedness ignores edge direction. Strong connectedness requires u ->* v and v ->* u. Mutual reachability is an equivalence relation: reflexivity follows from the empty walk, symmetry from the two directions, and transitivity from concatenation in each direction. Its equivalence classes are strongly connected components (SCCs).
+**Definition 2.1 (Reachability).** Write u ->* v when a directed walk connects u to v, including the length-zero walk. Reachability is reflexive and transitive, not necessarily symmetric. A directed walk can be shortened to a path by removing cycles. Weak connectedness ignores edge direction. Strong connectedness requires u ->* v and v ->* u. **Proposition 2.1 (Mutual reachability).** Mutual reachability is an equivalence relation: reflexivity follows from the empty walk, symmetry from the two directions, and transitivity from concatenation in each direction. Its equivalence classes are strongly connected components (SCCs).
 
-**Worked aviation example.** In the directed four-airport fixture of Chapter 1, BOS, JFK and ORD form one SCC: each can reach the other two. DEN forms a singleton SCC because it has no outgoing edge in the selected sample. The condensation contains one arc from the three-airport component to DEN. All four airports belong to one weakly connected component. These statements describe the illustrative weekly topology only, not actual route availability. Depth-first search (DFS) and breadth-first search (BFS) each determine the vertices reachable from a selected source in O(n+m) time with adjacency lists, marking visited vertices. DFS uses a stack and BFS a queue; BFS additionally finds minimum hop count in an unweighted graph. Tarjan (H023) provides primary literature on linear-time DFS-based SCC computation. The laboratory implements a two-pass DFS (Kosaraju-style) method, not Tarjan's stack/lowlink algorithm. Sharir (H024) is a primary SCC/data-flow reference; exact historical attribution and proof locators remain pending.
+**Worked aviation example.** In the directed four-airport fixture of Chapter 1, BOS, JFK and ORD form one SCC: each can reach the other two. DEN forms a singleton SCC because it has no outgoing edge in the selected sample. The condensation contains one arc from the three-airport component to DEN. All four airports belong to one weakly connected component. These statements describe the illustrative weekly topology only, not actual route availability.
 
-For undirected graphs, Chapter 1 established x^T L x=sum_edges (x_u-x_v)^2. This vanishes exactly when x is constant on each connected component. Since L=DD^T, the kernel equals that of D^T, so its dimension is the number of connected components. This is a spectral characterization of undirected connectivity, not a general directed SCC algorithm.
+![Condensation of the Chapter 1 route fixture](../figures/ch02-condensation.svg)
+
+*Figure 2.1. The strongly connected component of three airports and its outgoing relation to the singleton DEN component. The intercomponent arrow preserves reachability, not distance or capacity.*
+
+Depth-first search (DFS) and breadth-first search (BFS) each determine the vertices reachable from a selected source in O(n+m) time with adjacency lists, marking visited vertices. DFS uses a stack and BFS a queue; BFS additionally finds minimum hop count in an unweighted graph. Tarjan (H023) provides primary literature on linear-time DFS-based SCC computation. The laboratory implements a two-pass DFS (Kosaraju-style) method, not Tarjan's stack/lowlink algorithm. Sharir (H024) is a primary SCC/data-flow reference; exact historical attribution and proof locators remain pending.
+
+**Theorem 2.2 (Laplacian nullity).** For undirected graphs, Chapter 1 established x^T L x=sum_edges (x_u-x_v)^2. This vanishes exactly when x is constant on each connected component. Since L=DD^T, the kernel equals that of D^T, so its dimension is the number of connected components. This is a spectral characterization of undirected connectivity, not a general directed SCC algorithm.
 
 ## 2.3 Boolean reachability and an independent oracle
 Let P be a binary presence matrix, independent of numerical edge weights. Initialize R^(0)=I OR P, with entrywise Boolean OR. Number vertices 1 through n. For k=1,...,n set
-    R^(k)_ij = R^(k-1)_ij OR (R^(k-1)_ik AND R^(k-1)_kj).
+
+$
+R^{(k)}_{ij}=R^{(k-1)}_{ij}\lor
+\left(R^{(k-1)}_{ik}\land R^{(k-1)}_{kj}\right).
+$
 Induction: after step k, an entry is true exactly when there is a walk with internal vertices drawn from {1,...,k}. A walk can be made a path by removing cycles, so when the new vertex k is needed it divides the path into two subpaths using earlier internal vertices. After n steps R is reflexive transitive closure. The cubic-time, quadratic-space Boolean Warshall method (H022, historical source locator pending) is useful as an independent small-graph oracle rather than an assumed scalable production method.
 
 ## 2.4 Component condensation
 Let phi map each vertex to its SCC. Construct a reduced graph with an arc C->D whenever an original arc joins distinct components C and D.
-Proposition: for every u,v, u ->* v iff phi(u) ->* phi(v).
+**Theorem 2.3 (Condensation preserves reachability).** For every $u,v\in V$,
+
+$
+u\leadsto v\quad\Longleftrightarrow\quad\phi(u)\leadsto\phi(v).
+$
 Proof: map an original path to a component walk, deleting repeated consecutive component labels. Conversely choose a witnessing original edge for each reduced arc. Within each component, strong connectivity joins the incoming and outgoing witnesses and connects the original endpoints. Concatenation is an original walk. A cycle of distinct components would make them mutually reachable and thus a single SCC, contradicting maximality. Global condensation is therefore acyclic.
 If a declared sector partition must be preserved, compute SCCs of the sector-induced subgraphs and contract those blocks instead, retaining all original interblock arcs and the original-to-block map. The same lifting proof applies because each contracted block is strongly connected in the original graph. Cross-sector cycles can remain; the sector-preserving quotient is not necessarily a DAG.
 
@@ -34,7 +48,7 @@ Let H be the n-by-s sector membership matrix, with H_ic=1 if vertex i belongs to
 
 ## 2.6 Boundary-state reduction
 Let B include every endpoint of an intersector edge plus designated query terminals. Preserve each intersector edge. For every distinct x,y in B in the same sector, add a shortcut x->y if y is reachable from x entirely within that induced sector.
-Proposition: for u,v in B, u ->* v in G iff u ->* v in the boundary graph.
+**Theorem 2.4 (Boundary-state preservation).** For retained vertices $u,v\in B$, reachability in the original graph is equivalent to reachability in the boundary graph.
 Proof: split any original path at cross-sector edges. Each maximal within-sector segment starts and ends at retained vertices, including the query endpoints, and can be replaced by its shortcut or omitted if empty. Conversely, replace every shortcut with its witnessing within-sector path, and keep each original intersector edge. This produces an original walk. The construction promises nothing about endpoints that were not retained.
 Example: three input boundary nodes and three output boundary nodes have arcs through one internal hub. Removing the hub replaces six internal arcs with nine shortcuts. The original laboratory fixture also has six external nodes and six cross-sector arcs: n=13,m=12 become n'=12,m'=15. Compression can increase edge count. Neither method preserves hop counts, shortest-path cost, capacity, timing or probabilities without additional modeling.
 With hash-based adjacency lists, the implemented two-pass SCC construction takes expected O(n+m) time and space (assuming constant-cost hash operations). Boundary reduction performs a within-sector search for each retained vertex; an upper bound is O(n+m+b(n+m)) time and O(n+m+b^2) space, b=|B|, including possible shortcut fill-in. These are analytic bounds, not measured speedups.
@@ -59,12 +73,12 @@ Exercise: explain why a larger minimum chord does not establish global clearance
 
 ## 2.9 Laboratory and exercises
 Run python -m unittest -v test_reachability from laboratories/communication_graphs. The observed CG-04 tests compare against a Boolean closure oracle; see CG-04.md. Reproduce the false quotient and fill-in cases, then:
-1. Show mutual reachability is an equivalence relation.
-2. Find SCCs for A->B, B->A, B->C, C->D, D->C. Find the condensation and determine whether D reaches A.
-3. Assign A,C to sector X and B,D to sector Y in exercise 2. Explain why the within-sector SCC reduction may still contain cycles.
-4. Show why A->B at time 2 cannot precede B->C at time 1.
-5. Derive the undirected Laplacian nullity result in section 2.2.
-6. For p input and q output boundary vertices linked only through an internal hub, derive the original internal edge count and shortcut count. Identify when fill-in occurs.
+1. **Foundation.** Show mutual reachability is an equivalence relation.
+2. **Calculation.** Find SCCs for A->B, B->A, B->C, C->D, D->C. Find the condensation and determine whether D reaches A.
+3. **Application.** Assign A,C to sector X and B,D to sector Y in exercise 2. Explain why the within-sector SCC reduction may still contain cycles.
+4. **Interpretation.** Show why A->B at time 2 cannot precede B->C at time 1.
+5. **Proof.** Derive the undirected Laplacian nullity result in section 2.2.
+6. **Extension.** For p input and q output boundary vertices linked only through an internal hub, derive the original internal edge count and shortcut count. Identify when fill-in occurs.
 Answers: 1 see section 2.2. 2 components {A,B} and {C,D}, one arc from first to second, D cannot reach A. 3 each vertex is singleton within its own sector, so original two-way cycles remain. 4 timestamps are decreasing. 5 zero quadratic form forces equality along every edge and hence constancy on each component. 6 p+q original arcs, pq shortcuts; fill-in if pq>p+q.
 
 ## 2.10 Historical route-data exercise
