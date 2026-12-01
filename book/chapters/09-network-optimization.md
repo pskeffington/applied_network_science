@@ -69,3 +69,26 @@ A graph optimization result is conditional on its feasible set and chosen object
 
 ## Review gate
 Instructional draft, mathematical and source review pending; no implementation or execution claims.
+
+## Airline passenger allocation under variable seating and fuel prices
+
+Sources: ANS-S003 (BTS T-100), ANS-S093 (Form 41 P12A fuel), ANS-S094 (O&D ticket survey), ANS-S095–097 (fleet assignment and schedule planning, publisher abstracts). The following is an original simplified instructional MILP, not a transcription of the cited papers. Use historical OpenFlights only as candidate topology; acquire dated T-100 to establish observed seat, passenger and departure weights. BTS T-100 field descriptions: https://transtats.bts.gov/Fields.asp?gnoyr_VQ=FMG . O&D DB1B sampled 10% quarterly before July 2025; DB1C samples 40% monthly effective July 2025; use documented expansion rules and matched carrier/service/time scope. Observed passenger counts are carried traffic, not unconstrained demand. Do not combine leg passengers and itinerary passengers as if independent persons.
+
+For a planning month t, let E be candidate directed legs, K aircraft types, H origin-destination markets, and P_h a declared set of feasible candidate itineraries for market h. Let f_ek be nonnegative integer departures, y_hp nonnegative integer accepted passengers on itinerary p, u_h nonnegative integer unserved demand. Parameters: D_h scenario demand (persons), s_k seats/departure, q_ek modeled gallons/departure, c_ek nonfuel dollars/departure, p_t aggregate BTS dollars/gallon scenario, r_hp net fare contribution dollars/person (excluding modeled flight costs), a_ep leg occurrence count, and b_k aircraft-hour budget with tau_ek hours/departure.
+
+Maximize sum_hp r_hp*y_hp - sum_ek (c_ek+p_t*q_ek)*f_ek, subject to:
+- sum_p y_hp + u_h = D_h for each market;
+- sum_hp a_ep*y_hp <= sum_k s_k*f_ek for each leg;
+- sum_e tau_ek*f_ek <= b_k for each type;
+- per-airport type balance sum_out f_ek = sum_in f_ek for a closed aggregate planning horizon (or explicit starting/ending inventory);
+- declared route frequency bounds and optional minimum service levels.
+
+For a service objective instead of profit, minimize unmet passengers first and then costs lexicographically. If using an additional unserved-demand penalty in the profit objective, label it as a service penalty, not duplicate lost fare. Aggregate aircraft-hour and balance constraints are necessary abstractions, not sufficient for feasible flight schedules, aircraft rotations, crew or maintenance. Time-expanded scheduling is an extension only. No live airline decisions or operational suitability are claimed.
+
+### Worked classroom scenario (synthetic except fuel prices)
+
+Compare two aircraft choices on a single directed leg conditional on one departure being required and return/fleet feasibility held outside the exercise. Small: 100 seats, 600 gallons, $3,000 nonfuel cost. Large: 160 seats, 900 gallons, $4,000 nonfuel cost. Net revenue $120 per accepted passenger; demand scenario 120 passengers. At BTS domestic annual 2020 price $1.43/gal, compare profit 100*120-3000-600*1.43 versus 120*120-4000-900*1.43. At 2022 price $3.36/gal repeat with the same demand; also vary demand to 80, 110, 160. Break-even incremental passengers = (1000+300*p_t)/120, with integer passenger requirement ceiling for nonnegative incremental profit. All aircraft economics are fictional, not performance estimates. The 2026 YTD $3.44 scenario includes preliminary July–September observations. No actual route fuel burn is inferred from aggregate data.
+
+### Empirical lab development
+
+Compute leg occupancy ratio passengers/seats for positive seats, distinct from distance-weighted system load factor sum(passengers*distance)/sum(seats*distance). Compute monthly seat supply, passengers and performed departures with a declared carrier and service-class filter. Compare baseline against demand/fuel scenarios; use chronological holdout for any demand forecasting and preserve unknown unmet demand. Report accepted passengers, unmet demand, seats, departures, fuel gallons, fuel expenditure and modeled margin separately. Compare leg-only and itinerary models, demand and price sensitivity, and capacity shadow prices from the LP relaxation (not integer duals). Codex to ingest and validate data, enumerate small fixtures, solve MILP, verify constraints and objective, and report evidence. No solver or tests executed here.
