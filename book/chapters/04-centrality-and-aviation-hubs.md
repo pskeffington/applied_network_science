@@ -16,13 +16,13 @@ Take triangles ABC and EFG, joined by edges C-D and D-E. All seven vertices are 
 
 | Airport | Degree | Normalized closeness | Raw betweenness |
 |---|---:|---:|---:|
-| A | 2 | 3/8 | 0 |
-| B | 2 | 3/8 | 0 |
+| A | 2 | 2/5 | 0 |
+| B | 2 | 2/5 | 0 |
 | C | 3 | 6/11 | 8 |
 | D | 2 | 3/5 | 9 |
 | E | 3 | 6/11 | 8 |
-| F | 2 | 3/8 | 0 |
-| G | 2 | 3/8 | 0 |
+| F | 2 | 2/5 | 0 |
+| G | 2 | 2/5 | 0 |
 
 For D, distances to C,E are 1 and to A,B,F,G are 2; their sum is 10. Every pair with one endpoint in ABC and one in EFG passes through D. There are 3*3=9 unordered pairs. Thus normalized betweenness is 9/15=0.6. C and E each have higher degree but lower betweenness (8/15). The fixture isolates the difference between direct connectivity and brokerage.
 
@@ -68,8 +68,8 @@ for s,t in combinations(V,2):
             b[v]+=Fraction(S[s][v]*S[v][t],S[s][t])
 assert list(b.values())==[0,0,8,9,8,0,0]
 assert [Fraction(6,sum(D[v].values())) for v in V]==[
-    Fraction(3,8),Fraction(3,8),Fraction(6,11),Fraction(3,5),
-    Fraction(6,11),Fraction(3,8),Fraction(3,8)]
+    Fraction(2,5),Fraction(2,5),Fraction(6,11),Fraction(3,5),
+    Fraction(6,11),Fraction(2,5),Fraction(2,5)]
 ```
 All-source BFS takes O(n(n+m)) graph operations and stores O(n^2) distances and path counts. The triple loop takes O(n^3) operations, excluding arbitrary-precision arithmetic costs. This is a small-graph teaching oracle, not the efficient Brandes algorithm, which should be introduced with a primary-source locator and tested against this oracle in a later laboratory.
 
