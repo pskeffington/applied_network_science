@@ -6,21 +6,23 @@
 
 Paul Skeffington · With assistance from OpenAI
 
-<img src="artwork/production/cover-proof12.svg" alt="Applied Network Science cover proof 11: U-2 over California, Beale airfield inset, Golden Coast Flights marker at the retained map point, California city network, two-way aircraft communications from a valley-floor shack with antenna, unlabeled analytical panels" width="380">
+<img src="artwork/production/cover-proof12.svg" alt="Development cover: U-2 over California with schematic airfield, city network and analytical insets" width="380">
 
-*Teaching book in development · Cover proof 11 · review candidate*
+*Development edition · Ten-chapter teaching book*
 
-[Book outline](book/outline.md) · [Chapters](#chapters) · [Laboratories](#laboratories) · [Research](#research-and-references) · [Roadmap](ROADMAP.md)
+[Read the book](book/outline.md) · [Teaching plans](book/teaching/README.md) · [Laboratories](laboratories/README.md) · [Data](book/data/README.md) · [References](research/README.md) · [Roadmap](ROADMAP.md)
 
 </div>
 
 ## About the book
 
-Applied Network Science is a formal teaching book that develops graph theory, network statistics and optimization through aviation applications. It connects mathematical definitions and proofs with historical flight-route data, aircraft-to-ground observation, ground-to-air communications, ADS-B, Mode S, ACARS, and satellite communication architectures.
+A formal teaching book on graph theory, network statistics and optimization, developed through aviation applications. Mathematical definitions, proofs, worked problems and executable Python exercises connect airport networks with aircraft-to-ground observation, ground-to-air communication, avionics, ADS-B, Mode S, ACARS and satellite systems.
 
-The instructional progression moves from mathematical foundations to subnetwork analysis, centrality, optimization and integrated aviation applications. Examples distinguish observed networks from underlying systems, and empirical evidence from synthetic teaching models.
+The instructional progression covers representation, subnetwork analysis, centrality, optimization and integrated applications. Transportation, observation, navigation, communication and processing relationships are modeled as distinct graph layers.
 
-## Chapters
+## Read the book
+
+Begin with the [reader outline and practice map](book/outline.md), or open a chapter directly.
 
 | Chapter | Subject |
 | :--- | :--- |
@@ -35,47 +37,36 @@ The instructional progression moves from mathematical foundations to subnetwork 
 | 09 | [Network optimization](book/chapters/09-network-optimization.md) |
 | 10 | [Multilayer aviation and satellite networks](book/chapters/10-multilayer-aviation-and-satellite-networks.md) |
 
-See the [teaching outline](book/outline.md) for the five-part instructional structure and chapter development register.
+## Teaching plans
 
-## Current project status
-
-Ten instructional chapter drafts are present. Chapters 9 and 10 now have standard-library Python laboratories with synthetic fixtures; their primary-source locators and modeling boundaries are documented. The latest combined flight-route laboratory run passed **43 tests** across the enriched-data, route, weighted/null, spatial-temporal, optimization, and multilayer modules. Run it from `laboratories/flight_routes`:
-
-```sh
-python -m unittest -v test_enriched test_route_labs test_weighted_null_labs test_spatial_temporal_labs test_optimization_labs test_multilayer_labs
-```
-
-These are finite local code checks, not independent mathematical review, populated enriched-data validation, full-scale performance evidence, or operational aviation validation. BOOK-R06 remains in progress because the enriched upload and its source reconciliation are incomplete; BOOK-R07 remains in progress beyond the focused Chapter 9 source audit. Full book compilation, independent review, and print acceptance are open. See the [roadmap](ROADMAP.md) for gate details.
-
-## Laboratories
-
-| Resource | Purpose |
+| Format | Coverage |
 | :--- | :--- |
-| [Flight-route laboratory](laboratories/flight_routes/) | Historical route data and graph analysis |
-| [Optimization laboratory](laboratories/flight_routes/optimization_labs.py) | Chapter 9 shortest paths, spanning forests, flow/cut and assignment |
-| [Multilayer communication laboratory](laboratories/flight_routes/multilayer_labs.py) | Chapter 10 typed observation, processing, communication and time layers |
-| [Communication graph laboratory](laboratories/communication_graphs/README.md) | Graph reduction, reachability and network visualization |
-| [Teaching datasets](book/data/README.md) | Dataset provenance and interpretation |
-| [Aviation example standard](book/aviation-example-standard.md) | Requirements for mathematical and aviation examples |
+| [Five-week intensive](book/teaching/five-week.md) | Two chapters per week; five integrated laboratory assignments |
+| [Ten-week course](book/teaching/ten-week.md) | One chapter per week; staged exercises and final synthesis |
 
-## Research and references
+Both formats cover all ten chapters, with shared [learning outcomes, assessment guidance and data boundaries](book/teaching/README.md). These are proposed teaching schedules for the development edition.
 
-| Resource | Purpose |
+## Study resources
+
+| Resource | Contents |
 | :--- | :--- |
-| [Sector literature matrix](research/sector-sources.tsv) | Aviation literature and technical standards |
-| [Mathematical crosswalk](research/mathematical-crosswalk.tsv) | Equation and method provenance |
-| [Historical mathematics](research/historical-mathematics.tsv) | Mathematical development and source chronology |
-| [Chapter 9 optimization source audit](research/optimization-source-audit.md) | Primary-paper locators and limits for optimization claims |
-| [Aviation model alignment](book/model-alignment.tsv) | Network semantics, estimands and validation gates |
-| [Flight model conventions](book/flight-model-conventions.md) | Flight-model notation and assumptions |
-| [Research program](research/RSNR-research-program.md) | Research questions and experimental scope |
+| [Book resources](book/README.md) | Notation, example conventions, figures and production |
+| [Computational laboratories](laboratories/README.md) | Chapter exercises, Python commands and graph research |
+| [Teaching datasets](book/data/README.md) | Historical route fixtures, provenance, FAA and BTS fuel-source distinctions |
+| [Literature and mathematical references](research/README.md) | Sector bibliography, equation locators, historical mathematics and case studies |
 
-## Project development
+## Development status
 
-[Textbook production](book/production/README.md) · [Development roadmap](ROADMAP.md) · [Cover artwork and design sources](artwork/README.md) · [Laboratory execution handoff](laboratories/flight_routes/CODEX-HANDOFF.md) · [Repository license](LICENSE)
+| Workstream | Recorded state |
+| :--- | :--- |
+| Textbook | Ten chapter drafts; independent mathematical and editorial review remain open. |
+| Python exercises | [Combined regression](laboratories/flight_routes/BOOK-R06.md): 43 tests passed across six flight-route modules, recorded November 30, 2026. |
+| Empirical data | [Enriched route upload](book/data/README.md) rejected; populated export, provenance and flight-level fuel acquisition pending. |
+| References | [Literature registers](research/README.md) maintained; focused Chapter 9 source audit completed, broader verification open. |
+| Publication | [Static chapter check passed; full PDF build failed](book/production/R03-HANDOFF.md) on November 30, 2026. Landing artwork uses selected proof 12; proof 16 remains an editable development asset. |
 
-Chapters are instructional drafts. Computational results remain provisional until independently replicated. Aviation examples use synthetic or permitted aggregate data and are intended for education and research, not operational flight guidance.
+## Build and project development
 
-## Computational laboratories
+[Production instructions](book/production/README.md) · [Development roadmap](ROADMAP.md) · [Cover artwork](artwork/README.md) · [License](LICENSE)
 
-[Enriched OpenFlights ingestion and chapter laboratory register](laboratories/flight_routes/BOOK-R06.md) · [Dataset provenance](book/data/README.md)
+The recorded regression is not a new test run at the current revision. Examples use synthetic, permitted aggregate or historical data. The book is intended for education and research, not operational flight guidance, live tracking or authorization to intercept private communications.

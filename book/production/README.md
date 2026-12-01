@@ -1,5 +1,7 @@
 # Textbook production (R03)
 
+[Project home](../../README.md) · [Book resources](../README.md) · [Acceptance record](R03-HANDOFF.md) · [Artwork](../../artwork/README.md)
+
 Canonical text remains in ../chapters/. Generated TeX and PDF are build outputs, not separately maintained chapter manuscripts.
 
 ## Build

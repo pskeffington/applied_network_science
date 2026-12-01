@@ -1,6 +1,8 @@
 # Applied Network Science — Aviation sector roadmap
+
+[Project home](README.md) · [Book contents](book/outline.md) · [Laboratories](laboratories/README.md) · [Research registers](research/README.md)
 Author: Paul Skeffington, with assistance from OpenAI.
-Status: planning baseline, 2026-11-30. Formal teaching textbook, not research manuscript.
+Status: planning baseline, 2026-11-30; documentation reconciliation, 2026-12-01. Formal teaching textbook, not research manuscript. The detailed workstream records below distinguish source implementation, finite tests, empirical acceptance and publication.
 
 ## Instructional spine
 Five stages aligned conceptually to Carlos Andre Reis Pinheiro, Network Science: Analysis and Optimization Algorithms for Real-World Applications. Independent original teaching material; verify exact source sections before attribution. The older 19-chapter outline in instruction_manuals is historical and must be crosswalked, not silently discarded.
@@ -44,9 +46,9 @@ Keep physical movement, communication, navigation, surveillance, sensor observat
 |---|---|---|---|---|
 | ANS-R01 | ROADMAP.md sector register and instructional crosswalk | user direction | 20 unique IDs, all five stages represented, explicit data boundaries | REVIEW |
 | ANS-R02 | research/migration-manifest.tsv and imported legacy research/cover | source access | byte/hash verification, original intact, old-to-new chapter ID mapping | BLOCKED: cover present; legacy text transfer unconfirmed |
-| ANS-R03 | research/sector-sources.tsv and historical-mathematics.tsv | R01 | authoritative standard/source version, license, citation locator and status per sector; no guessed fields | IN PROGRESS (42 bibliographic records; full-text and edition review pending) |
-| ANS-R04 | book/outline.md, model-alignment.tsv, Chapters 1–2 and chapter-template.tex | R01, R03 | objectives, definitions, proofs, worked example, exercises, citations per stage | IN PROGRESS (two draft chapters and 20-sector model alignment committed; template and review pending) |
-| ANS-R05 | laboratories/flight_routes and laboratories/adsb | R03,R04 | deterministic synthetic fixtures, hand-calculated expected values, executable tests, data manifest | NOT STARTED |
+| ANS-R03 | research/sector-sources.tsv and historical-mathematics.tsv | R01 | authoritative standard/source version, license, citation locator and status per sector; no guessed fields | IN PROGRESS (104 sector-register records; full-text and edition review pending) |
+| ANS-R04 | book/outline.md, model-alignment.tsv, Chapters 1–2 and chapter-template.tex | R01, R03 | objectives, definitions, proofs, worked example, exercises, citations per stage | IN PROGRESS (ten draft chapters and 20-sector model alignment present; exact source mapping and review pending) |
+| ANS-R05 | laboratories/flight_routes and laboratories/adsb | R03,R04 | deterministic synthetic fixtures, hand-calculated expected values, executable tests, data manifest | IN PROGRESS (flight-route fixture suite recorded; dedicated ADS-B laboratory and empirical acceptance pending) |
 | ANS-R06 | laboratories/acars and laboratories/sdr | R05 | fictional or authorized data, directed graph and deduplication checks, no private payloads | NOT STARTED |
 | ANS-R07 | book/chapters and figures | R04–R06 | mathematical reviewer checks each derivation, figure and exercise answer | NOT STARTED |
 | ANS-R08 | integrated case studies and instructor resources | R07 | reproducible results, cross-layer semantics, uncertainty analysis | NOT STARTED |
@@ -162,12 +164,12 @@ RSNR-05 further aesthetic optimization DEFERRED except for defects blocking corr
 |---|---|---|
 | BOOK-R01 | Early chapter coherence and dataset links | REVIEW; source committed |
 | BOOK-R02 | Numbered statements, exercises and SVG figures | REVIEW; render inspection pending |
-| BOOK-R03 | Markdown-to-LaTeX production scaffold, notation, build and handoff | REVIEW; local PDF build pending |
+| BOOK-R03 | Markdown-to-LaTeX production scaffold, notation, build and handoff | BLOCKED; static check passed, full build failed; see R03 handoff |
 | BOOK-R04 | Chapters 4–6 instructional refinement | REVIEW; definitions, proofs, worked clustering example and chapter synthesis committed |
 | BOOK-R05 | Chapters 7–10 instructional refinement | REVIEW; numbered definitions, derivations, exercises and synthesis committed |
 | BOOK-R06 | Laboratory integration and solutions | IN PROGRESS; enriched ingestion implemented; empirical execution blocked by empty upload |
 | BOOK-R07 | Primary-source and mathematical crosswalk | IN PROGRESS; Chapter 9 optimization locators checked; broader chapter audit open |
-| BOOK-R08 | Full compilation and editorial acceptance | NOT STARTED |
+| BOOK-R08 | Full compilation and editorial acceptance | BLOCKED; full-build attempt failed; editorial and visual acceptance pending |
 
 R03 production files: [build instructions](book/production/README.md), [notation](book/production/notation.md), [acceptance handoff](book/production/R03-HANDOFF.md). Canonical chapter Markdown remains the source of truth; the builder stages it without maintaining duplicate manuscripts. Native theorem migration, full citation conversion, cover print acceptance and independent mathematical verification remain open. The production track does not supersede RSNR research gates or the earlier ANS research numbering.
 
@@ -179,12 +181,12 @@ BOOK-R06 enriched OpenFlights: 44-field schema, sparse network exporter, upload 
 
 BOOK-R06.1: enriched validation fixes and eight synthetic regression methods committed (c5f0f17, d739407); synthetic regression methods passed in the 43-test combined run. BOOK-R06.2: historical Chapters 1–4 algorithms and five regression methods committed (a96ecec, 08df640); exhaustive 4096 four-vertex graph comparison passed. See laboratories/flight_routes/BOOK-R06.md. Enriched empirical gate remains BLOCKED; PDF and independent review gates unchanged.
 
-BOOK-R06.3: weighted walks, clustering, seeded random graph models, degree-preserving swaps, exact modularity and greedy merge source committed (bf75a2e, c1820be). Seven test methods passed in the combined regression, including 1008 modularity comparisons. The separate historical-data demonstration and empirical validation remain distinct. R06.4 READY: spatial/temporal laboratory source on synthetic inputs; enriched coordinate input remains blocked. All computational and publication acceptance gates remain separate.
+BOOK-R06.3: weighted walks, clustering, seeded random graph models, degree-preserving swaps, exact modularity and greedy merge source committed (bf75a2e, c1820be). Seven test methods passed in the combined regression, including 1008 modularity comparisons. The separate historical-data demonstration and empirical validation remain distinct. R06.4 subsequently implemented and tested on synthetic inputs; enriched coordinate input remains blocked. All computational and publication acceptance gates remain separate.
 
 BOOK-R06.4: spatial distance, independent spherical oracle, chronological timetable scan, event-state DAG, contact slices and observation windows committed (16c200f, 46f88a8). Eight test methods passed in the combined regression, including 3600 seeded query comparisons. R06.5 optimization and R06.6 multilayer test methods also passed in the same 43-test run; see laboratories/flight_routes/BOOK-R06.md. Empirical coordinate acquisition and earlier acceptance gates remain open.
 
 BOOK-R07 pass: primary-paper locators checked for Dijkstra, Kruskal, Ford–Fulkerson, Kuhn, and Edmonds–Karp; see [optimization source audit](research/optimization-source-audit.md) and [historical mathematics register](research/historical-mathematics.tsv). The Edmonds–Karp augmentation theorem is distinguished from the derived O(nm²) BFS implementation bound. This is a focused Chapter 9 pass, not completion of R07; other chapter equations, citations, standards, empirical papers, and independent reviews remain open.
 
-Combined textbook laboratory regression: six flight-route test modules passed 43 tests in 1.880 s on 2026-11-30; command and scope limits are recorded in [BOOK-R06](laboratories/flight_routes/BOOK-R06.md). The top-level README now reports this current status and the remaining data, independent-review, and production gates. This regression does not change the blocked enriched-data or publication acceptance states.
+Combined textbook laboratory regression: six flight-route test modules passed 43 tests in 1.880 s on 2026-11-30; command and scope limits are recorded in [BOOK-R06](laboratories/flight_routes/BOOK-R06.md). The top-level README reports this recorded status and the remaining data, independent-review, and production gates. This regression does not change the blocked enriched-data or publication acceptance states.
 
 Reader-navigation pass: refreshed the [chapter outline](book/outline.md), added previous/contents/next links across all ten chapters, and rewrote the [data guide](book/data/README.md) to distinguish pinned OpenFlights routes, the FAA Fuel Burn database candidate, the user-supplied aggregate BTS fuel report, and the rejected enriched CSV. The production link checker now preserves section fragments; `python book/production/build.py --check --all` passes. A ten-chapter PDF build was attempted but is blocked by missing local `xelatex.fmt` and `rsvg-convert`; exact versions, command, and staged source hash are in the R03 handoff. No PDF acceptance claim.
