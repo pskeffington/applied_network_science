@@ -7,16 +7,18 @@ The supplied original rendering is a 1024 × 1536 portrait composition. The edit
 | Element | Reference region | Editable canvas guidance |
 |---|---:|---:|
 | Header network ornament | centered near (512, 70) | centered near (900, 123) |
-| Left aerial inset | x 42–214, y 83–270 | x 74–376, y 146–474 |
+| Left airfield inset | x 42–214, y 83–270 | x 74–376, y 146–474 |
 | Right analytical inset | x 788–1000, y 84–294 | x 1,385–1,758, y 148–517 |
 | Main title | x 240–778, y 112–432 | x 422–1,368, y 197–759 |
 | U-2 silhouette | x 8–1,013, y 505–714 | x 14–1,781, y 887–1,254 |
 | Beale callout in reference | near (240, 820) | use the geographic source contract, not this visual position |
 | Author line | centered near y 1,430 | centered near y 2,514 |
 
-## Pass 12 — upper-left inset
+## Pass 12 — Beale airfield inset
 
-Added artwork/layers/06b_reference_aerial_inset.svg, an editable schematic panel placed in the empty upper-left area visible in proof 11. It follows the reference's inset size and framing. Runway and field geometry are invented, and the panel is labeled schematic; it does not depict Beale AFB or a surveyed location. The source image crop is not embedded in this draft.
+The editable layer artwork/layers/06b_beale_airfield.svg now follows the broad layout shown in the FAA Beale AFB airport diagram: the single Runway 15/33 alignment runs northwest to southeast; a parallel taxiway and diagonal connectors lead to a central apron and facility group on the east side; warm-up areas sit near the northwest and southeast runway areas. Runway and facility shapes are simplified for the cover, not a navigation chart or surveyed drawing. The inset contains no visible titles, labels, or legend.
+
+Source: [FAA Airport Diagram, Beale AFB (KBAB)](https://www.faa.gov/aero_docs/dtpp/2612/00771AD.PDF#page=1), effective 26 November–24 December 2026. The chart identifies Runway 15/33 as 12,001 ft by 300 ft, with the runway running northwest to southeast.
 
 ## Geographic control
 
