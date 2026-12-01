@@ -159,9 +159,9 @@
       "https://nemsis.org/technical-resources/version-3/version-3-data-dictionaries/",
       "3.5.1.251001CP2",
       "Public schema, enumerations and element definitions",
-      "PUBLIC_SCHEMA_LINKS_VERIFIED",
-      "",
-      "Not patient data. Inspect exact field definitions and version before implementing a synthetic subset."
+      "PARTIAL_SCHEMA_EXTRACT",
+      "empirical/public-schema/ems-times-3.5.0.tsv",
+      "Not patient data. Inspect exact field definitions and version before implementing a synthetic subset. Five fields checked against public 3.5.0 eTimes documentation; not a 3.5.1 schema validation."
     ],
     [
       "EMP-D16",
@@ -169,9 +169,9 @@
       "https://www.cdc.gov/nchs/nhamcs/documentation/index.html",
       "2022",
       "Public-use ED visit survey and documentation",
-      "PUBLIC_DOWNLOAD_LINKS_VERIFIED",
+      "DIRECT_LINK_VERIFIED_DOWNLOAD_BLOCKED",
       "",
-      "Inspect codebook and survey design before analysis; not linked military or EMS patient pathways."
+      "Inspect codebook and survey design before analysis; not linked military or EMS patient pathways. ed2022.zip listed on CDC FTP; container curl failed DNS resolution, no bytes acquired."
     ],
     [
       "EMP-D17",

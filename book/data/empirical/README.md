@@ -18,3 +18,5 @@ Next acquire the official FAF6 state CSV (2022; agency lists approximately 7 MB 
 ## Teaching gate
 
 After acquisition and independent reproduction, use these observations for workload and count normalization, civilian cargo graphs and historical care-process research. Annual rescue totals alone cannot identify edges, individual treatment timelines, denominators of all persons at risk or survival. Do not claim a link between graph optimization and mortality without suitable clinical data and study design. Build conceptual diagrams from documented abstract relationships, then attach only measures supported by the dataset. Keep military historical examples non-operational and avoid current personnel, equipment or communications network reconstruction.
+
+See [PUB-01 evidence](PUB-01.md) and [download manifest](public-download-manifest.json) for the first file-level acquisition attempt and public EMS field crosswalk.

@@ -206,3 +206,5 @@ Stage 1 is acquisition-first: obtain historical aggregate rescue, humanitarian a
 ## Public-only acquisition decision
 
 Supersedes request-based clinical acquisition. Prioritize no-login public observations and public schemas; defer NEMSIS research-data requests, DoDTR and unverified FAA Fuel Burn access. Implement schema-inspired synthetic teaching datasets only after inspecting public field definitions. See book/data/empirical/PUBLIC-SCHEMA-CONTRACT.md and acquisition-targets.json. New links verified at catalog level; files not yet downloaded. PUB-01 ready; PUB-02 through PUB-05 depend on evidence.
+
+PUB-01 partial: direct CDC archive link verified; actual download blocked by DNS. Five NEMSIS 3.5.0 field labels inspected and mapped; NHCS/FAF6 archive listings verified, bytes pending. PUB-02 remains incomplete; no synthetic generator acceptance.

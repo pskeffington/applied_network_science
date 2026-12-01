@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-01",
+  "entries": [
+    {
+      "id": "EMP-D16",
+      "url": "https://ftp.cdc.gov/pub/Health_Statistics/nchs/Datasets/NHAMCS/ed2022.zip",
+      "listed_bytes": 1666841,
+      "status": "download_failed_dns",
+      "sha256": null
+    },
+    {
+      "id": "EMP-D17",
+      "catalog": "https://stacks.cdc.gov/view/cdc/252444",
+      "status": "archive_listed_not_downloaded",
+      "sha256": null
+    },
+    {
+      "id": "EMP-D18",
+      "catalog": "https://rosap.ntl.bts.gov/view/dot/92758",
+      "status": "archive_listed_not_downloaded",
+      "sha256": null
+    },
+    {
+      "id": "EMP-D15",
+      "url": "https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html",
+      "status": "five_field_documentation_extract",
+      "version": "3.5.0",
+      "sha256": null
+    }
+  ]
+}

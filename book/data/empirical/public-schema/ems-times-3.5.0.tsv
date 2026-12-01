@@ -1,0 +1,6 @@
+source_version	source_element	source_label	teaching_field	teaching_type	provenance
+3.5.0	eTimes.01	PSAP Call Date/Time	call_time	timestamp	https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html
+3.5.0	eTimes.03	Unit Notified by Dispatch Date/Time	notification_time	timestamp	https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html
+3.5.0	eTimes.07	Arrived at Patient Date/Time	patient_contact_time	timestamp	https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html
+3.5.0	eTimes.09	Unit Left Scene Date/Time	scene_departure_time	timestamp	https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html
+3.5.0	eTimes.11	Patient Arrived at Destination Date/Time	destination_arrival_time	timestamp	https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html
