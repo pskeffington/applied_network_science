@@ -2,6 +2,9 @@
 
 Draft for independent mathematical review. Prerequisite: Chapter 1. The results below concern finite static directed graphs, not physical availability, scheduled feasibility or operational flight guidance.
 
+### Aviation scenario and airport key
+Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver). Consider a selected domestic carrier service sample, not the entire airport network. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
+
 ## 2.1 Learning objectives
 Distinguish walks and reachability from temporal feasibility; construct connected and strongly connected components; prove the reachability invariant of component contraction; distinguish aggregate weight from connectivity; derive boundary-state reduction; select a representation by its estimand; execute and interpret an independent computational oracle.
 
@@ -60,4 +63,4 @@ Run python -m unittest -v test_reachability from laboratories/communication_grap
 Answers: 1 see section 2.2. 2 components {A,B} and {C,D}, one arc from first to second, D cannot reach A. 3 each vertex is singleton within its own sector, so original two-way cycles remain. 4 timestamps are decreasing. 5 zero quadratic form forces equality along every edge and hence constancy on each component. 6 p+q original arcs, pq shortcuts; fill-in if pq>p+q.
 
 ## Review status
-The mathematical proofs are original instructional derivations; independent review, exact primary-source proof locators, typesetting, full model empirical validation and instructor acceptance remain pending. The local implementation passed exhaustive small-graph and seeded tests; neither actual aviation deployment nor performance gain is claimed. All exercises use synthetic vertices.
+The mathematical proofs are original instructional derivations; independent review, exact primary-source proof locators, typesetting, full model empirical validation and instructor acceptance remain pending. The local implementation passed exhaustive small-graph and seeded tests; neither actual aviation deployment nor performance gain is claimed. Exercises use synthetic relations and abstract vertex aliases; the airport scenario key supplies real-world context.
