@@ -37,11 +37,23 @@ The instructional progression moves from mathematical foundations to subnetwork 
 
 See the [teaching outline](book/outline.md) for the five-part instructional structure and chapter development register.
 
+## Current project status
+
+Ten instructional chapter drafts are present. Chapters 9 and 10 now have standard-library Python laboratories with synthetic fixtures; their primary-source locators and modeling boundaries are documented. The latest combined flight-route laboratory run passed **43 tests** across the enriched-data, route, weighted/null, spatial-temporal, optimization, and multilayer modules. Run it from `laboratories/flight_routes`:
+
+```sh
+python -m unittest -v test_enriched test_route_labs test_weighted_null_labs test_spatial_temporal_labs test_optimization_labs test_multilayer_labs
+```
+
+These are finite local code checks, not independent mathematical review, populated enriched-data validation, full-scale performance evidence, or operational aviation validation. BOOK-R06 remains in progress because the enriched upload and its source reconciliation are incomplete; BOOK-R07 remains in progress beyond the focused Chapter 9 source audit. Full book compilation, independent review, and print acceptance are open. See the [roadmap](ROADMAP.md) for gate details.
+
 ## Laboratories
 
 | Resource | Purpose |
 | :--- | :--- |
 | [Flight-route laboratory](laboratories/flight_routes/) | Historical route data and graph analysis |
+| [Optimization laboratory](laboratories/flight_routes/optimization_labs.py) | Chapter 9 shortest paths, spanning forests, flow/cut and assignment |
+| [Multilayer communication laboratory](laboratories/flight_routes/multilayer_labs.py) | Chapter 10 typed observation, processing, communication and time layers |
 | [Communication graph laboratory](laboratories/communication_graphs/README.md) | Graph reduction, reachability and network visualization |
 | [Teaching datasets](book/data/README.md) | Dataset provenance and interpretation |
 | [Aviation example standard](book/aviation-example-standard.md) | Requirements for mathematical and aviation examples |
@@ -53,6 +65,7 @@ See the [teaching outline](book/outline.md) for the five-part instructional stru
 | [Sector literature matrix](research/sector-sources.tsv) | Aviation literature and technical standards |
 | [Mathematical crosswalk](research/mathematical-crosswalk.tsv) | Equation and method provenance |
 | [Historical mathematics](research/historical-mathematics.tsv) | Mathematical development and source chronology |
+| [Chapter 9 optimization source audit](research/optimization-source-audit.md) | Primary-paper locators and limits for optimization claims |
 | [Aviation model alignment](book/model-alignment.tsv) | Network semantics, estimands and validation gates |
 | [Flight model conventions](book/flight-model-conventions.md) | Flight-model notation and assumptions |
 | [Research program](research/RSNR-research-program.md) | Research questions and experimental scope |

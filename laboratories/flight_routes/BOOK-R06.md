@@ -27,7 +27,7 @@ Seven representations: adjacency, record weights, geographic distance candidates
 Acceptance requires populated full CSV, upstream revision and join/filter documentation, licensing/attribution, source digest, validated entity conflicts, independent calculations, and dated execution evidence. No timestamps, actual departures, capacity, ADS-B or ACARS records are supplied. Do not replace existing pinned datasets until reconciled.
 
 ## R06.1 — Enriched regression gate
-Source revisions c5f0f17 and d739407 introduce eight synthetic test methods. Execution remains pending; full enriched input remains blocked.
+Source revisions c5f0f17 and d739407 introduce eight synthetic test methods. The synthetic regression methods passed in the dated run below; the full enriched input remains blocked.
 
 ## R06.2 — Historical graph laboratories
 [route_labs.py](route_labs.py) and [test_route_labs.py](test_route_labs.py) implement Chapters 1–4 using existing populated historical fixtures. Run from repository root:
@@ -39,7 +39,48 @@ cd laboratories/flight_routes
 python -m unittest -v test_route_labs test_enriched
 ```
 
-Five historical regression methods include exact count-table reconciliation, regional metric comparison, tied shortest paths, disconnected vertices and exhaustive enumeration of all 4096 loopless directed graphs on four labeled vertices. Brandes scores are compared using exact fractions against a separate shortest-path counting oracle; BFS reachability is compared with Boolean closure. These are authored checks, not executed results. The small-graph closure and pair oracle are not intended for worldwide analysis. Preserve source hashes, stdout, test results and Python version in the acceptance record. R06.3 READY: weighted networks, null models and community statistics on these fixtures; acceptance of R06.2 remains pending.
+Five historical regression methods include exact count-table reconciliation, regional metric comparison, tied shortest paths, disconnected vertices and exhaustive enumeration of all 4096 loopless directed graphs on four labeled vertices. Brandes scores are compared using exact fractions against a separate shortest-path counting oracle; BFS reachability is compared with Boolean closure. The small-graph closure and pair oracle are not intended for worldwide analysis.
+
+### R06.1–R06.4 execution record — 2026-12-01
+
+Environment: Python 3.12.14. From `laboratories/flight_routes`, `python -m unittest -v test_enriched test_route_labs test_weighted_null_labs test_spatial_temporal_labs` ran 28 tests in 1.096 s; all passed. This executes the eight enriched synthetic checks, five historical route checks (including all 4096 four-vertex digraphs), seven weighted/null/community checks (including exhaustive modularity comparisons), and eight spatial/temporal checks (including 3600 seeded timetable/oracle comparisons). These are finite code checks, not independent proof or full-dataset validation. The populated enriched CSV and source reconciliation remain outstanding. R06.2–R06.4 empirical acceptance is partial: only the existing pinned fixtures and synthetic inputs were exercised.
+
+## R06.5 — Chapter 9 optimization laboratory
+
+[optimization_labs.py](optimization_labs.py) implements Dijkstra shortest paths, Kruskal minimum spanning forests, Edmonds–Karp maximum flow, and exact bitmask dynamic programming for square assignment matrices. It includes Bellman–Ford, edge-subset enumeration, cut enumeration, and permutation enumeration as small-fixture oracles. Parallel flow arcs must be combined before input; absent assignment edges use `None`. These are teaching implementations, not production-scale solvers. Costs/capacities are explicit model parameters, not inferred from route multiplicity.
+
+Run from `laboratories/flight_routes`:
+
+```sh
+python optimization_labs.py
+python -m unittest -v test_optimization_labs
+python -m unittest -v test_optimization_labs test_spatial_temporal_labs test_weighted_null_labs test_route_labs test_enriched
+```
+
+### R06.5 execution record — 2026-12-01
+
+Python 3.12.14: eight test methods passed in 0.411 s. Independent comparisons covered every nonnegative-cost directed support on four vertices from each of four sources, every capacity assignment on those supports with capacities 0–2 (cut certificate and exhaustive cut oracle), every undirected support on four vertices with deterministic costs 0–3 (forest cost enumeration), and all 19,683 three-by-three assignment matrices with unavailable or 0/1 cost cells. Worked checks reproduce shortest BOS–SFO cost 8 through ORD; ground-link tree cost 6; hypothetical flow 7 with source cut capacity 7; and assignment cost 5. Negative shortest costs and reachable negative cycles are rejected; disconnected shortest-path vertices return `None`; disconnected spanning-forest output is tested; assignment infeasibility is represented as `None`. Exact run is synthetic and finite; no operational cost/capacity claims or full-scale performance claims.
+
+For the Chapter 9 flow example, the residual source-side cut may be `{BOS}` or `{BOS, ORD}` depending on the augmenting path order; both have capacity 7. The acceptance certificate is the returned reachable residual side and its recomputed cut capacity, not a fixed cut label.
+
+## R06.6 — Chapter 10 typed multilayer communication models
+
+[multilayer_labs.py](multilayer_labs.py) defines entity-layer node states, typed directed edges with declared units and optional contact windows, relation-specific supra-adjacency, block extraction, exact-hop walk counts, store-and-forward latency, bottleneck rate, explicit-independence reliability arithmetic, and time-respecting reachability. Its NASA chain is a four-node logical schematic based on public descriptions; its Boston research data delivery network is fictional. Neither encodes live service or access.
+
+Run from `laboratories/flight_routes`:
+
+```sh
+python -m unittest -v test_multilayer_labs
+python -m unittest -v test_multilayer_labs test_optimization_labs test_spatial_temporal_labs test_weighted_null_labs test_route_labs test_enriched
+```
+
+### R06.6 execution record — 2026-12-01
+
+Python 3.12.14: seven methods passed in 0.001 s. Checks include relation-specific supra-adjacency and block dimensions, state absence from unmodeled layers, directed three-hop chain count, observation/processing/delivery separation, strict units, 0.43 s and 0.59 s serialization examples, 10 Mbit/s bottleneck, Little's law example, series and parallel success arithmetic with a shared-failure dependency, and time-ordered contacts. All inputs are synthetic or schematic; no network contact, RF activity, empirical latency or satellite coverage analysis.
+
+### Combined laboratory regression — 2026-11-30
+
+From this directory, `python -m unittest -v test_enriched test_route_labs test_weighted_null_labs test_spatial_temporal_labs test_optimization_labs test_multilayer_labs` passed 43 tests in 1.880 s. This re-ran all six current flight-route laboratory test modules, including the Chapter 9 exhaustive optimization oracles and Chapter 10 typed multilayer checks. It validates only these finite local fixtures; it does not unblock the populated enriched-data gate, independently verify mathematical proofs, or establish aviation service/performance claims.
 
 
 ## R06.3 — Weighted networks, probability and communities
@@ -54,7 +95,7 @@ cd laboratories/flight_routes
 python -m unittest -v test_weighted_null_labs test_route_labs test_enriched
 ```
 
-Seven new test methods cover the weighted two-hop contribution of 32, ORD clustering of 1/3 versus weighted 5/22, uniform-weight equivalence and zero-strength handling, random graph boundary conditions, swap degree invariants, Chapter 7 modularity of 7/18, and 1008 exhaustive directed/undirected modularity comparisons (63 nonempty three-vertex digraphs times 8 binary label assignments times 2 direction conventions). The historical run checks fixture size and reproducibility. All tests are authored, not executed; no new empirical modularity or simulation statistics are asserted. Capture tool version, source hashes, stdout and failures in the acceptance record.
+Seven regression methods cover the weighted two-hop contribution of 32, ORD clustering of 1/3 versus weighted 5/22, uniform-weight equivalence and zero-strength handling, random graph boundary conditions, swap degree invariants, Chapter 7 modularity of 7/18, and 1008 exhaustive directed/undirected modularity comparisons (63 nonempty three-vertex digraphs times 8 binary label assignments times 2 direction conventions). All seven methods passed in the combined 43-test run recorded above. This verifies finite synthetic fixtures, not new empirical modularity or simulation statistics; the separate historical-data demonstration and full enriched-data validation remain distinct gates.
 
 R06.4 READY: spatial and temporal laboratories using synthetic timetables and explicit coordinate conventions; populated enriched coordinate input remains blocked.
 
@@ -73,6 +114,6 @@ cd laboratories/flight_routes
 python -m unittest -v test_spatial_temporal_labs test_weighted_null_labs test_route_labs test_enriched
 ```
 
-Eight regression methods are authored, including 3600 seeded timetable/query comparisons (300 fixtures, four origins, three transfer settings), static-versus-temporal counterexamples, simultaneous contact semantics, zero-transfer edge cases, nested observation windows and independent spherical distance checks. No execution evidence yet. The Chapter 8 synthetic timetable requires earliest modeled arrival 20:00 for a 30-minute transfer and 19:10 for a 10-minute transfer. Coordinate acquisition, projection distortion analysis and measured aviation events remain separate pending tasks.
+Eight regression methods, including 3600 seeded timetable/query comparisons (300 fixtures, four origins, three transfer settings), static-versus-temporal counterexamples, simultaneous contact semantics, zero-transfer edge cases, nested observation windows and independent spherical distance checks, passed in the combined 43-test run recorded above. The Chapter 8 synthetic timetable requires earliest modeled arrival 20:00 for a 30-minute transfer and 19:10 for a 10-minute transfer. Coordinate acquisition, projection distortion analysis and measured aviation events remain separate pending tasks.
 
 R06.5 READY: optimization laboratory, independent shortest-path, spanning-tree, flow-cut and assignment certificates on synthetic and permitted historical fixtures.

@@ -1,6 +1,6 @@
 # Chapter 9 — Optimization of aviation networks
 
-Instructional draft. Prerequisites: Chapters 1–8. Historical OpenFlights topology is the primary empirical graph; modeled costs and capacities below are hypothetical. All computational validation is reserved for Codex. No operational flight or dispatch guidance.
+Instructional draft. Prerequisites: Chapters 1–8. Historical OpenFlights topology is the primary empirical graph; modeled costs and capacities below are hypothetical. No operational flight or dispatch guidance.
 
 ## 9.1 Learning objectives
 Formulate objectives and constraints; distinguish shortest paths, spanning trees, flows and assignments; understand algorithmic complexity and infeasibility; distinguish measured topology from modeled costs and capacities.
@@ -39,7 +39,7 @@ $
 |f|=\sum_{(s,v)\in E}f_{sv}-\sum_{(u,s)\in E}f_{us}.
 $
 
-**Theorem 9.3 (Flow-cut certificate).** The value of any feasible flow is bounded by every source-sink cut capacity. If a feasible flow has no residual augmenting path, it attains a cut capacity and is maximum. For any cut S containing s but not t, summing conservation gives flow value = outgoing cut flow minus incoming cut flow, hence value <= sum of outgoing cut capacities. A residual graph permits augmentation along unused forward capacity or cancellation of earlier flow. When no residual s-to-t path exists, let S be vertices reachable from s in the residual graph. All original arcs leaving S are saturated and all arcs entering S have zero flow, so the cut bound is attained. This proves optimality of a feasible flow with no augmenting path. Edmonds–Karp uses BFS augmentations, O(n*m^2) time under standard graph-operation assumptions.
+**Theorem 9.3 (Flow-cut certificate).** The value of any feasible flow is bounded by every source-sink cut capacity. If a feasible flow has no residual augmenting path, it attains a cut capacity and is maximum. For any cut S containing s but not t, summing conservation gives flow value = outgoing cut flow minus incoming cut flow, hence value <= sum of outgoing cut capacities. A residual graph permits augmentation along unused forward capacity or cancellation of earlier flow. When no residual s-to-t path exists, let S be vertices reachable from s in the residual graph. All original arcs leaving S are saturated and all arcs entering S have zero flow, so the cut bound is attained. This proves optimality of a feasible flow with no augmenting path. Edmonds and Karp's first-labeled-first-scanned search selects a residual path with the fewest arcs and bounds augmentations by (n^3-n)/4 (Edmonds & Karp, 1972, §1.2, Theorem 1). Their per-arc bottleneck argument gives O(n*m) augmentations; with O(m) adjacency-list BFS work per augmentation, this yields O(n*m^2). The edge-sensitive bound follows from the proof and BFS implementation, while the paper states the node-only bound in Theorem 1.
 
 Worked aggregate transportation scenario: BOS->ORD capacity 4, BOS->DEN 3, ORD->SFO 3, DEN->SFO 4, ORD->DEN 1. Units are hypothetical identical consignments per period, not seats or actual flight volume. Send 3 via ORD directly to SFO, 1 via ORD and DEN, and 3 via DEN directly. Total 7, matching the source cut 4+3; therefore optimal. The model ignores timetable and handling constraints.
 
@@ -50,10 +50,10 @@ At BOS, suppose three fictional processing tasks (route-file parsing, metadata v
 If minimizing both cost and delay, a feasible point dominates another when it is no worse in all objectives and strictly better in at least one. A Pareto frontier retains nondominated points. A weighted sum requires declared scaling and weights and need not recover every nondominated point in discrete/nonconvex problems. Report infeasibility and tradeoffs rather than pretending a mathematical optimum establishes approved service.
 
 ## 9.8 Empirical and source boundaries
-OpenFlights supports adjacency and record multiplicity. Dated BTS T-100 segment records are required for empirical capacity measures; even seat totals are not simultaneous network-flow capacity without an explicit time model. Barrat et al. (2004) distinguish weighted topology and available seats. The existing historical mathematics register identifies candidate primary sources for shortest paths, trees and flow; exact source locators remain pending. This chapter's proofs and fixtures are original teaching derivations.
+OpenFlights supports adjacency and record multiplicity. Dated BTS T-100 segment records are required for empirical capacity measures; even seat totals are not simultaneous network-flow capacity without an explicit time model. Barrat et al. (2004) distinguish weighted topology and available seats. Primary-source locators for shortest paths, spanning trees, max-flow/min-cut, and assignment are checked in the [Chapter 9 optimization source audit](../../research/optimization-source-audit.md) and [historical mathematics register](../../research/historical-mathematics.tsv). This chapter's proofs and fixtures are original teaching derivations; the implementation uses small teaching solvers and does not claim to reproduce every cited algorithm.
 
-## 9.9 Codex laboratory (deferred)
-Implement and independently validate Dijkstra, Kruskal, max-flow/min-cut and assignment on small exhaustive fixtures and pinned route topology. Report unreachable nodes, negative-cost rejection, disconnected forests, flow conservation, cut certificates, assignment infeasibility and complexity assumptions. Compare costs and capacities only within declared units. Preserve input hashes, commands, outputs and failures. No tests executed in this authoring pass.
+## 9.9 Codex laboratory
+The executable small-fixture implementations are in [optimization_labs.py](../../laboratories/flight_routes/optimization_labs.py), with regression and exhaustive oracle checks in [test_optimization_labs.py](../../laboratories/flight_routes/test_optimization_labs.py). Run from `laboratories/flight_routes` with `python -m unittest -v test_optimization_labs`. The test record and finite enumeration scope are in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md#r065--chapter-9-optimization-laboratory). The assignment solver is bitmask dynamic programming, not the Hungarian method; the flow solver is Edmonds–Karp, not an algorithm from the 1956 Ford–Fulkerson article. No method uses OpenFlights multiplicity as a cost or capacity, and none claims production-scale performance. Independent mathematical review remains pending.
 
 ## Exercises and answers
 1. Replace BOS->SFO cost 9 by 7 in 9.3: direct route wins at 7.
@@ -68,7 +68,7 @@ Implement and independently validate Dijkstra, Kruskal, max-flow/min-cut and ass
 A graph optimization result is conditional on its feasible set and chosen objective. A minimum-cost path, spanning tree and maximum flow are not interchangeable certificates. Chapter 10 combines these distinctions with typed communication and processing relations so that only compatible quantities are combined across layers.
 
 ## Review gate
-Instructional draft, mathematical and source review pending; no implementation or execution claims.
+Instructional draft; implementation executes on small synthetic fixtures. The four core algorithm families have checked primary-source locators. Mathematical review, broader source crosswalk completion, full book production, and independent code review remain pending.
 
 ## Airline passenger allocation under variable seating and fuel prices
 

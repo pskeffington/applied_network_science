@@ -1,6 +1,6 @@
 # Chapter 10 — Multilayer aviation and satellite communication networks
 
-Instructional draft. Prerequisites: Chapters 1–9. Historical OpenFlights is the transportation baseline; NASA public descriptions establish the reference communication architecture. Hypothetical aircraft, research stations, messages and link weights are not claims of NASA access or current network state. All tests remain reserved for Codex.
+Instructional draft. Prerequisites: Chapters 1–9. Historical OpenFlights is the transportation baseline; NASA public descriptions establish the reference communication architecture. Hypothetical aircraft, research stations, messages and link weights are not claims of NASA access or current network state. The offline synthetic lab is implemented; independent review and empirical acquisition remain open.
 
 ## 10.1 Learning objectives
 Distinguish physical, logical, observation, transportation and processing layers; construct a typed directed graph and block adjacency representation; calculate modeled end-to-end latency and throughput; distinguish direct-to-ground and satellite relay communication; explain interlayer dependencies and time-respecting paths.
@@ -82,8 +82,10 @@ Under mutual independence this equals $\prod_{e=1}^L\Pr(E_e)$; without independe
 ## 10.7 Time and layer transitions
 A transport leg, observation event and data-transfer event have different clocks and meanings. Store the event timestamp, source clock, processing timestamp, and uncertainty separately. A time-respecting path requires successive eligible transitions in order; matrix powers on an aggregate graph cannot prove timely message delivery. A satellite relay edge is present in a time slice only when the authorized model supplies an available service relation. No live tracking, orbital coverage calculation, frequency assignment, or radio access procedure is implied.
 
-## 10.8 Laboratory specification — Codex only
-Implement an offline typed-edge schema with strict unit validation, a synthetic NASA four-node chain, a synthetic Boston research data-delivery network, and imported historical airport topology as a separate layer. Verify block dimensions, edge direction, three-hop walk count, rejection of incompatible units, hand latency and series probability, bottleneck bounds and time-respecting reachability. Include a shared-dependency counterexample to independent path availability. Preserve source IDs, fixtures, input digests, commands and outcomes. Do not connect to NASA systems or transmit radio signals. All execution deferred.
+## 10.8 Offline laboratory
+The standard-library implementation is in [multilayer_labs.py](../../laboratories/flight_routes/multilayer_labs.py); regression checks are in [test_multilayer_labs.py](../../laboratories/flight_routes/test_multilayer_labs.py). Run from `laboratories/flight_routes` with `python -m unittest -v test_multilayer_labs`. The four-node public NASA architecture is encoded only as a directed logical teaching schematic; the Boston-area observation and delivery network is explicitly fictional. Typed states are entity-layer pairs, and matrices select one relation and one unit at a time. Historical airport topology remains separate from communications edges.
+
+The lab checks block dimensions and direction, exactly one three-hop walk in the restricted chain, incompatible units, the 0.43 s latency example and its 0.59 s doubled-message result, the 10 Mbit/s bottleneck, Little's law arithmetic, series and independent-parallel probability, a shared-dependency counterexample, and time-respecting reachability. It does not calculate satellite orbits, coverage, radio availability, measured service latency, or actual network communication.
 
 ## Exercises and answers
 1. Remove the relay-to-ground edge in the four-node chain: the represented return-data path is broken; this says nothing about alternate NASA paths omitted from the model.
@@ -104,7 +106,7 @@ ITU-R P.525-5 (2024), Annex sec. 2.3 eqs. 4–6, printed p. 3 (ANS-S008), gives 
 
 Little (1961), ANS-S087, establishes L=lambda_arrival*W under stated conditions, with mean system occupancy L, rate lambda_arrival and mean system sojourn W. In an offline storm-observation processing queue, suppose a stationary admitted stream averages 20 records/s and records spend 0.25 s in the system. The implied mean occupancy is 5 records, subject to the theorem conditions. The numbers are hypothetical; neither the VORTEX2 nor NASA networks are asserted to have these parameters. Use a consistent population and boundary, including service if sojourn includes service.
 
-Exercises: distinguish bits, bit/s, dB, records/s, seconds and occupancy; explain why an ideal channel bound cannot determine observed delivery latency; explain why Little's law does not determine the tail of the delay distribution. Codex will validate synthetic examples offline, never against live communications systems.
+Exercises: distinguish bits, bit/s, dB, records/s, seconds and occupancy; explain why an ideal channel bound cannot determine observed delivery latency; explain why Little's law does not determine the tail of the delay distribution. The dimensional and arithmetic examples remain offline teaching checks, not measured communications performance.
 
 ## 10.10 Formal multilayer networks and scientific data processing
 
@@ -115,4 +117,4 @@ For a fictional storm-research archive, use (sensor, observation), (archive, pro
 Olfati-Saber, Fax and Murray (2007), ANS-S091, survey consensus and distributed sensor fusion. Kalman (1960), ANS-S092, develops recursive linear estimation and estimation-error covariance. Both are registered at abstract level for future mathematical development. Consensus on numerical estimates does not establish their accuracy, and state estimation does not establish communication connectivity. Detailed equation attribution is deferred until primary pages can be inspected. Applications remain offline scientific data aggregation and estimation, not operational aircraft or spacecraft control.
 
 ## Review gate
-NASA architecture grounded in public source descriptions; no actual Boston-to-NASA service is asserted. Flight-route data remain historical. All mathematical checks, simulations, implementation and independent review are pending Codex or reviewer execution.
+NASA architecture is grounded in public source descriptions; no actual Boston-to-NASA service is asserted. Flight-route data remain historical. The finite synthetic code checks pass; mathematical review, NASA source locator audit, empirical communications evidence, and full-book production remain pending.
