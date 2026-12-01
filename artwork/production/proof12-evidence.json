@@ -1,0 +1,55 @@
+{
+  "proof": 12,
+  "source": "cover-proof11.svg",
+  "source_sha256": "9841ead18e88a643f18ea97d604575a1e78a765ae548dd089415032e139ab2ab",
+  "added_layer": "06b_beale_airfield.svg",
+  "added_layer_sha256": "0d3d1b4d340cb44402342a55a976cf5f5bad874bebd69cf1b2ecfd005ae9c618",
+  "runway_orientation": "northwest-to-southeast, Runway 15/33",
+  "panel_labels_removed": [
+    "SYNTHETIC SIGNAL",
+    "ILLUSTRATIVE WEIGHTED GRAPH",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "RECEPTION MODEL / SYNTHETIC",
+    "Trials until reception \u00b7 p = 0.65",
+    "0.00",
+    "0.25",
+    "0.50",
+    "0.75"
+  ],
+  "visible_text_remaining_in_analytical_panels": 0,
+  "beale_geography_group_unchanged": true,
+  "book_typography_unchanged": true,
+  "unique_ids": true,
+  "exports": [
+    {
+      "file": "cover-proof12.png",
+      "pixels": [
+        1800,
+        2700
+      ],
+      "sha256": "ec056a899f693a1da60fb1b5ef6674f5d0de6a8925f041a855887048aecfd81b"
+    },
+    {
+      "file": "cover-proof12-preview.png",
+      "pixels": [
+        800,
+        1200
+      ],
+      "sha256": "7e0e9fd5d116b1f1f9ec7226d665d5d3f34e468cfea508e586483a24a64f5d6e"
+    },
+    {
+      "file": "cover-proof12-thumbnail.png",
+      "pixels": [
+        240,
+        360
+      ],
+      "sha256": "0b1794dfc8f6646ad9209006f7e92b16614596ae07ab6fc9aec09a34d700218f"
+    }
+  ],
+  "scope": "Unlabelled schematic inset follows the broad public FAA diagram layout; panel titles and chart text removed; Beale map callout retained."
+}
