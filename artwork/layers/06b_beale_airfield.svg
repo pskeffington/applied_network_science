@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2700" viewBox="0 0 1800 2700">
+  <title>Beale airfield vector schematic</title>
+  <desc>Unlabeled, simplified vector rendering guided by the FAA Beale AFB airport diagram. It preserves the northwest-to-southeast Runway 15/33 alignment and broad taxiway, apron, and facility arrangement; it is not an operational chart or survey.</desc>
+  <defs>
+    <linearGradient id="aerial-base" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17364a"/>
+      <stop offset=".55" stop-color="#0c2940"/>
+      <stop offset="1" stop-color="#244052"/>
+    </linearGradient>
+    <pattern id="aerial-grain" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="1.2" fill="#a4c8d8" opacity=".12"/>
+      <circle cx="17" cy="15" r="1" fill="#8fb7c9" opacity=".10"/>
+      <path d="M0 22L24 18" stroke="#a4c8d8" stroke-width=".7" opacity=".08"/>
+    </pattern>
+    <clipPath id="aerial-clip"><rect x="74" y="146" width="302" height="328" rx="2"/></clipPath>
+  </defs>
+  <g id="beale-airfield-schematic">
+    <g clip-path="url(#aerial-clip)">
+      <rect x="74" y="146" width="302" height="328" fill="url(#aerial-base)"/>
+      <path d="M70 177L115 157L153 170L125 202L78 213Z M285 151L383 169L375 212L322 206Z M72 281L128 260L162 282L115 315L74 308Z M282 346L386 318L389 373L333 398L275 385Z M104 429L151 396L192 414L165 467L99 473Z" fill="#71907e" opacity=".30"/>
+      <path d="M194 153L237 151L222 175L181 180Z M78 355L123 338L151 361L109 387Z M264 223L319 217L306 253L261 257Z M206 427L249 405L280 421L255 470L211 473Z" fill="#b3a77d" opacity=".20"/>
+      <!-- Long primary runway: northwest at upper left, southeast at lower right. -->
+      <path d="M121 157L133 150L348 438L336 447Z" fill="#172b37" stroke="#aac4cd" stroke-opacity=".72" stroke-width="1.6"/>
+      <path d="M127 157L342 442" stroke="#e1ecec" stroke-opacity=".68" stroke-width="1.1" stroke-dasharray="8 7"/>
+      <path d="M122 160L132 154 M337 443L347 436" stroke="#d7e7e8" stroke-width="2.4" opacity=".75"/>
+      <!-- Parallel taxiway and diagonal runway connections. -->
+      <path d="M143 155L356 438" fill="none" stroke="#b8d0d2" stroke-opacity=".54" stroke-width="2.2"/>
+      <path d="M169 190L153 209L174 236 M214 250L198 269L218 296 M259 310L242 329L262 356 M303 369L287 389L309 419" fill="none" stroke="#c6d9d9" stroke-opacity=".62" stroke-width="2.2"/>
+      <!-- North warm-up pad and broad central apron/facility cluster, east of the runway. -->
+      <circle cx="172" cy="214" r="13" fill="#7c988d" fill-opacity=".45" stroke="#c6d9d9" stroke-opacity=".68" stroke-width="1.5"/>
+      <path d="M227 278L271 271L293 297L285 338L243 348L222 322Z" fill="#84988a" fill-opacity=".42" stroke="#c6d9d9" stroke-opacity=".62" stroke-width="1.5"/>
+      <g fill="#c6d9d9" fill-opacity=".42" stroke="#dbe8e7" stroke-opacity=".56" stroke-width="1">
+        <rect x="251" y="285" width="11" height="7" rx="1"/>
+        <rect x="267" y="282" width="13" height="8" rx="1"/>
+        <rect x="247" y="300" width="15" height="8" rx="1"/>
+        <rect x="268" y="298" width="12" height="8" rx="1"/>
+        <rect x="245" y="315" width="12" height="8" rx="1"/>
+        <rect x="263" y="314" width="16" height="9" rx="1"/>
+      </g>
+      <!-- Southeast engine-run area and warm-up pad near Runway 33. -->
+      <path d="M291 367L324 356L341 376L332 402L302 410L286 392Z" fill="#8a9a87" fill-opacity=".35" stroke="#c6d9d9" stroke-opacity=".5" stroke-width="1.4"/>
+      <circle cx="341" cy="418" r="11" fill="#7c988d" fill-opacity=".40" stroke="#c6d9d9" stroke-opacity=".62" stroke-width="1.4"/>
+      <path d="M283 351L299 360 M322 403L337 414" fill="none" stroke="#c6d9d9" stroke-opacity=".58" stroke-width="2"/>
+      <path d="M87 239C127 220 170 226 206 245S277 263 361 242 M90 386C133 366 176 375 208 394S274 414 363 390" fill="none" stroke="#b1d8e6" stroke-opacity=".14" stroke-width="1.5"/>
+      <g fill="#c6e5ef" opacity=".56">
+        <circle cx="104" cy="229" r="2"/><circle cx="298" cy="196" r="1.8"/>
+        <circle cx="113" cy="344" r="1.8"/><circle cx="281" cy="384" r="2"/>
+        <circle cx="185" cy="220" r="1.6"/>
+      </g>
+      <rect x="74" y="146" width="302" height="328" fill="url(#aerial-grain)"/>
+    </g>
+    <rect x="74" y="146" width="302" height="328" rx="2" fill="none" stroke="#a8ddf4" stroke-width="2" opacity=".88"/>
+    <path d="M74 166V146H94 M356 146H376V166 M74 454V474H94 M356 474V454" fill="none" stroke="#e1f6ff" stroke-width="2" opacity=".8"/>
+  </g>
+</svg>
