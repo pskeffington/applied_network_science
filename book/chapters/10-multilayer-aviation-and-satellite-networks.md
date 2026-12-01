@@ -1,0 +1,64 @@
+# Chapter 10 — Multilayer aviation and satellite communication networks
+
+Instructional draft. Prerequisites: Chapters 1–9. Historical OpenFlights is the transportation baseline; NASA public descriptions establish the reference communication architecture. Hypothetical aircraft, research stations, messages and link weights are not claims of NASA access or current network state. All tests remain reserved for Codex.
+
+## 10.1 Learning objectives
+Distinguish physical, logical, observation, transportation and processing layers; construct a typed directed graph and block adjacency representation; calculate modeled end-to-end latency and throughput; distinguish direct-to-ground and satellite relay communication; explain interlayer dependencies and time-respecting paths.
+
+## 10.2 Documented NASA example
+NASA's Near Space Network (NSN) combines terrestrial ground stations with space relays, including Tracking and Data Relay Satellites (TDRS). NASA describes a historical ISS data path from the orbiting laboratory through a TDRS relay to White Sands ground terminal in New Mexico, followed by terrestrial forwarding to mission control at Johnson Space Center, Houston. NASA also describes reverse-direction communication. This is a public architectural example, not a complete topology or a current session trace. Sources ANS-S016–ANS-S018:
+- https://www.nasa.gov/communicating-with-missions/nsn/
+- https://www.nasa.gov/missions/station/the-space-network-cell-towers-for-astronauts/
+- https://www.nasa.gov/directorates/somd/space-communications-navigation-program/nasa-communications-network-to-double-space-station-data-rates/
+
+Logical schematic (not to scale):
+    ISS <-> TDRS relay <-> White Sands ground terminal <-> Johnson Space Center
+       space segment             ground interface            processing
+
+Direct-to-Earth service removes the intermediate space relay from a particular communication path; it does not imply that every spacecraft can directly reach every station. NASA's source describes actual orbiting spacecraft. The textbook's flat non-rotating flight approximation is limited to instructional aircraft kinematics; satellite positions/orbits and visibility are not calculated by extending that approximation. Treat satellite link availability as a declared input.
+
+## 10.3 Aviation research station scenario
+A hypothetical research station in the Boston Logan (BOS) area receives authorized or simulated aircraft position observations. A local decoder and database produce an aggregate research dataset. The station has two modeled delivery options to an authorized research endpoint at NASA Langley: a terrestrial internet service or a commercial satellite communications service through its provider's gateway. No affiliation, actual installation, NASA account, direct TDRS service, or live message exchange is asserted. NASA Langley is a real research institution; the route and service agreement are fictional for teaching.
+
+Logical schematic:
+    Aircraft broadcast -> research receiver -> decoder -> local database
+    local database -> terrestrial service -> research endpoint
+    local database -> authorized commercial satellite terminal -> relay -> provider gateway -> research endpoint
+
+The aircraft broadcast is an observation relation, not an addressed request to NASA. The local station does not transmit on aviation surveillance frequencies. The authorized data-delivery service is a separate logical relation. Only synthetic or permitted aggregate data enter the example.
+
+## 10.4 Typed graph and multilayer representation
+Let V be the union of typed node sets V_T (airports), V_O (aircraft and receivers), V_C (communication endpoints), and V_P (processing services). Use edge sets E_T, E_O, E_C, E_P and explicitly declared interlayer edges E_X. An edge record contains source, destination, layer, relation, time window, weight type, units and provenance. A physical entity participating in multiple layers may have separate state nodes (v,layer); link them only through meaningful transitions. A route edge between BOS and ORD is not a communication link, and shared receiver observations do not prove that aircraft exchange messages.
+
+For a simplified NASA return-data chain, order the nodes (ISS, relay, ground terminal, mission control). The directed adjacency for this single modeled direction is
+    A=[[0,1,0,0],[0,0,1,0],[0,0,0,1],[0,0,0,0]].
+Then (A^3)_1,4=1 and A^4=0. There is exactly one three-edge walk from ISS to mission control in this restricted graph. This does not imply a single route in the real NSN. Reverse direction requires its own edges and availability.
+
+For a two-layer representation write supra-adjacency A_sup=[[A_O,B_OP],[B_PO,A_P]]. Off-diagonal blocks describe specified transitions, not automatically bidirectional coupling. Use binary adjacency or homogeneous units when performing ordinary matrix operations. A sum of seat capacity, message count and probability is meaningless.
+
+## 10.5 End-to-end message latency
+For a simplified store-and-forward path of L links, let d_e be supplied propagation distance (m), c_e signal speed (m/s), R_e effective link rate (bit/s), S message size (bits), q_e queue delay (s), and h_e processing delay (s). Then
+    T = sum_e (d_e/c_e + S/R_e + q_e + h_e).
+The formula assumes whole-message serialization per link, nonoverlapping stages for one message, constant rates and no retransmission. It is a teaching model; real relay protocols can pipeline or otherwise differ. Use separately supplied link distances, not flat-plane orbital predictions.
+
+Worked hypothetical example: a Boston-area station sends a 1,000,000-bit aggregate research record through a modeled satellite service to a research endpoint. Assign three logical segments (station-to-relay, relay-to-gateway, gateway-to-endpoint) effective rates 10, 20 and 100 Mbit/s, supplied propagation delays 0.12, 0.12 and 0.01 s, and aggregate queue/processing delay 0.02 s. Serialization totals 0.10+0.05+0.01=0.16 s; propagation totals 0.25 s; total modeled delay 0.43 s. Values are invented for instruction and are not NASA or commercial service measurements. Under a steady pipelined flow with no competing traffic and compatible framing, the bottleneck rate is at most min(10,20,100)=10 Mbit/s. Single-message latency is not the reciprocal of steady throughput.
+
+## 10.6 Availability and dependency
+For a series path with link success events E_1,...,E_L, path success probability is P(intersection E_i). Under independence it is the product of link success probabilities. For hypothetical values 0.99, 0.98, 0.995 the product is 0.965349. These are assumptions, not measured service reliability. Two alternative paths with independent success probabilities p_1 and p_2 have at-least-one success probability 1-(1-p_1)(1-p_2). A shared gateway, power supply, endpoint or upstream provider can violate independence; do not use the parallel formula without checking event definitions and dependencies. Availability, successful delivery and bit-error probability are different estimands.
+
+## 10.7 Time and layer transitions
+A transport leg, observation event and data-transfer event have different clocks and meanings. Store the event timestamp, source clock, processing timestamp, and uncertainty separately. A time-respecting path requires successive eligible transitions in order; matrix powers on an aggregate graph cannot prove timely message delivery. A satellite relay edge is present in a time slice only when the authorized model supplies an available service relation. No live tracking, orbital coverage calculation, frequency assignment, or radio access procedure is implied.
+
+## 10.8 Laboratory specification — Codex only
+Implement an offline typed-edge schema with strict unit validation, a synthetic NASA four-node chain, a synthetic Boston research data-delivery network, and imported historical airport topology as a separate layer. Verify block dimensions, edge direction, three-hop walk count, rejection of incompatible units, hand latency and series probability, bottleneck bounds and time-respecting reachability. Include a shared-dependency counterexample to independent path availability. Preserve source IDs, fixtures, input digests, commands and outcomes. Do not connect to NASA systems or transmit radio signals. All execution deferred.
+
+## Exercises and answers
+1. Remove the relay-to-ground edge in the four-node chain: the represented return-data path is broken; this says nothing about alternate NASA paths omitted from the model.
+2. Explain why BOS->ORD does not imply a data link: transportation and communication have different edge semantics.
+3. Double the message size in 10.5: serialization becomes 0.32 s and modeled total becomes 0.59 s, holding all other terms constant.
+4. Explain why a 10 Mbit/s bottleneck does not imply a one-megabit message arrives in 0.1 s: propagation and other stages add delay.
+5. If two routes share a database, explain why their delivery failures may be correlated.
+6. State why satellite orbital dynamics are not derived from the planar aviation model: physical orbit and visibility require different assumptions.
+
+## Review gate
+NASA architecture grounded in public source descriptions; no actual Boston-to-NASA service is asserted. Flight-route data remain historical. All mathematical checks, simulations, implementation and independent review are pending Codex or reviewer execution.
