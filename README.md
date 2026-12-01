@@ -62,3 +62,7 @@ See the [teaching outline](book/outline.md) for the five-part instructional stru
 [Textbook production](book/production/README.md) · [Development roadmap](ROADMAP.md) · [Cover artwork and design sources](artwork/README.md) · [Laboratory execution handoff](laboratories/flight_routes/CODEX-HANDOFF.md) · [Repository license](LICENSE)
 
 Chapters are instructional drafts. Computational results remain provisional until independently replicated. Aviation examples use synthetic or permitted aggregate data and are intended for education and research, not operational flight guidance.
+
+## Computational laboratories
+
+[Enriched OpenFlights ingestion and chapter laboratory register](laboratories/flight_routes/BOOK-R06.md) · [Dataset provenance](book/data/README.md)
