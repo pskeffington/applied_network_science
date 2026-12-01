@@ -43,3 +43,6 @@ Learning objectives, prerequisites, definitions and notation, propositions and p
 
 ## Execution policy
 Author chapters in sequence using historical flight routes as the primary empirical example. Reserve all computational tests, simulations, independent replication and evidence generation for Codex runs. See [Codex handoff](../laboratories/flight_routes/CODEX-HANDOFF.md). Existing analytical results remain provisional until independently replicated.
+
+- Chapter 9: [Optimization of aviation networks](chapters/09-network-optimization.md) — instructional draft, Codex validation pending.
+- [Flight model conventions](flight-model-conventions.md) — NASA Langley source ANS-S015, equation crosswalk MX016–MX021.
