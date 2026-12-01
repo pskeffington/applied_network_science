@@ -22,3 +22,5 @@ Use bold uppercase matrices, scalar indexed entries, and roman descriptive subsc
 The notation register is prospective: legacy expressions remain until chapter-level review.
 
 GitHub renderer compatibility: avoid the rejected `\operatorname` and `\operatorname*` macros in equations. Use `\mathrm{diag}`, `\mathrm{Var}` and similar upright labels, or supported built-in operators. This is a rendering convention, not a change to the mathematical definitions. Use paired standalone `$$` lines for display equations.
+
+Exercise and solution compatibility: use ordinary text for simple numerical fractions and isolated vertex names when mathematical typesetting adds no clarity. Keep display delimiters at column one, outside numbered-list indentation, with blank lines before and after each block. Use explicit bold solution numbers where a standalone equation is needed. Avoid raw less-than signs in display subscripts when an equivalent bounded summation is clearer. Preserve mathematical meaning and verify the rendered page separately.

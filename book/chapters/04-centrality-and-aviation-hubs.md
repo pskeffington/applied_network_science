@@ -129,16 +129,22 @@ All-source BFS takes $O(n(n+m))$ graph operations and stores $O(n^2)$ distances 
 6. **Proof.** In a connected undirected tree, deleting $v$ produces components of sizes $n_1,\ldots,n_k$. Derive its raw betweenness.
 
 ### Solutions
-1. $8/15$ and $9/15$.
-2. $2/6=1/3$. Local adjacency and intermediary position quantify different properties.
-3. Zero; ordinary connected-graph closeness is undefined under its stated domain.
-4. Each intermediary receives $1/2$ from the pair.
-5. Node aggregation, sample dates, route definitions and weights differ.
-6. The unique path passes through $v$ exactly when endpoints lie in distinct components. Thus raw betweenness equals
 
-   $$
-   b(v)=\sum_{i<j}n_i n_j.
-   $$
+**1.** 8/15 and 9/15.
+
+**2.** 2/6 = 1/3. Local adjacency and intermediary position quantify different properties.
+
+**3.** Zero. Ordinary connected-graph closeness is undefined under its stated domain.
+
+**4.** Each intermediary receives 1/2 from the pair.
+
+**5.** Node aggregation, sample dates, route definitions and weights differ.
+
+**6.** The unique path passes through vertex v exactly when its endpoints lie in distinct components. To count each unordered pair of components once, sum over the earlier component indices for each successive component:
+
+$$
+b(v)=\sum_{j=2}^{k}\sum_{i=1}^{j-1}n_i n_j.
+$$
 
 ## Chapter synthesis
 
