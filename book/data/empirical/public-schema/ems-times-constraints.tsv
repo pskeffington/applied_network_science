@@ -1,0 +1,6 @@
+source_element	presence	nullable	nv_symbols	teaching_field	teaching_unit
+eTimes.01	required	true	NV.NotApplicable|NV.NotRecorded	call_time	integer elapsed seconds
+eTimes.03	required	false		notification_time	integer elapsed seconds
+eTimes.07	required	true	NV.NotApplicable|NV.NotRecorded	patient_contact_time	integer elapsed seconds
+eTimes.09	required	true	NV.NotApplicable|NV.NotRecorded	scene_departure_time	integer elapsed seconds
+eTimes.11	required	true	NV.NotApplicable|NV.NotRecorded	destination_arrival_time	integer elapsed seconds

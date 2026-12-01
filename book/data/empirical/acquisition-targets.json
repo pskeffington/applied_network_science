@@ -159,9 +159,9 @@
       "https://nemsis.org/technical-resources/version-3/version-3-data-dictionaries/",
       "3.5.1.251001CP2",
       "Public schema, enumerations and element definitions",
-      "PARTIAL_SCHEMA_EXTRACT",
+      "PARTIAL_SCHEMA_CONSTRAINTS_EXTRACTED",
       "empirical/public-schema/ems-times-3.5.0.tsv",
-      "Not patient data. Inspect exact field definitions and version before implementing a synthetic subset. Five fields checked against public 3.5.0 eTimes documentation; not a 3.5.1 schema validation."
+      "Not patient data. Inspect exact field definitions and version before implementing a synthetic subset. Five fields checked against public 3.5.0 eTimes documentation; not a 3.5.1 schema validation. PUB-02: five-field constraint contract and 17-element 3.5.1 parent cardinality comparison committed; individual 3.5.1 element fetch failed; raw XSD and numeric NV codes not verified."
     ],
     [
       "EMP-D16",

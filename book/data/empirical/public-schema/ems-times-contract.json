@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "source_version": "3.5.0",
+  "source_url": "https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html",
+  "structural_comparison": {
+    "version": "3.5.1",
+    "source_url": "https://nemsis.org/media/nemsis_v3/release-3.5.1/DataDictionary/APIs/EMSDataSetAPI/EMSDataSet_v3_xsd.html",
+    "scope": "Parent element content model and NV attribute presence only; individual element documentation fetch failed. Not a complete cross-version equivalence claim.",
+    "elements": [
+      {
+        "element": "eTimes.01",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": true
+      },
+      {
+        "element": "eTimes.02",
+        "min_occurs": 0,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      },
+      {
+        "element": "eTimes.03",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      },
+      {
+        "element": "eTimes.04",
+        "min_occurs": 0,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      },
+      {
+        "element": "eTimes.05",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": true
+      },
+      {
+        "element": "eTimes.06",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": true
+      },
+      {
+        "element": "eTimes.07",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": true
+      },
+      {
+        "element": "eTimes.08",
+        "min_occurs": 0,
+        "max_occurs": 1,
+        "nv_attribute_listed": true
+      },
+      {
+        "element": "eTimes.09",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": true
+      },
+      {
+        "element": "eTimes.10",
+        "min_occurs": 0,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      },
+      {
+        "element": "eTimes.11",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": true
+      },
+      {
+        "element": "eTimes.12",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": true
+      },
+      {
+        "element": "eTimes.13",
+        "min_occurs": 1,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      },
+      {
+        "element": "eTimes.14",
+        "min_occurs": 0,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      },
+      {
+        "element": "eTimes.15",
+        "min_occurs": 0,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      },
+      {
+        "element": "eTimes.16",
+        "min_occurs": 0,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      },
+      {
+        "element": "eTimes.17",
+        "min_occurs": 0,
+        "max_occurs": 1,
+        "nv_attribute_listed": false
+      }
+    ]
+  },
+  "teaching_subset": [
+    {
+      "source_element": "eTimes.01",
+      "source_label": "PSAP Call Date/Time",
+      "teaching_field": "call_time",
+      "type": "timestamp",
+      "source_presence": "required",
+      "source_nullable": true,
+      "source_nv_symbols": [
+        "NV.NotApplicable",
+        "NV.NotRecorded"
+      ],
+      "teaching_unit": "integer elapsed seconds",
+      "teaching_nullable": true,
+      "transformation": "Relative to mandatory notification timestamp; negative relative values allowed for call preceding notification. Null stays null; no imputation.",
+      "provenance": "https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html"
+    },
+    {
+      "source_element": "eTimes.03",
+      "source_label": "Unit Notified by Dispatch Date/Time",
+      "teaching_field": "notification_time",
+      "type": "timestamp",
+      "source_presence": "required",
+      "source_nullable": false,
+      "source_nv_symbols": [],
+      "teaching_unit": "integer elapsed seconds",
+      "teaching_nullable": false,
+      "transformation": "Relative to mandatory notification timestamp; negative relative values allowed for call preceding notification. Null stays null; no imputation.",
+      "provenance": "https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html"
+    },
+    {
+      "source_element": "eTimes.07",
+      "source_label": "Arrived at Patient Date/Time",
+      "teaching_field": "patient_contact_time",
+      "type": "timestamp",
+      "source_presence": "required",
+      "source_nullable": true,
+      "source_nv_symbols": [
+        "NV.NotApplicable",
+        "NV.NotRecorded"
+      ],
+      "teaching_unit": "integer elapsed seconds",
+      "teaching_nullable": true,
+      "transformation": "Relative to mandatory notification timestamp; negative relative values allowed for call preceding notification. Null stays null; no imputation.",
+      "provenance": "https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html"
+    },
+    {
+      "source_element": "eTimes.09",
+      "source_label": "Unit Left Scene Date/Time",
+      "teaching_field": "scene_departure_time",
+      "type": "timestamp",
+      "source_presence": "required",
+      "source_nullable": true,
+      "source_nv_symbols": [
+        "NV.NotApplicable",
+        "NV.NotRecorded"
+      ],
+      "teaching_unit": "integer elapsed seconds",
+      "teaching_nullable": true,
+      "transformation": "Relative to mandatory notification timestamp; negative relative values allowed for call preceding notification. Null stays null; no imputation.",
+      "provenance": "https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html"
+    },
+    {
+      "source_element": "eTimes.11",
+      "source_label": "Patient Arrived at Destination Date/Time",
+      "teaching_field": "destination_arrival_time",
+      "type": "timestamp",
+      "source_presence": "required",
+      "source_nullable": true,
+      "source_nv_symbols": [
+        "NV.NotApplicable",
+        "NV.NotRecorded"
+      ],
+      "teaching_unit": "integer elapsed seconds",
+      "teaching_nullable": true,
+      "transformation": "Relative to mandatory notification timestamp; negative relative values allowed for call preceding notification. Null stays null; no imputation.",
+      "provenance": "https://nemsis.org/media/nemsis_v3/release-3.5.0/DataDictionary/APIs/EMSDataSetAPI/eTimes_v3_xsd.html"
+    }
+  ],
+  "teaching_extensions": [
+    {
+      "name": "episode_id",
+      "type": "string",
+      "constraint": "unique fictional identifier; not source identifier"
+    },
+    {
+      "name": "record_status",
+      "type": "enum",
+      "values": [
+        "recorded",
+        "not_applicable",
+        "not_recorded"
+      ],
+      "constraint": "per-event status; never use zero as missing"
+    }
+  ],
+  "rules": [
+    "No source numeric NV codes assigned until enumerations independently inspected.",
+    "For the subset, notification is present; missing other fields retain explicit reason.",
+    "Chronological order is a teaching constraint for fictional completed episodes, not a universal NEMSIS XSD constraint.",
+    "Do not bridge a missing event as though an observed direct transition occurred.",
+    "No outcomes, clinical thresholds, deployment locations or actual operational pathways."
+  ],
+  "verification": "Documentation-derived subset; raw XSD not downloaded; no XML validation performed."
+}
