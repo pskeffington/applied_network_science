@@ -164,11 +164,13 @@ RSNR-05 further aesthetic optimization DEFERRED except for defects blocking corr
 | BOOK-R02 | Numbered statements, exercises and SVG figures | REVIEW; render inspection pending |
 | BOOK-R03 | Markdown-to-LaTeX production scaffold, notation, build and handoff | REVIEW; local PDF build pending |
 | BOOK-R04 | Chapters 4–6 instructional refinement | REVIEW; definitions, proofs, worked clustering example and chapter synthesis committed |
-| BOOK-R05 | Chapters 7–10 instructional refinement | READY; independent of PDF execution |
-| BOOK-R06 | Laboratory integration and solutions | NOT STARTED |
+| BOOK-R05 | Chapters 7–10 instructional refinement | REVIEW; numbered definitions, derivations, exercises and synthesis committed |
+| BOOK-R06 | Laboratory integration and solutions | READY; execution and acceptance remain separate |
 | BOOK-R07 | Primary-source and mathematical crosswalk | NOT STARTED |
 | BOOK-R08 | Full compilation and editorial acceptance | NOT STARTED |
 
 R03 production files: [build instructions](book/production/README.md), [notation](book/production/notation.md), [acceptance handoff](book/production/R03-HANDOFF.md). Canonical chapter Markdown unchanged. Native theorem migration, full citation conversion, cover print acceptance and independent mathematical verification remain open. The production track does not supersede RSNR research gates or the earlier ANS research numbering.
 
 BOOK-R04: Chapter 4 centrality definitions and tree betweenness exercise; Chapter 5 weighted walk theorem and worked Barrat clustering; Chapter 6 Bernoulli/binomial, fixed-edge hypergeometric and geometric reception derivations. Source commits 96290e9, a0b4fd4 and 876461d. Independent calculation, source-locator review, original figure integration and PDF acceptance remain pending.
+
+BOOK-R05: Chapters 7–10 refined; source commits a021c72, 8a5325a, 2a2a37e, 00a0331. First instructional refinement cycle covers ten drafts. BOOK-R06 may integrate laboratory manifests and solution cross-references; computational execution, source validation, committed figures for later chapters, and PDF acceptance remain open.
