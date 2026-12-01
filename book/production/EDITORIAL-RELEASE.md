@@ -19,3 +19,7 @@ Require author approval, independent proof review, relevant test evidence, sourc
 
 ## Decision record
 The current chapters remain the canonical draft until EP-01/02 are executed. No bulk regex deletion is authorized by this protocol. The first implementation provides a static reporting gate and proof register; substantive editing and rendered acceptance remain distinct tasks.
+
+## Empirical replacement workstream (parallel with EP-01/02)
+
+Use the [Real World Problem Finder](../../.agents/skills/real-world-problem-finder/SKILL.md) to inventory synthetic teaching examples and replace them with suitable acquired, licensed and independently reproduced empirical cases. Verify the same learning objective, data grain, units, time scope, provenance, solution and student reproducibility. Preserve synthetic mathematical counterexamples, test oracles and counterfactual models where they serve a separate purpose. Unverified candidates remain internal; no invented empirical result may enter the manuscript.

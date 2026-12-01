@@ -194,3 +194,7 @@ Reader-navigation pass: refreshed the [chapter outline](book/outline.md), added 
 ## Proof dossier and production editorial acceptance
 
 See [proof validation protocol](book/production/PROOF-VALIDATION.md) and [editorial release protocol](book/production/EDITORIAL-RELEASE.md). PV-01 register and static validator implemented, execution acceptance pending; PV-02 independent proof/source crosswalk and PV-03 exact test crosswalk READY; PV-04 empirical/source acceptance dependent on inputs; PV-05 author acceptance pending. EP-01/02 chapter polishing READY; EP-03 static and mathematical regression, EP-04 rendered inspection, EP-05 release acceptance depend on preceding gates. No internal evidence is to be deleted or distributed as textbook prose.
+
+## Empirical teaching-case replacement track
+
+Owner: Real World Problem Finder; author approves acceptance. EMP-01 inventory synthetic examples and prioritize reusable real-data cases; EMP-02 verify source access, license and schema; EMP-03 acquire and independently reproduce graph inputs and results; EMP-04 integrate reviewed student-facing questions and solutions; EMP-05 rerun proof, citation, code and rendered acceptance gates. EMP-01 READY; later passes depend on accepted evidence. Candidate chapter opportunities and case-record contract are in `.agents/skills/real-world-problem-finder/references/`. No empirical replacement is claimed by this skill creation.

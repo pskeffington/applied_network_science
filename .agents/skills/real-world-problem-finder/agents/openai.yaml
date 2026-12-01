@@ -1,0 +1,3 @@
+interface:
+  display_name: "Real World Problem Finder"
+  short_description: "Find reproducible empirical textbook problems"

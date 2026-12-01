@@ -15,3 +15,5 @@ Read book/production/EDITORIAL-RELEASE.md, book/production/notation.md, book/out
 6. Run python book/production/validate_release.py --editorial and --proof, then python machine/validate_index.py and python book/production/build.py --check --all. Record residue exceptions and failures. Refresh chapter-map headings and source IDs after changes; proof repinning requires documented mathematical review.
 
 Output: edited chapter, revision-linked relocation ledger, preserved assumptions and citations, actual gate results, remaining blockers. No automatic bulk deletion or publication without author approval.
+
+Before substituting an empirical example, load the Real World Problem Finder skill and require its reviewed case record. Prefer real-world problems where evidence supports the same learning objective. Keep synthetic proof counterexamples, regression fixtures and declared null-model simulations where necessary.

@@ -41,3 +41,7 @@ Read `book/production/PROOF-VALIDATION.md` and `book/production/EDITORIAL-RELEAS
 ## Repository-local publication skills
 
 Load the relevant [publication skill](.agents/skills/README.md) before each pass. Use the coordinator for sequencing, proof reviewer for mathematical gates, publication editor for chapter polishing, reference crosswalker for citations, and typesetting reviewer for rendered acceptance. These instructions are internal, not textbook material.
+
+## Empirical textbook examples
+
+Load `.agents/skills/real-world-problem-finder/SKILL.md` when replacing synthetic examples or designing applied problems. Prefer verified real-world datasets and independently reproduced solutions. Retain exact proof/test fixtures and clearly labeled counterfactuals where pedagogically necessary. Do not misrepresent modeled or historical data as observed current performance.
