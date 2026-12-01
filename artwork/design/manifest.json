@@ -29,6 +29,10 @@
       "status": "synthetic source-linked SVG draft; composite review pending"
     },
     {
+      "id": "06b_header_ornament",
+      "status": "reference-aligned editable vector draft; visual review pending"
+    },
+    {
       "id": "07_annotations",
       "status": "blocked: Census archive unavailable in execution environment; provenance reporting added"
     },
@@ -45,6 +49,7 @@
     "04_california",
     "05_analytics",
     "06_network",
+    "06b_header_ornament",
     "07_annotations",
     "08_typography"
   ]
