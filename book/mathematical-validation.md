@@ -42,9 +42,7 @@
 
 **Port geometry and spectral connectivity.** For regular-polygon side midpoints, radial distance is R cos(pi/d), with adjacent angles 2pi/d, giving chord spacing 2R cos(pi/d) sin(pi/d)=R sin(2pi/d), as stated. The dot-product inequality is only a local supporting-half-plane condition; the chapter properly does not claim global obstacle clearance. For an undirected graph, the Rayleigh minimum on vectors orthogonal to 1 is zero exactly when a nonzero vector can be constant on each component while orthogonal to 1, which requires disconnection. For K7, L=7I-J has eigenvalues 0 and 7 (multiplicity 6), so lambda_2=7.
 
-**Correction.** The condensation statement contained \nu\leadsto v, i.e. Greek nu, where its vertex variable u was intended. The canonical chapter has been corrected to u\leadsto v. The mathematical claim is unchanged.
-
-## Chapter 3 — Degree, strength, and traffic
+**Notation check.** The fetched excerpt initially displayed a newline escape adjacent to the following vertex variable, which looked like Greek nu in serialized output. Inspection of the raw Markdown confirms the source reads u\\leadsto v. No Chapter 2 source edit was needed.\n\n## Chapter 3 — Degree, strength, and traffic
 
 For n>=2, a loopless directed simple graph has n(n-1) possible arcs and an undirected graph has n(n-1)/2 possible edges; the density denominators follow. In the four-airport undirected fixture, degrees (2,2,3,1), strengths (300,150,550,300), mean degree 2, density 2/3, distinct-edge weight total 650, and total vertex strength 1300 are correct. Removing BC leaves degrees (2,1,2,1), strengths (300,100,500,300), and density 3/6=1/2. For any rectangular additive-count matrix, summing all row totals and all column totals are the same finite double sum.
 
