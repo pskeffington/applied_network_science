@@ -1,6 +1,9 @@
 # Chapter 4 — Centrality and aviation hubs
 
-Instructional draft. Prerequisites: Chapters 1–3. All worked examples are synthetic civil transportation graphs, not current schedules. The chapter introduces concepts from Part III of the teaching spine; numbering remains provisional.
+Instructional draft. Prerequisites: Chapters 1–3. All worked examples are hypothetical civil transportation graphs using real airport identities, not current schedules. The chapter introduces concepts from Part III of the teaching spine; numbering remains provisional.
+
+### Aviation scenario and airport key
+Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver), E = SFO (San Francisco), F = LAX (Los Angeles), G = SEA (Seattle/Tacoma). Consider a restricted teaching network connecting selected eastern and western services through Denver. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
 
 ## 4.1 Learning objectives
 Compute degree, strength, closeness, harmonic and betweenness centrality; distinguish spectral centralities; explain why rankings depend on edge semantics, direction and cost; interpret historical aviation research without treating shortest paths as observed passenger itineraries.
@@ -12,17 +15,17 @@ For a simple graph of n>=2 vertices, normalized degree is C_D(v)=k_v/(n-1). Stre
 Let sigma_st be the number of shortest paths between distinct vertices s,t, and sigma_st(v) count those with v as an internal vertex. Unnormalized undirected betweenness is the sum over unordered reachable endpoint pairs excluding v of sigma_st(v)/sigma_st. Divide by (n-1)(n-2)/2 for n>=3 to normalize. Directed graphs use ordered pairs and denominator (n-1)(n-2). Disconnected pairs contribute zero. This is a structural measure, not an estimate of actual traffic unless a separate routing model supports it.
 
 ### Worked example: two regional clusters
-Take triangles ABC and EFG, joined by edges C-D and D-E. All seven vertices are fictional airports. All edges have unit hop cost.
+Take triangles ABC and EFG, joined by edges C-D and D-E. All seven vertices represent real airports in the restricted hypothetical service sample. All edges have unit hop cost.
 
 | Airport | Degree | Normalized closeness | Raw betweenness |
 |---|---:|---:|---:|
-| A | 2 | 2/5 | 0 |
-| B | 2 | 2/5 | 0 |
-| C | 3 | 6/11 | 8 |
-| D | 2 | 3/5 | 9 |
-| E | 3 | 6/11 | 8 |
-| F | 2 | 2/5 | 0 |
-| G | 2 | 2/5 | 0 |
+| BOS (A) | 2 | 2/5 | 0 |
+| JFK (B) | 2 | 2/5 | 0 |
+| ORD (C) | 3 | 6/11 | 8 |
+| DEN (D) | 2 | 3/5 | 9 |
+| SFO (E) | 3 | 6/11 | 8 |
+| LAX (F) | 2 | 2/5 | 0 |
+| SEA (G) | 2 | 2/5 | 0 |
 
 For D, distances to C,E are 1 and to A,B,F,G are 2; their sum is 10. Every pair with one endpoint in ABC and one in EFG passes through D. There are 3*3=9 unordered pairs. Thus normalized betweenness is 9/15=0.6. C and E each have higher degree but lower betweenness (8/15). The fixture isolates the difference between direct connectivity and brokerage.
 
