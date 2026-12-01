@@ -29,8 +29,8 @@
       "status": "synthetic source-linked SVG draft; composite review pending"
     },
     {
-      "id": "06b_reference_aerial_inset",
-      "status": "editable schematic inset draft; source image not embedded; visual review pending"
+      "id": "06b_beale_airfield",
+      "status": "unlabeled Beale airfield vector schematic; runway and broad facility layout source-linked; visual review pending"
     },
     {
       "id": "07_annotations",
@@ -49,7 +49,7 @@
     "04_california",
     "05_analytics",
     "06_network",
-    "06b_reference_aerial_inset",
+    "06b_beale_airfield",
     "07_annotations",
     "08_typography"
   ]
