@@ -63,3 +63,6 @@ Edge aggregation uses expected O(n+m) time and O(n) additional space assuming co
 
 ## Review gate
 Independent mathematical review, empirical replication and execution of the embedded Python lab remain pending. Next: centrality, brokerage and hub structure.
+
+## Primary empirical aviation example
+See [dataset provenance and filters](../data/README.md). Use core7-counts.csv to compare out-strength in record units: BOS 25, JFK 31, ORD 29, DEN 24, SFO 32, LAX 41, SEA 28. Every out-degree is 6. Total directed strength is 210 records. Record multiplicity includes codeshares and is not seat capacity; T-100 is required for capacity.
