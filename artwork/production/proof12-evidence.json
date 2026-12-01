@@ -35,7 +35,7 @@
       "sha256": "ec056a899f693a1da60fb1b5ef6674f5d0de6a8925f041a855887048aecfd81b"
     },
     {
-      "file": "cover-proof12-preview.png",
+      "file": "artwork/production/cover-proof12-preview.png",
       "pixels": [
         800,
         1200
@@ -43,7 +43,7 @@
       "sha256": "7e0e9fd5d116b1f1f9ec7226d665d5d3f34e468cfea508e586483a24a64f5d6e"
     },
     {
-      "file": "cover-proof12-thumbnail.png",
+      "file": "artwork/production/cover-proof12-thumbnail.png",
       "pixels": [
         240,
         360
