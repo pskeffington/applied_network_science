@@ -6,7 +6,7 @@
 
 Paul Skeffington · With assistance from OpenAI
 
-<img src="artwork/production/cover-proof13.svg" alt="Applied Network Science cover proof 16: U-2 over California, Beale airfield inset, Golden Coast Flights marker at the retained map point, California city network, two-way aircraft communications from a valley-floor shack with antenna, unlabeled analytical panels" width="380">
+<img src="artwork/production/cover-proof12.svg" alt="Applied Network Science cover proof 16: U-2 over California, Beale airfield inset, Golden Coast Flights marker at the retained map point, California city network, two-way aircraft communications from a valley-floor shack with antenna, unlabeled analytical panels" width="380">
 
 *Teaching book in development · Cover proof 16 · review candidate*
 
