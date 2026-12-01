@@ -57,3 +57,7 @@ The supplied BTS report (Form 41 Schedule P12A, as of 2026-11-30) reports domest
 - Chapter 10 keeps transportation edges separate from observation, processing, and communication edges.
 
 See the [chapter outline](../outline.md), [aviation model alignment](../model-alignment.tsv), and [flight-route laboratory register](../../laboratories/flight_routes/BOOK-R06.md) for the teaching sequence, model meanings, and test evidence. Finite local tests do not establish complete-source reproduction, independent mathematical review, or operational aviation validity.
+
+## Empirical acquisition stage
+
+See [empirical acquisition register](empirical/README.md) for historical aggregate AFRCC, NOAA SARSAT and USCG extracts, civilian freight targets and controlled clinical data request requirements. Extracted aggregates are not patient-level or mission-level databases.

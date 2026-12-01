@@ -25,3 +25,7 @@ Use historical or aggregated civil aviation and authorized scientific datasets. 
 Classify each candidate as DISCOVERED, ACCESS VERIFIED, ACQUIRED, REPRODUCED, REVIEWED, or ACCEPTED. An accessible source is not automatically suitable; a clean calculation is not an empirical validation. Block unsupported replacements rather than making the exercise appear empirical.
 
 Use references/case-record.md for the acceptance record. Save candidate records and decisions in book/data/ or the existing laboratory evidence directory, not in reader-facing chapters. Report source, snapshot, question, methods, observed outputs, revision, acceptance evidence, remaining gaps and the next ready case. Do not publish without author approval.
+
+## Mission-oriented acquisition priority
+
+Prioritize publicly documented historical humanitarian rescue, Pararescue-related retrospective patient-care research, civilian freight and space-enabled emergency services. Read book/data/empirical/acquisition-targets.json. Acquire actual permissible data before writing problems; record restrictions and do not infer patient outcomes from aggregate rescue counts. Use conceptual care and scientific communication diagrams, not operational military networks. Require graph definitions, normalization semantics and reproducibility before teaching-case acceptance.

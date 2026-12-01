@@ -16,3 +16,7 @@ Research queue only. Verify source access, dates, licenses, fields and applicabi
 | 10 Multilayer networks | How do observed scientific data-processing dependencies differ from physical transport edges? | Documented NASA scientific archive metadata, permitted aggregate reception archives, public historical architecture | Public topology descriptions are not measured link latency, throughput or service availability. No live operational coverage analysis. |
 
 Priority: start with the pinned OpenFlights reproduction and a small dated BTS T-100 teaching subset that can serve several chapters. Retain exact synthetic fixtures for proofs and regression tests.
+
+## Revised acquisition priority
+
+The acquisition register in book/data/empirical/acquisition-targets.json takes precedence over passenger-centric candidate ordering. Start with historical humanitarian rescue and civilian freight data, then authorized retrospective EMS/trauma records. The PJ patient-care case is an abstract instructional continuity-of-care model until appropriate clinical evidence is available. Do not design actual military evacuation routes or reconstruct operational networks.

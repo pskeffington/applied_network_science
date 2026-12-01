@@ -198,3 +198,7 @@ See [proof validation protocol](book/production/PROOF-VALIDATION.md) and [editor
 ## Empirical teaching-case replacement track
 
 Owner: Real World Problem Finder; author approves acceptance. EMP-01 inventory synthetic examples and prioritize reusable real-data cases; EMP-02 verify source access, license and schema; EMP-03 acquire and independently reproduce graph inputs and results; EMP-04 integrate reviewed student-facing questions and solutions; EMP-05 rerun proof, citation, code and rendered acceptance gates. EMP-01 READY; later passes depend on accepted evidence. Candidate chapter opportunities and case-record contract are in `.agents/skills/real-world-problem-finder/references/`. No empirical replacement is claimed by this skill creation.
+
+## Mission-oriented empirical acquisition stage
+
+Stage 1 is acquisition-first: obtain historical aggregate rescue, humanitarian airlift, civilian cargo and authorized medical evidence before constructing textbook problems. See book/data/empirical/acquisition-targets.json. Four aggregate CSV extracts committed; full freight downloads and restricted clinical requests remain open. No live military topology or operational logistics planning. Stage 2 begins after source, schema and independent reproduction gates; then develop conceptual drawings, mathematical normalization, graph representation and student-facing problems.

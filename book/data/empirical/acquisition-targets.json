@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-01",
+  "scope": "Historical aggregate humanitarian rescue, clinical research under authorization, civilian freight and public scientific data. No live or operational military network reconstruction.",
+  "columns": [
+    "id",
+    "source",
+    "url",
+    "period",
+    "grain",
+    "status",
+    "local_path",
+    "limitations"
+  ],
+  "targets": [
+    [
+      "EMP-D01",
+      "AFRCC 2024 Annual Report",
+      "https://www.1af.acc.af.mil/Portals/93/documents/afrcc/annual_reports/2024%20AFRCC%20ANNUAL%20REPORT.pdf?ver=jitZJ7ScmqxTI0WEoZGRBg%3D%3D",
+      "2014-2024",
+      "Annual aggregates",
+      "EXTRACTED",
+      "empirical/afrcc-annual-2014-2024.csv",
+      "Printed p. 6 table; extracted text available; PDF screenshot returned HTTP 403. Independent visual check pending."
+    ],
+    [
+      "EMP-D02",
+      "NOAA SARSAT U.S. rescues",
+      "https://www.sarsat.noaa.gov/sarsat-us-rescues/",
+      "2001-2025",
+      "Annual national counts; 2025 category counts",
+      "EXTRACTED",
+      "empirical/noaa-sarsat-us-annual-2001-2025.csv; empirical/noaa-sarsat-us-category-2025.csv",
+      "Full-year records only; categories reconcile to 300 people. Not a patient cohort."
+    ],
+    [
+      "EMP-D03",
+      "BTS FAF6.0",
+      "https://www.bts.gov/faf",
+      "2022",
+      "Regional and state estimated commodity flows",
+      "DOWNLOAD_LINKS_LISTED",
+      "",
+      "Official portal lists CSV archives; bytes not acquired. DOI 10.21949/fhgm-g335. Civilian freight estimates, not military cargo."
+    ],
+    [
+      "EMP-D04",
+      "NEMSIS public release",
+      "https://nemsis.org/using-ems-data/request-research-data/",
+      "2025",
+      "Deidentified EMS activations",
+      "REQUEST_REQUIRED",
+      "",
+      "63,635,893 activations per provider. Request one year initially; no named hospitals/agencies/states. Review terms before storage."
+    ],
+    [
+      "EMP-D05",
+      "DoD Trauma Registry",
+      "https://jts.health.mil/index.cfm/data/data_requests",
+      "Approved historical cohort",
+      "Trauma patient records",
+      "CONTROLLED_ACCESS",
+      "",
+      "Eligible requestor or government sponsor; approvals and data-sharing agreement. Never store restricted patient records in public Git."
+    ],
+    [
+      "EMP-D06",
+      "BTS T-100 Segment",
+      "https://www.transtats.bts.gov/",
+      "2019-2025 candidate",
+      "Monthly civil aviation segments",
+      "TARGET",
+      "",
+      "Select cargo/passenger fields and verify table export, units and dates."
+    ],
+    [
+      "EMP-D07",
+      "BTS fuel P12A",
+      "https://www.transtats.bts.gov/fuel.asp",
+      "Historical monthly",
+      "Aggregate fuel volume, expense, price",
+      "TARGET",
+      "",
+      "No per-flight fuel attribution."
+    ],
+    [
+      "EMP-D08",
+      "USCG SAR",
+      "https://www.dco.uscg.mil/Our-Organization/Assistant-Commandant-for-Response-Policy-CG-5R/Office-of-Incident-Management-Preparedness-CG-5RI/US-Coast-Guard-Office-of-Search-and-Rescue-CG-SAR/quot/",
+      "FY2025",
+      "Annual aggregate",
+      "EXTRACTED",
+      "empirical/uscg-sar-fy2025.csv",
+      "Official page reports 6705 cases and 2242 lives saved; fiscal year not calendar year."
+    ],
+    [
+      "EMP-D09",
+      "USACE Waterborne Commerce Statistics",
+      "https://www.iwr.usace.army.mil/",
+      "Historical annual",
+      "Civilian cargo flows",
+      "TARGET",
+      "",
+      "Verify exact download, grain and license."
+    ],
+    [
+      "EMP-D10",
+      "NASA Earthdata CMR",
+      "https://www.earthdata.nasa.gov/",
+      "Historical collection metadata",
+      "Scientific archive relationships",
+      "TARGET",
+      "",
+      "No operational relay topology inference."
+    ],
+    [
+      "EMP-D11",
+      "Air Force historical airlift records",
+      "https://www.amc.af.mil/",
+      "Historical humanitarian airlift",
+      "Published aggregate statistics",
+      "TARGET",
+      "",
+      "Verify actual source tables; not operational military logistics planning."
+    ],
+    [
+      "EMP-D12",
+      "OpenFlights",
+      "https://github.com/jpatokal/openflights/tree/5d623a6969a1adee7961cf1c9a8a212c4a784713/data",
+      "Historical pinned revision",
+      "Route and airport records",
+      "PARTIAL_EXISTING",
+      "",
+      "Existing Core7 and Regional17; full source not archived. ODbL obligations."
+    ],
+    [
+      "EMP-D13",
+      "Space Force public historical publications",
+      "https://www.spaceforce.mil/",
+      "Historical scientific and humanitarian examples",
+      "Public documentary evidence",
+      "TARGET",
+      "",
+      "No operational communications topology or current unit movement."
+    ],
+    [
+      "EMP-D14",
+      "FAA Fuel Burn",
+      "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/perf_analysis/perf_data",
+      "Unverified",
+      "Flight-level fuel candidate",
+      "ACCESS_UNVERIFIED",
+      "",
+      "No data acquired. Verify access and coverage."
+    ]
+  ]
+}
