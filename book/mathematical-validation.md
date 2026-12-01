@@ -102,6 +102,19 @@ Series delivery is the intersection of link-success events; only independence li
 
 Shannon B log2(1+P/N) has bit/s units when B is Hz and P/N is dimensionless linear ratio. Free-space loss 20 log10(4 pi d/lambda) has a dimensionless logarithm argument when d and lambda use matching units and yields dB. Little's law L=lambda W is dimensionally records = records/s times seconds; with the stated example it gives 20*.25=5 records, subject to stable long-run population, boundary, and finite-mean conditions. These are model checks, not measured performance.
 
+## Executed repository checks
+
+These checks ran from a clean checkout of commit 6acbdb22b97597b73cfd9220102b5689a2482334 on Python 3.12.14.
+
+| Command | Result |
+|---|---|
+| python machine/validate_index.py | Passed: 223 inventory files, 225 indexed paths, 10 chapters |
+| python book/production/build.py --check --all | Passed: chapter headings, relative Markdown links, and cover path |
+| From laboratories/flight_routes: python -m unittest -v test_enriched test_route_labs test_weighted_null_labs test_spatial_temporal_labs test_optimization_labs test_multilayer_labs | Passed: 43 tests in 1.201 s |
+| From laboratories/communication_graphs: set -o pipefail; python -m unittest discover -v 2>&1 \| tail -n 50 | Passed: 95 tests in 194.498 s |
+
+The laboratory tests provide finite computational cross-checks; they do not replace the proofs above or establish empirical aviation/communication claims. The communication renderer tests generated local SVG previews, which were removed after the run; the checkout was clean afterward.
+
 ## Open validation boundaries
 
 This mathematical review does not independently certify OpenFlights counts/checksums, airport rankings, reachability or centrality previously computed; source metadata and equation/page attributions; implemented algorithms, runtimes or laboratory outputs; passenger-allocation inputs or solver results; or claims about current operational aviation/communications systems. Those require the source and code/test gates recorded elsewhere in the repository.
