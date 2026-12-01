@@ -6,7 +6,7 @@
 
 Paul Skeffington · With assistance from OpenAI
 
-<img src="artwork/production/cover-proof12.svg" alt="Development cover: U-2 over California with schematic airfield, city network and analytical insets" width="380">
+<img src="artwork/production/cover-proof11.svg" alt="Applied Network Science cover proof 11: U-2 over California with illustrative network and analytical graphics" width="380">
 
 *Development edition · Ten-chapter teaching book*
 
@@ -63,7 +63,7 @@ Both formats cover all ten chapters, with shared [learning outcomes, assessment 
 | Python exercises | [Combined regression](laboratories/flight_routes/BOOK-R06.md): 43 tests passed across six flight-route modules, recorded November 30, 2026. |
 | Empirical data | [Enriched route upload](book/data/README.md) rejected; populated export, provenance and flight-level fuel acquisition pending. |
 | References | [Literature registers](research/README.md) maintained; focused Chapter 9 source audit completed, broader verification open. |
-| Publication | [Static chapter check passed; full PDF build failed](book/production/R03-HANDOFF.md) on November 30, 2026. Landing artwork uses selected proof 12; proof 16 remains an editable development asset. |
+| Publication | [Static chapter check passed; full PDF build failed](book/production/R03-HANDOFF.md) on November 30, 2026. Landing artwork uses selected proof 11; proof 16 remains an editable development asset. |
 
 ## Build and project development
 
