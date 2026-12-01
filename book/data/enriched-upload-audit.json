@@ -1,0 +1,11 @@
+{
+  "filename": "flight_routes-selected-columns.csv",
+  "sha256": "d4e6782d0da9a6f3d77d7d3b4127fba91cfb962fcad7227185de1e76115c5a9d",
+  "observed_columns": 10,
+  "expected_columns": 44,
+  "data_rows": 117,
+  "blank_rows": 117,
+  "nonblank_rows": 0,
+  "status": "REJECTED",
+  "reason": "Missing 34 required fields and all data rows blank. No empirical graphs constructed from upload."
+}
