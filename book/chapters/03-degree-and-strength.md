@@ -1,6 +1,6 @@
 # Chapter 3 — Degree, strength and aviation traffic
 
-Instructional draft. Prerequisites: Chapters 1–2. All numerical teaching fixtures are synthetic.
+Instructional draft. Prerequisites: Chapters 1–2. Numerical worked fixtures are synthetic. The historical OpenFlights exercise is separately identified and uses source-record counts.
 
 ### Aviation scenario and airport key
 Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver). Consider a selected domestic carrier service sample, not the entire airport network. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
@@ -9,12 +9,15 @@ Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/in
 Compute degree, density and strength; distinguish directed from undirected incidence; distinguish seat capacity, observed records and unique transmissions.
 
 ## 3.1 Degree and density
+
+Chapter 2 established whether a vertex can reach another through a chain of edges. Degree instead measures immediate adjacency. A vertex may have few neighbors yet reach many other vertices through intermediate connections.
+
 For binary adjacency A, with rows as sources, k_out(i)=sum_j A_ij and k_in(i)=sum_j A_ji. Each directed edge contributes once to each total, so both sums equal m. For an undirected graph, sum_i k_i=2m. For n>=2, loopless simple graph density is m/[n(n-1)] (directed) or 2m/[n(n-1)] (undirected). Parallel events are aggregated before calculating density.
 
 ## 3.2 Weighted transportation graphs
-Define strength s_i=sum_j A_ij w_ij. If every present edge has weight c, then s_i=c k_i. In an undirected graph sum_i s_i=2 sum_edges w_e, because each edge is incident on two vertices.
+For a weighted directed graph, define out-strength s_out(i)=sum_j A_ij w_ij and in-strength s_in(i)=sum_j A_ji w_ji. Both totals equal the sum of weights over directed edges. For an undirected graph with symmetric weights, write s_i=sum_j A_ij w_ij. If every present edge has weight c, strength equals c times the corresponding degree. In an undirected graph sum_i s_i=2 sum_edges w_e, because each edge contributes its weight to both endpoints. An absent edge and a present edge with zero weight must be distinguished.
 
-Consider four real airports in the selected hypothetical service sample with weekly combined-direction available seats AB=100, AC=200, BC=50, CD=300.
+For this separate undirected teaching fixture, consider the same four airport identities but a different hypothetical service sample with weekly combined-direction available seats AB=100, AC=200, BC=50, CD=300.
 
 | Airport | Degree | Strength (seats/week) |
 |---|---:|---:|
@@ -28,7 +31,7 @@ Mean degree is 2 and density is 2/3. Total strength is 1300, twice the 650 seats
 Barrat et al. (2004), pp. 3747–3748, equation (2), analyzed 3,880 airports and 18,810 connections using 2002 available-seat data. Their empirical mean degree was 9.70. DOI: 10.1073/pnas.0400087101. The fixture above illustrates their distinction without reproducing their data.
 
 ## 3.3 Aircraft–receiver observation graph
-Consider a hypothetical observation exercise involving three aircraft on selected BOS/JFK/ORD services and two simulated regional receiving stations in the Boston and New York areas. Let rows represent fictional aircraft X,Y,Z and columns the simulated receivers R1,R2. No real receiver installation or actual flight is asserted. Recorded message counts in a fixed window are M=[[8,4],[0,6],[2,0]], with binary incidence B=[[1,1],[0,1],[1,0]]. Aircraft degrees are (2,1,1), receiver degrees (2,2), aircraft strengths (12,6,2) and receiver strengths (10,10). Bipartite density is 4/6.
+Consider a hypothetical observation exercise involving three aircraft on selected BOS/JFK/ORD services and two simulated regional receiving stations in the Boston and New York areas. Let rows represent fictional aircraft X,Y,Z and columns the simulated receivers R1,R2. No real receiver installation or actual flight is asserted. Recorded message counts in a illustrative 60-second window are M=[[8,4],[0,6],[2,0]], with binary incidence B=[[1,1],[0,1],[1,0]]. Aircraft degrees are (2,1,1), receiver degrees (2,2), aircraft strengths (12,6,2) and receiver strengths (10,10). Bipartite density is 4/6.
 
 The projection BB^T=[[2,1,1],[1,1,0],[1,0,1]] counts shared receivers off the diagonal. It does not establish aircraft-to-aircraft communication. Twenty receiver records need not equal twenty unique transmissions; zero observed records does not prove absence of broadcasts.
 
@@ -61,8 +64,13 @@ Edge aggregation uses expected O(n+m) time and O(n) additional space assuming co
 3. Why do equal receiver strengths not imply equal reliability? The denominator of eligible transmissions is unknown.
 4. Why distinguish airports and cities? Guimera et al. (2005), pp. 7794–7795, explicitly aggregate airports into cities; aggregation can change connectivity and centrality. DOI: 10.1073/pnas.0407994102.
 
+## 3.5 Historical route-data exercise
+
+Use [openflights-core7-counts.csv](../data/openflights-core7-counts.csv) and the [dataset provenance and filters](../data/README.md). Compare out-strength in route-record units: BOS 25, JFK 31, ORD 29, DEN 24, SFO 32, LAX 41, SEA 28. Every out-degree is 6. Total directed out-strength is 210 records. Record multiplicity includes codeshares and is not seat capacity. Dated T-100 segment data are required for the planned capacity exercise.
+
+## Chapter synthesis
+
+Degree counts distinct adjacent vertices, whereas strength measures the additive quantity assigned to their edges. Neither alone measures a vertex's role in connecting otherwise distant parts of a network. Chapter 4 introduces centrality measures that account for paths and brokerage.
+
 ## Review gate
 Independent mathematical review, empirical replication and execution of the embedded Python lab remain pending. Next: centrality, brokerage and hub structure.
-
-## Primary empirical aviation example
-See [dataset provenance and filters](../data/README.md). Use core7-counts.csv to compare out-strength in record units: BOS 25, JFK 31, ORD 29, DEN 24, SFO 32, LAX 41, SEA 28. Every out-degree is 6. Total directed strength is 210 records. Record multiplicity includes codeshares and is not seat capacity; T-100 is required for capacity.
