@@ -100,11 +100,11 @@ For each store-and-forward link, d/c, S/R, queue, and processing terms have unit
 
 Series delivery is the intersection of link-success events; only independence licenses multiplying marginal probabilities. .99*.98*.995=.965349. For two independent alternative paths, at least one succeeds with probability 1-(1-p1)(1-p2); shared components may break independence.
 
-Shannon B log2(1+P/N) has bit/s units when B is Hz and P/N is dimensionless linear ratio. Free-space loss 20 log10(4 pi d/lambda) has a dimensionless logarithm argument when d and lambda use matching units and yields dB. Little's law L=lambda W is dimensionally records = records/s times seconds; with the stated example it gives 20*.25=5 records, subject to stable long-run population, boundary, and finite-mean conditions. These are model checks, not measured performance.
+Discrete entropy H=-sum_i p_i log2(p_i) is in bits, with the p_i=0 term defined by its limit 0. Shannon capacity B log2(1+P/N) has units bit/s when B is Hz and P/N is a dimensionless linear ratio. Free-space loss 20 log10(4 pi d/lambda) has a dimensionless logarithm argument when d and lambda use matching units and yields dB. Little's law L=lambda W is dimensionally records = records/s times seconds; with the stated example it gives 20*.25=5 records, subject to stable long-run population, boundary, and finite-mean conditions. These are model checks, not measured performance.
 
 ## Executed repository checks
 
-These checks ran from a clean checkout of commit 6acbdb22b97597b73cfd9220102b5689a2482334 on Python 3.12.14.
+The 43 flight-route tests and 95 communication-graph tests ran from clean checkout 6acbdb22b97597b73cfd9220102b5689a2482334 on Python 3.12.14. The structural checks ran on commit eb46d00096435f865bfc16aa24460b90e2ff836f. The expanded Chapter 10 mathematics was additionally reviewed at blob 65904ac81d4d8549f058b9db66b138942add9613; that update changed chapter prose/formulas and indexes, not laboratory code.
 
 | Command | Result |
 |---|---|
