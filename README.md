@@ -6,9 +6,9 @@
 
 Paul Skeffington · With assistance from OpenAI
 
-<img src="cover-proof11.png" alt="Applied Network Science cover artwork featuring a U-2 aircraft over California" width="380">
+<img src="artwork/production/cover-proof12.svg" alt="Applied Network Science cover proof 12: U-2 over California, Beale airfield inset, unlabeled analytical panels" width="380">
 
-*Teaching book in development · Cover proof 11*
+*Teaching book in development · Cover proof 12 · review candidate*
 
 [Book outline](book/outline.md) · [Chapters](#chapters) · [Laboratories](#laboratories) · [Research](#research-and-references) · [Roadmap](ROADMAP.md)
 
