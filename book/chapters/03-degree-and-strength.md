@@ -16,24 +16,55 @@ Chapter 2 established whether a vertex can reach another through a chain of edge
 
 **Definition 3.1 (Directed degree).** For binary adjacency with rows as sources,
 
-$
+$$
 k_{\mathrm{out}}(i)=\sum_j A_{ij},\qquad k_{\mathrm{in}}(i)=\sum_j A_{ji}.
-$ Each directed edge contributes once to each total, so both sums equal m. For an undirected graph, sum_i k_i=2m. **Definition 3.2 (Density).** For $n\ge 2$ vertices and $m$ edges in a loopless simple graph,
+$$
 
-$
+Each directed edge contributes once to each total, so both sums equal $m$. For an undirected graph,
+
+$$
+\sum_i k_i=2m.
+$$
+
+**Definition 3.2 (Density).** For $n\ge 2$ vertices and $m$ edges in a loopless simple graph,
+
+$$
 \rho_{\mathrm{dir}}=\frac{m}{n(n-1)},\qquad
 \rho_{\mathrm{undir}}=\frac{2m}{n(n-1)}.
-$ Parallel events are aggregated before calculating density.
+$$
+
+Parallel events are aggregated before calculating density.
 
 ## 3.2 Weighted transportation graphs
 **Definition 3.3 (Directed strength).** For a weighted directed graph,
 
-$
+$$
 s_{\mathrm{out}}(i)=\sum_j A_{ij}w_{ij},\qquad
 s_{\mathrm{in}}(i)=\sum_j A_{ji}w_{ji}.
-$ Both totals equal the sum of weights over directed edges. For an undirected graph with symmetric weights, write s_i=sum_j A_ij w_ij. **Proposition 3.1 (Constant-weight case).** If every present edge has weight $c$, strength equals $c$ times the corresponding degree, by factoring $c$ out of the defining sum. In an undirected graph sum_i s_i=2 sum_edges w_e, because each edge contributes its weight to both endpoints. An absent edge and a present edge with zero weight must be distinguished.
+$$
 
-For this separate undirected teaching fixture, consider the same four airport identities but a different hypothetical service sample with weekly combined-direction available seats AB=100, AC=200, BC=50, CD=300.
+Both totals equal the sum of weights over directed edges. For an undirected graph with symmetric weights,
+
+$$
+s_i=\sum_j A_{ij}w_{ij}.
+$$
+
+**Proposition 3.1 (Constant-weight case).** If every present edge has weight $c$, strength equals $c$ times the corresponding degree, by factoring $c$ out of the defining sum. In an undirected graph,
+
+$$
+\sum_i s_i=2\sum_{e\in E}w_e,
+$$
+
+because each edge contributes its weight to both endpoints. An absent edge and a present edge with zero weight must be distinguished.
+
+For this separate undirected teaching fixture, consider the same four airport identities but a different hypothetical service sample with weekly combined-direction available seats
+
+$$
+\begin{aligned}
+w_{AB}&=100,&w_{AC}&=200,\\
+w_{BC}&=50,&w_{CD}&=300.
+\end{aligned}
+$$
 
 | Airport | Degree | Strength (seats/week) |
 |---|---:|---:|
@@ -46,14 +77,43 @@ For this separate undirected teaching fixture, consider the same four airport id
 
 *Figure 3.1. Edge labels give hypothetical combined-direction seat capacity per week. Edge widths encode those same weights.*
 
-Mean degree is 2 and density is 2/3. Total strength is 1300, twice the 650 seats counted over distinct edges. D has half the degree of B but twice its strength. Available seats are capacity, not realized passenger flow.
+Mean degree is $2$ and density is $2/3$. Total strength is $1300$, twice the $650$ seats counted over distinct edges. Airport $D$ has half the degree of $B$ but twice its strength. Available seats are capacity, not realized passenger flow.
 
 Barrat et al. (2004), pp. 3747–3748, equation (2), analyzed 3,880 airports and 18,810 connections using 2002 available-seat data. Their empirical mean degree was 9.70. DOI: 10.1073/pnas.0400087101. The fixture above illustrates their distinction without reproducing their data.
 
 ## 3.3 Aircraft–receiver observation graph
-Consider a hypothetical observation exercise involving three aircraft on selected BOS/JFK/ORD services and two simulated regional receiving stations in the Boston and New York areas. Let rows represent fictional aircraft X,Y,Z and columns the simulated receivers R1,R2. No real receiver installation or actual flight is asserted. Recorded message counts in an illustrative 60-second window are M=[[8,4],[0,6],[2,0]], with binary incidence B=[[1,1],[0,1],[1,0]]. Aircraft degrees are (2,1,1), receiver degrees (2,2), aircraft strengths (12,6,2) and receiver strengths (10,10). Bipartite density is 4/6.
+Consider a hypothetical observation exercise involving three aircraft on selected BOS/JFK/ORD services and two simulated regional receiving stations in the Boston and New York areas. Let rows represent fictional aircraft $X,Y,Z$ and columns the simulated receivers $R_1,R_2$. No real receiver installation or actual flight is asserted. Recorded message counts in an illustrative 60-second window are represented by $\mathbf M$, with corresponding binary incidence $\mathbf B$:
 
-The projection BB^T=[[2,1,1],[1,1,0],[1,0,1]] counts shared receivers off the diagonal. It does not establish aircraft-to-aircraft communication. Twenty receiver records need not equal twenty unique transmissions; zero observed records does not prove absence of broadcasts.
+$$
+\mathbf M=
+\begin{pmatrix}
+8&4\\
+0&6\\
+2&0
+\end{pmatrix},
+\qquad
+\mathbf B=
+\begin{pmatrix}
+1&1\\
+0&1\\
+1&0
+\end{pmatrix}.
+$$
+
+Aircraft degrees are $(2,1,1)$, receiver degrees are $(2,2)$, aircraft strengths are $(12,6,2)$ and receiver strengths are $(10,10)$. Bipartite density is $4/6$.
+
+The projection
+
+$$
+\mathbf B\mathbf B^{\mathsf T}=
+\begin{pmatrix}
+2&1&1\\
+1&1&0\\
+1&0&1
+\end{pmatrix}
+$$
+
+counts shared receivers off the diagonal. It does not establish aircraft-to-aircraft communication. Twenty receiver records need not equal twenty unique transmissions; zero observed records does not prove absence of broadcasts.
 
 Sun (2021), chapters 3–9 and 20, provides decoding and crowdsourced-network context (DOI: 10.34641/mg.11). Rahman et al., sections 2–3, model reception limitations (DOI: 10.59490/joas.2024.7895; published 31 October 2025 according to supplied PDF). Reception counts depend on observation conditions as well as traffic.
 
@@ -76,18 +136,18 @@ assert [sum(row) for row in B]==[2,1,1]
 assert [sum(col) for col in zip(*B)]==[2,2]
 assert sum(map(sum,M))==20
 ```
-Edge aggregation uses expected O(n+m) time and O(n) additional space assuming constant-cost dictionary lookup.
+Edge aggregation uses expected $O(n+m)$ time and $O(n)$ additional space assuming constant-cost dictionary lookup.
 
 ## Exercises
 1. **Foundation.** Double all seat weights. Which metrics change?
-2. **Calculation.** Remove BC and recompute degrees, strengths and density.
+2. **Calculation.** Remove edge $BC$ and recompute degrees, strengths and density.
 3. **Interpretation.** Why do equal receiver strengths not imply equal reliability?
 4. **Application.** Why distinguish airports and cities?
 5. **Proof.** Prove that the sum of aircraft strengths equals the sum of receiver strengths for an arbitrary rectangular matrix of additive observation counts.
 
 ### Solutions
 1. Strength doubles, degree and density remain unchanged.
-2. Degrees (2,1,2,1), strengths (300,100,500,300), density 1/2.
+2. Degrees $(2,1,2,1)$, strengths $(300,100,500,300)$, density $1/2$.
 3. The denominator of eligible transmissions is unknown.
 4. Guimera et al. (2005), pp. 7794–7795, explicitly aggregate airports into cities; aggregation can change connectivity and centrality. DOI: 10.1073/pnas.0407994102.
 5. Both totals sum every matrix entry exactly once, first by rows and then by columns. Neither total necessarily counts unique transmissions.

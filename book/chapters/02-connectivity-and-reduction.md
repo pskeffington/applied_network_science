@@ -80,7 +80,9 @@ Incoming vertex degree counts distinct source vertices; incoming sector degree c
 
 $$
 R\sin\left(\frac{2\pi}{d}\right),\qquad d\ge 3.
-$$ For sector counts c_s, display perimeter fractions c_s/sum c_s independently. Role labels, geometric ports, proportions, processing capability and observation uncertainty are different channels. The current display cap is a design prototype, not a human-readability standard. Changing glyphs does not reduce the underlying mathematical graph.
+$$
+
+For sector counts $c_s$, display perimeter fractions $c_s/\sum_t c_t$ independently. Role labels, geometric ports, proportions, processing capability and observation uncertainty are different channels. The current display cap is a design prototype, not a human-readability standard. Changing glyphs does not reduce the underlying mathematical graph.
 
 ### 2.8.1 A geometric drawing is not an adjacency relation
 
@@ -127,7 +129,16 @@ $$
 \min_{\substack{\|\mathbf x\|_2=1\\
 \mathbf x^{\mathsf T}\mathbf 1=0}}
 \mathbf x^{\mathsf T}\mathbf L\mathbf x.
-$$ Since x^T L x=sum over unordered edges of (x_i-x_j)^2, null vectors are constant on each connected component. Consequently lambda_2=0 exactly when the graph is disconnected. The complete undirected core7 airport projection has L=7I-J, with eigenvalues 0 and 7 (multiplicity 6), so lambda_2=7 by direct algebra. This is an analytical teaching result from the previously recorded complete topology, not a new empirical run. Do not apply this undirected criterion to directed strong connectivity, or infer traffic, communication reliability or safety from it. No spectral software test is claimed.
+$$
+
+Since
+
+$$
+\mathbf x^{\mathsf T}\mathbf L\mathbf x
+=\sum_{\{i,j\}\in E}(x_i-x_j)^2,
+$$
+
+null vectors are constant on each connected component. Consequently, $\lambda_2(\mathbf L)=0$ exactly when the graph is disconnected. The complete undirected core7 airport projection has $\mathbf L=7\mathbf I-\mathbf J$, with eigenvalues $0$ and $7$ (multiplicity $6$), so $\lambda_2(\mathbf L)=7$ by direct algebra. This is an analytical teaching result from the previously recorded complete topology, not a new empirical run. Do not apply this undirected criterion to directed strong connectivity, or infer traffic, communication reliability or safety from it. No spectral software test is claimed.
 
 ---
 
