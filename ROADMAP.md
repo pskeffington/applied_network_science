@@ -154,3 +154,19 @@ Priority order (proposed execution gates):
 5. ANS-R05 / RSNR-08 — synthetic aviation observation and communication case studies, separately modeled layers, then textbook exercises and prospective Arch Notebook integration after acceptance.
 
 RSNR-05 further aesthetic optimization DEFERRED except for defects blocking correct interpretation or reproducible comparative display. Retain obstacle clearance, edge identity, direction, shortcut distinction, port spacing and overlap as separate graphical QA measures. For any future layout comparison report route length against a matched baseline and explicit congestion trade-offs; no unconditional shortest graphical path claim. No change to mathematical weights from geometry. Author review of scope and independent mathematical/software review pending. No real aviation records or downstream repository edits authorized by this scope decision.
+
+
+## Textbook production refinement track
+
+| Pass | Gate | Status |
+|---|---|---|
+| BOOK-R01 | Early chapter coherence and dataset links | REVIEW; source committed |
+| BOOK-R02 | Numbered statements, exercises and SVG figures | REVIEW; render inspection pending |
+| BOOK-R03 | Markdown-to-LaTeX production scaffold, notation, build and handoff | REVIEW; local PDF build pending |
+| BOOK-R04 | Chapters 4–6 instructional refinement | READY; independent of PDF execution |
+| BOOK-R05 | Chapters 7–10 instructional refinement | NOT STARTED |
+| BOOK-R06 | Laboratory integration and solutions | NOT STARTED |
+| BOOK-R07 | Primary-source and mathematical crosswalk | NOT STARTED |
+| BOOK-R08 | Full compilation and editorial acceptance | NOT STARTED |
+
+R03 production files: [build instructions](book/production/README.md), [notation](book/production/notation.md), [acceptance handoff](book/production/R03-HANDOFF.md). Canonical chapter Markdown unchanged. Native theorem migration, full citation conversion, cover print acceptance and independent mathematical verification remain open. The production track does not supersede RSNR research gates or the earlier ANS research numbering.
