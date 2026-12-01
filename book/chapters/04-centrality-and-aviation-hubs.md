@@ -9,12 +9,34 @@ Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/in
 Compute degree, strength, closeness, harmonic and betweenness centrality; distinguish spectral centralities; explain why rankings depend on edge semantics, direction and cost; interpret historical aviation research without treating shortest paths as observed passenger itineraries.
 
 ## 4.2 Local and distance-based centrality
-For a simple graph of n>=2 vertices, normalized degree is C_D(v)=k_v/(n-1). Strength retains the physical units of the weights (Chapter 3). For a connected graph, closeness is C_C(v)=(n-1)/sum_{u != v} d(v,u), where d denotes shortest-path length in hops. For disconnected graphs use normalized harmonic centrality C_H(v)=sum_{u != v} 1/d(v,u)/(n-1), assigning reciprocal infinity zero. State whether directed distances are incoming or outgoing. A time-weighted distance requires nonnegative travel costs and does not by itself account for schedule compatibility.
+Chapter 3 distinguished adjacency counts from additive weights. Centrality adds a third question: how does a vertex participate in the structure of the entire graph?
+
+**Definition 4.1 (Normalized degree).** For a simple undirected graph on $n\ge2$ vertices,
+
+$
+C_D(v)=\frac{k_v}{n-1}.
+$
+
+For a directed graph, normalize in-degree and out-degree separately. Strength retains the physical units of the weights (Chapter 3). **Definition 4.2 (Distance-based centrality).** For a connected undirected graph, closeness and normalized harmonic centrality are
+
+$
+C_C(v)=\frac{n-1}{\sum_{u\ne v}d(v,u)},\qquad
+C_H(v)=\frac{1}{n-1}\sum_{u\ne v}\frac{1}{d(v,u)}.
+$
+
+Here $d$ denotes shortest-path length in hops. Harmonic centrality extends to disconnected graphs by assigning reciprocal infinity zero; ordinary closeness above requires finite distances to every other vertex. State whether directed distances are incoming or outgoing. A time-weighted distance requires nonnegative travel costs and does not by itself account for schedule compatibility.
 
 ## 4.3 Betweenness
-Let sigma_st be the number of shortest paths between distinct vertices s,t, and sigma_st(v) count those with v as an internal vertex. Unnormalized undirected betweenness is the sum over unordered reachable endpoint pairs excluding v of sigma_st(v)/sigma_st. Divide by (n-1)(n-2)/2 for n>=3 to normalize. Directed graphs use ordered pairs and denominator (n-1)(n-2). Disconnected pairs contribute zero. This is a structural measure, not an estimate of actual traffic unless a separate routing model supports it.
+Let sigma_st be the number of shortest paths between distinct vertices s,t, and sigma_st(v) count those with v as an internal vertex. **Definition 4.3 (Betweenness).** Unnormalized undirected betweenness is
 
-### Worked example: two regional clusters
+$
+b(v)=\sum_{\substack{\{s,t\}\subseteq V\setminus\{v\}\\s\ne t,\ \sigma_{st}>0}}
+\frac{\sigma_{st}(v)}{\sigma_{st}}.
+$
+
+Each unordered reachable pair is counted once. Divide by (n-1)(n-2)/2 for n>=3 to normalize. Directed graphs use ordered pairs and denominator (n-1)(n-2). Disconnected pairs contribute zero. This is a structural measure, not an estimate of actual traffic unless a separate routing model supports it.
+
+### Worked example 4.1 — Two regional clusters
 Take triangles ABC and EFG, joined by edges C-D and D-E. All seven vertices represent real airports in the restricted hypothetical service sample. All edges have unit hop cost.
 
 | Airport | Degree | Normalized closeness | Raw betweenness |
@@ -32,9 +54,17 @@ For D, distances to C,E are 1 and to A,B,F,G are 2; their sum is 10. Every pair 
 Guimera, Mossa, Turtschi and Amaral (2005), pp. 7794–7796, analyzed a historical city-level network of nonstop passenger connections. They found that the highest-degree cities were not necessarily those with highest betweenness, and related this discrepancy to community structure. Their source window was November 1–7, 2000, with 3,883 distinct cities; these are not current airport statistics. DOI: 10.1073/pnas.0407994102.
 
 ## 4.4 Spectral centrality
-For symmetric nonnegative adjacency A, eigenvector centrality satisfies A x=lambda_max x. For a connected graph with at least one edge, Perron–Frobenius theory permits a positive principal eigenvector, unique up to scale. Normalize by an explicitly declared norm. Disconnected graphs may produce zero entries or nonunique principal eigenvectors. For directed adjacency with source rows, incoming eigenvector centrality instead uses A^T x.
+**Definition 4.4 (Eigenvector centrality).** For symmetric nonnegative adjacency,
 
-PageRank uses a row-stochastic transition matrix P, replacing dangling rows by a probability distribution q^T. With 0<alpha<1 and strictly positive q summing to one, the stationary column vector satisfies pi=alpha P^T pi+(1-alpha)q. The teleportation term makes the transition positive and ensures a unique stationary distribution. Summing the fixed-point equation is consistent with sum_i pi_i=1. PageRank is a modeled random walk, not observed passenger behavior. Choosing weights from seat counts defines a different transition process than choosing unit edges.
+$
+\mathbf A\mathbf x=\lambda_{\max}\mathbf x.
+$ For a connected graph with at least one edge, Perron–Frobenius theory permits a positive principal eigenvector, unique up to scale. Normalize by an explicitly declared norm. Disconnected graphs may produce zero entries or nonunique principal eigenvectors. For directed adjacency with source rows, incoming eigenvector centrality instead uses A^T x.
+
+PageRank uses a row-stochastic transition matrix P, replacing dangling rows by a probability distribution q^T. With 0<alpha<1 and strictly positive q summing to one, the stationary column vector satisfies
+
+$
+\boldsymbol\pi=\alpha\mathbf P^{\mathsf T}\boldsymbol\pi+(1-\alpha)\mathbf q.
+$ The teleportation term makes the transition positive and ensures a unique stationary distribution. Summing the fixed-point equation is consistent with sum_i pi_i=1. PageRank is a modeled random walk, not observed passenger behavior. Choosing weights from seat counts defines a different transition process than choosing unit edges.
 
 ## 4.5 Costs, strengths and observation graphs
 A large seat weight denotes high capacity, not necessarily high distance. Do not supply capacities directly to a minimum-cost path algorithm unless they are actually defined as costs. A transformation such as reciprocal positive capacity is a modeling choice requiring justification. On an aircraft–receiver incidence graph, receiver degree counts distinct observed sources; centrality depends on sampling, coverage and reception conditions. Projection (Chapter 3) introduces co-observation edges rather than communication links. Historical aviation evidence supports transportation centrality, not claims of deployed centrality algorithms in avionics.
@@ -76,15 +106,28 @@ assert [Fraction(6,sum(D[v].values())) for v in V]==[
 ```
 All-source BFS takes O(n(n+m)) graph operations and stores O(n^2) distances and path counts. The triple loop takes O(n^3) operations, excluding arbitrary-precision arithmetic costs. This is a small-graph teaching oracle, not the efficient Brandes algorithm, which should be introduced with a primary-source locator and tested against this oracle in a later laboratory.
 
-## 4.7 Exercises and solutions
-1. Normalize C and D betweenness: 8/15 and 9/15.
-2. Compute D normalized degree: 2/6=1/3. Explain why it differs from betweenness: local adjacency and intermediary position quantify different properties.
-3. For an isolated vertex, harmonic centrality is zero. Ordinary connected-graph closeness is undefined under its stated domain.
-4. Construct two equal-hop routes between s and t, one via v and one via w, with no other shortest paths. Each intermediary receives 1/2 from this pair.
-5. Explain why a historical city-level graph cannot be directly compared to a modern airport-level graph: node aggregation, sample dates, route definitions and weights differ.
+## 4.7 Exercises
+1. **Calculation.** Normalize C and D betweenness.
+2. **Interpretation.** Compute D normalized degree and explain why it differs from betweenness.
+3. **Foundation.** Determine harmonic centrality for an isolated vertex.
+4. **Application.** Construct two equal-hop routes between s and t, one via v and one via w, with no other shortest paths. Determine the contribution from this pair.
+5. **Interpretation.** Explain why a historical city-level graph cannot be directly compared to a modern airport-level graph.
+6. **Proof.** In a connected undirected tree, deleting v produces components of sizes n_1,...,n_k. Derive its raw betweenness.
+
+### Solutions
+1. 8/15 and 9/15.
+2. 2/6=1/3. Local adjacency and intermediary position quantify different properties.
+3. Zero; ordinary connected-graph closeness is undefined under its stated domain.
+4. Each intermediary receives 1/2 from the pair.
+5. Node aggregation, sample dates, route definitions and weights differ.
+6. The unique path passes through v exactly when endpoints lie in distinct components. Thus raw betweenness equals the sum of n_i n_j over i<j.
+
+## Chapter synthesis
+
+Centrality depends on the graph and the measure selected. The same airport can rank differently under local degree and shortest-path brokerage. Chapter 5 develops the weighted matrices and cost conventions needed when links carry more information than binary adjacency.
 
 ## Review gate
 Historical source claims checked against supplied Guimera et al. pages 7794–7796. The mathematical fixture is independently authored. Embedded laboratory execution, spectral implementation, historical primary-source crosswalk and independent review remain pending. No operational aviation performance or routing inference is claimed.
 
 ## Primary empirical aviation example
-See [dataset provenance and filters](../data/README.md). Use regional17-raw.csv and regional17-metrics.json as the primary empirical example. BOS out-degree 10, normalized directed hop betweenness 0.4958333; LAX out-degree 11, betweenness 0.1230556; ACK out-degree 4, betweenness 0.0666667. The ordered-pair denominator is 240. The selected regional nodes drive these results; no global ranking is implied. The original hypothetical example remains a hand-calculation exercise.
+See [dataset provenance and filters](../data/README.md). Use [openflights-regional17-raw.csv](../data/openflights-regional17-raw.csv) and [openflights-regional17-metrics.json](../data/openflights-regional17-metrics.json) as the primary empirical example. BOS out-degree 10, normalized directed hop betweenness 0.4958333; LAX out-degree 11, betweenness 0.1230556; ACK out-degree 4, betweenness 0.0666667. The ordered-pair denominator is 240. The selected regional nodes drive these results; no global ranking is implied. The original hypothetical example remains a hand-calculation exercise.
