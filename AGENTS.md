@@ -40,7 +40,7 @@ Read `book/production/PROOF-VALIDATION.md` and `book/production/EDITORIAL-RELEAS
 
 ## Repository-local publication skills
 
-Load the relevant [publication skill](.agents/skills/README.md) before each pass. Use the coordinator for sequencing, proof reviewer for mathematical gates, publication editor for chapter polishing, reference crosswalker for citations, and typesetting reviewer for rendered acceptance. These instructions are internal, not textbook material.
+Load the relevant [publication skill](.agents/skills/README.md) before each pass. Use the coordinator for sequencing; the chapter mathematics reviewer for section-by-section derivations and counterexamples; the proof reviewer for dossier/test crosswalks; the publication editor for chapter polishing; the reference crosswalker for citations; and the typesetting reviewer for rendered acceptance. Keep one chapter's mathematical and publication evidence scoped to its pinned revision before advancing to the next chapter. These instructions are internal, not textbook material.
 
 ## Empirical textbook examples
 

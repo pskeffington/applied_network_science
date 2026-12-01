@@ -5,6 +5,7 @@ Repository-local skills for the formal Applied Network Science textbook. Load th
 | Skill | Responsibility |
 |---|---|
 | [Publication Coordinator](publication-coordinator/SKILL.md) | Release gates and coordination |
+| [Chapter Mathematics Reviewer](chapter-mathematics-reviewer/SKILL.md) | Section-by-section mathematical validation with derivations and counterexamples |
 | [Textbook Proof Reviewer](textbook-proof-reviewer/SKILL.md) | Proof and test crosswalk |
 | [Textbook Publication Editor](textbook-publication-editor/SKILL.md) | Reader-facing chapter polishing |
 | [Textbook Reference Crosswalker](textbook-reference-crosswalker/SKILL.md) | Primary citations and bibliography |
