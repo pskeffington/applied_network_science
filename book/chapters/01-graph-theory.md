@@ -1,5 +1,8 @@
 # Chapter 1 — Graph theory and aviation network representation
 
+### Aviation scenario and airport key
+Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver). Consider a selected domestic carrier service sample, not the entire airport network. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
+
 ## Learning objectives
 Define a graph with explicit semantics, distinguish directed and undirected relations, construct adjacency and incidence matrices, prove degree identities and walk-counting results, and interpret an aviation observation graph without confusing observations with communication links.
 
@@ -9,7 +12,7 @@ A graph G=(V,E) represents a finite collection of objects and relationships. For
 Barrat et al. (2004), pp. 3747–3748, use airports and direct connections with available seat capacity as edge weights; their analysis uses a symmetric representation. Guimerà et al. (2005), pp. 7794–7795, aggregate airports into cities and symmetrize their adjacency matrix. Neither result establishes current routes or reception performance. See ANS-S001, ANS-S002 and MX001–MX004.
 
 ## 1.2 Adjacency and degree
-For vertex order (A,B,C,D), take a fictional directed scheduled-leg graph E={(A,B),(A,C),(B,C),(C,A),(C,D)}. Define A_ij=1 when (i,j) belongs to E and 0 otherwise, with rows as sources.
+For vertex order (A,B,C,D), take a hypothetical selected directed scheduled-leg graph E={(A,B),(A,C),(B,C),(C,A),(C,D)}. Define A_ij=1 when (i,j) belongs to E and 0 otherwise, with rows as sources.
     
     A = [[0,1,1,0],
          [0,0,1,0],
