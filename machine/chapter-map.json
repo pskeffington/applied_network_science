@@ -29,7 +29,9 @@
       },
       "laboratory": "laboratories/flight_routes/route_labs.py",
       "test": "laboratories/flight_routes/test_route_labs.py",
-      "additional_evidence": [],
+      "additional_evidence": [
+        "book/production/publication-review.md"
+      ],
       "literal_reference_ids": [
         "ANS-S001",
         "ANS-S002",
