@@ -15,3 +15,8 @@ AS013	SP08,SP02	ANS-S071,ANS-S059	2,8,10	NASA LCRD High-Rate DTN section	Aircraf
 AS014	SP09	ANS-S072	2,7,10,11	LNIS landing page overview; version 5 publication date	Provider and user service-layer graph	official_text_checked	Specification framework not proof of deployment; normative clauses pending
 AS015	SP10	ANS-S073	3,6,8,11	NOAA Solar Wind spacecraft list and active tag explanation	Time-indexed sensor selection; observation versus decision layer	official_text_checked	Active means selected source, not quality label; no raw JSON acquired
 AS016	SP11,SP03	ANS-S074,ANS-S075	1,2,8,10	NISAR sample product suite and mission data availability	Dataset lineage and spatial observation graph	official_text_checked	Keep surrogate ALOS-1/UAVSAR products separate from actual NISAR acquisitions; no data acquired
+AS017	AV15	ANS-S076,ANS-S077	1,2,5,10	SAE catalog scope	Compare physical bus and logical data graph	catalog_checked	Full text locked; no compliance claim
+AS018	SP12	ANS-S078,ANS-S079,ANS-S080,ANS-S081	1,2,5,10	ECSS scope/catalog; NASA survey preface	Typed onboard processing and communication graph	scope_checked	No normative timing or measured topology
+AS019	SP13	ANS-S082,ANS-S083	2,6,8,10	NTRS abstracts	Scientific MANET and intermittent file delivery example	abstract_checked	No event logs; synthetic topology only
+AS020	AV21	ANS-S084,ANS-S014	7,10,11	FAA concept landing page; prior ICAO record	Civil organizational information graph	catalog_checked	Full concept text pending
+AS021	AV18,AV19	ANS-S085	2,9,11	14 CFR 43.9(a); annual edition metadata	Maintenance record provenance and distinct approval relation	text_and_metadata_checked	Exceptions retained; graph does not establish airworthiness
