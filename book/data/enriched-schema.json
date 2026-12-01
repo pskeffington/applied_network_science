@@ -1,0 +1,186 @@
+{
+  "source": "Author-supplied data dictionary; not inferred from uploaded CSV",
+  "fields": [
+    {
+      "name": "airline",
+      "type": "string"
+    },
+    {
+      "name": "airline_id",
+      "type": "number"
+    },
+    {
+      "name": "airline_name",
+      "type": "string"
+    },
+    {
+      "name": "airline_iata",
+      "type": "string"
+    },
+    {
+      "name": "airline_icao",
+      "type": "string"
+    },
+    {
+      "name": "airline_callsign",
+      "type": "string"
+    },
+    {
+      "name": "airline_country",
+      "type": "string"
+    },
+    {
+      "name": "airline_active",
+      "type": "string"
+    },
+    {
+      "name": "source_airport",
+      "type": "string"
+    },
+    {
+      "name": "source_airport_id",
+      "type": "number"
+    },
+    {
+      "name": "source_name",
+      "type": "string"
+    },
+    {
+      "name": "source_city",
+      "type": "string"
+    },
+    {
+      "name": "source_country",
+      "type": "string"
+    },
+    {
+      "name": "source_icao",
+      "type": "string"
+    },
+    {
+      "name": "source_lat",
+      "type": "number"
+    },
+    {
+      "name": "source_lon",
+      "type": "number"
+    },
+    {
+      "name": "source_altitude_ft",
+      "type": "number"
+    },
+    {
+      "name": "source_timezone",
+      "type": "number"
+    },
+    {
+      "name": "destination_airport",
+      "type": "string"
+    },
+    {
+      "name": "destination_airport_id",
+      "type": "number"
+    },
+    {
+      "name": "destination_name",
+      "type": "string"
+    },
+    {
+      "name": "destination_city",
+      "type": "string"
+    },
+    {
+      "name": "destination_country",
+      "type": "string"
+    },
+    {
+      "name": "destination_icao",
+      "type": "string"
+    },
+    {
+      "name": "destination_lat",
+      "type": "number"
+    },
+    {
+      "name": "destination_lon",
+      "type": "number"
+    },
+    {
+      "name": "destination_altitude_ft",
+      "type": "number"
+    },
+    {
+      "name": "destination_timezone",
+      "type": "number"
+    },
+    {
+      "name": "codeshare",
+      "type": "string"
+    },
+    {
+      "name": "stops",
+      "type": "number"
+    },
+    {
+      "name": "equipment",
+      "type": "string"
+    },
+    {
+      "name": "equipment_count",
+      "type": "number"
+    },
+    {
+      "name": "primary_equipment",
+      "type": "string"
+    },
+    {
+      "name": "distance_km",
+      "type": "number"
+    },
+    {
+      "name": "distance_band",
+      "type": "string"
+    },
+    {
+      "name": "is_domestic",
+      "type": "boolean"
+    },
+    {
+      "name": "is_international",
+      "type": "boolean"
+    },
+    {
+      "name": "is_codeshare",
+      "type": "boolean"
+    },
+    {
+      "name": "has_stops",
+      "type": "boolean"
+    },
+    {
+      "name": "altitude_gap_ft",
+      "type": "number"
+    },
+    {
+      "name": "lat_gap",
+      "type": "number"
+    },
+    {
+      "name": "lon_gap",
+      "type": "number"
+    },
+    {
+      "name": "crosses_equator",
+      "type": "boolean"
+    },
+    {
+      "name": "eastbound",
+      "type": "boolean"
+    }
+  ],
+  "null_tokens": [
+    "",
+    "\\N"
+  ],
+  "scope": "Historical route records; no timestamps, actual flight counts, capacity or surveillance observations"
+}
