@@ -1,19 +1,45 @@
 # Chapter 7 — Community structure in aviation networks
 
-Instructional draft; Chapters 1–6 prerequisites. Empirical basis: pinned OpenFlights regional17 and worldwide datasets in ../data/. All computations and tests deferred to Codex.
+Instructional draft; Chapters 1–6 prerequisites. Empirical basis: pinned OpenFlights regional17 and worldwide datasets in [the data register](../data/README.md). All computations and tests deferred to Codex.
 
 ## 7.1 Learning objectives
 Distinguish connected components from communities; derive clustering and modularity; interpret geographic and institutional grouping; compare partitions under appropriate null models.
 
 ## 7.2 Local cohesion
-For a simple undirected graph, let t_i count triangles containing vertex i. For k_i>=2 the local clustering coefficient is C_i=2t_i/[k_i(k_i-1)], with zero for smaller degree by declared convention. The denominator counts unordered neighbor pairs, each triangle closes one pair. Mean local clustering and global transitivity are distinct: transitivity is 3 times total triangles divided by the number of centered connected triples. Symmetrize directed route edges by union only when explicitly studying undirected connectivity. Preserve the original digraph separately.
+Chapter 6 introduced null models for network structure. Communities ask whether connections concentrate within groups relative to a reference; connected components are defined by reachability alone.
+
+**Definition 7.1 (Local clustering).** For a simple undirected graph, let $t_i$ count triangles containing vertex $i$. For $k_i\ge2$,
+
+$
+C_i=\frac{2t_i}{k_i(k_i-1)}.
+$
+
+Assign zero for smaller degree by declared convention. The denominator counts unordered neighbor pairs, each triangle closes one pair. Mean local clustering and global transitivity are distinct: transitivity is 3 times total triangles divided by the number of centered connected triples. Symmetrize directed route edges by union only when explicitly studying undirected connectivity. Preserve the original digraph separately.
 
 The historical core7 airport graph is complete, so its undirected clustering is one at every vertex. This is a hand-verifiable consequence of the previously recorded complete topology, not a new test. Such a deliberately selected hub sample cannot establish worldwide small-world structure.
 
 ## 7.3 Communities and modularity
-For a simple undirected graph with m>0 edges and community labels g_i, define Q=(1/(2m)) sum_ij [A_ij-k_i k_j/(2m)] I(g_i=g_j). The reference term is the expected adjacency under a degree-based stub pairing model (allowing loops and multiplicity in the reference). Writing l_c for within-community edges and d_c for summed degree, Q=sum_c [l_c/m-(d_c/(2m))^2]. Derive by summing each term within blocks; internal adjacency contributes 2l_c. A single block gives Q=0. Positive Q indicates greater within-block connectivity than this reference, not necessarily geographic or causal explanation.
+**Definition 7.2 (Undirected modularity).** For a simple undirected graph with $m>0$ edges and community labels $g_i$,
 
-For directed graphs use Q=(1/m) sum_ij [A_ij-k_i^out k_j^in/m] I(g_i=g_j); the row-source convention is retained. For nonnegative weights replace degrees with strengths and m with total weight, with the correct directed/undirected normalization.
+$
+Q=\frac{1}{2m}\sum_{i,j}\left(A_{ij}-\frac{k_i k_j}{2m}\right)\mathbf 1\{g_i=g_j\}.
+$
+
+The degree-product term is the conventional modularity null reference, not the exact expectation of every finite uniform simple graph with those degrees.
+
+**Proposition 7.1 (Community-sum form).** Writing $l_c$ for the number of within-community edges and $d_c$ for summed degree,
+
+$
+Q=\sum_c\left[\frac{l_c}{m}-\left(\frac{d_c}{2m}\right)^2\right].
+$ Derive by summing each term within blocks; internal adjacency contributes 2l_c. A single block gives Q=0. Positive Q indicates greater within-block connectivity than this reference, not necessarily geographic or causal explanation.
+
+**Definition 7.3 (Directed modularity).** For a loopless directed graph with $m>0$ arcs,
+
+$
+Q=\frac1m\sum_{i,j}\left(A_{ij}-\frac{k_{\mathrm{out}}(i)k_{\mathrm{in}}(j)}m\right)\mathbf 1\{g_i=g_j\}.
+$
+
+The row-source convention is retained. For nonnegative weights replace degrees with strengths and m with total weight, with the correct directed/undirected normalization.
 
 ## 7.4 Worked real-airport scenario
 Consider a deliberately restricted, hypothetical undirected service graph on BOS, ACK, MVY, HYA, HNL, OGG, LIH, KOA. In each four-airport region use a triangle plus a pendant link: BOS-ACK, ACK-MVY, MVY-BOS, ACK-HYA; HNL-OGG, OGG-LIH, LIH-HNL, HNL-KOA. Add a single hypothetical BOS-HNL link. These are model edges, not an assertion of historical or current nonstop service. Each region has four internal edges, degree sum 9, and m=9. The two-region partition has Q=2[4/9-(9/18)^2]=7/18. This illustrates the modularity calculation only. For the empirical exercise replace this graph with actual regional17 rows, including the mainland airports; do not transplant the hypothetical partition score.
@@ -21,14 +47,36 @@ Consider a deliberately restricted, hypothetical undirected service graph on BOS
 ## 7.5 Empirical aviation interpretation
 Guimera et al. (2005), pp. 7794–7795, report that community structure is not reducible to geography and that high degree does not necessarily imply high betweenness. Their vertices are cities, not individual airports. Our regional17 includes a New England group, mainland hubs and Hawaiian airports; these are geographic labels for comparison, not detected communities. The worldwide source is a separate historical dataset.
 
-For each vertex, define participation P_i=1-sum_c(k_ic/k_i)^2 for k_i>0, where k_ic counts incident connections to community c. P_i=0 when all connections remain in one community. Direction and weighting must be stated. For within-module degree z_i=(k_i,g_i-mean_c)/sd_c, declare zero-variance handling. A role score is not operational authority or passenger flow.
+**Definition 7.4 (Participation and within-module degree).** For an undirected vertex with $k_i>0$, let $k_{ic}$ count its connections to community $c$. Define
+
+$
+P_i=1-\sum_c\left(\frac{k_{ic}}{k_i}\right)^2.
+$
+
+$P_i=0$ when all connections lead to one community, whether or not it is the vertex's own community. For an isolated vertex the formula is undefined. Direction and weighting must be stated for extensions. The within-module degree score is $z_i=(k_{i,g_i}-\mu_{g_i})/\sigma_{g_i}$, where the mean and standard deviation describe within-module degrees in the vertex's own community. Declare the standard-deviation convention and report zero variance separately. A role score is not operational authority or passenger flow.
 
 ## 7.6 Algorithms and limitations
 Explain greedy modularity optimization as repeated selection of a move or merge that increases Q. Louvain alternates local improvement and aggregation; heuristic results depend on ordering and resolution. Compare multiple seeds and a degree-preserving null; report modularity, partition agreement and sensitivity to resolution. High modularity is not proof of a unique or objectively correct partition. The resolution limit and disconnected community issues motivate alternative methods; exact primary-source locators pending.
 
 ## 7.7 Laboratory and exercises
 Codex: derive union graph from regional17, compare geographic labels with algorithmic partitions, reproduce hand example, compare directed and undirected modularity with independent implementations, document seeds and null models. Extend to worldwide graph only after provenance checks.
-Exercises: prove single-block Q=0; compute clustering of a triangle and a pendant vertex (1 and 0); explain why a connected graph may contain multiple communities; explain why high participation differs from degree; explain why geographic groups are not empirical algorithm outputs. Answers follow from sections 7.2–7.6.
+### Exercises
+1. **Foundation.** Prove single-block Q=0.
+2. **Calculation.** For the first regional triangle plus pendant in section 7.4 before adding the interregion edge, compute clustering at BOS, ACK and HYA.
+3. **Interpretation.** Explain why a connected graph may contain multiple communities.
+4. **Calculation.** In the full fixture, compute participation for BOS and ACK using the two regional labels.
+5. **Extension.** Explain why geographic groups are not empirical algorithm outputs.
+
+### Solutions
+1. The community sum has one term, 1-1=0.
+2. BOS: 1; ACK: 1/3; HYA: 0 under the declared convention.
+3. Reachability requires a path, not dense internal connections relative to a null model.
+4. BOS has two internal neighbors and one external neighbor, giving 4/9. ACK has three internal neighbors, giving zero.
+5. Geographic labels are assigned externally; detection requires an explicit algorithm, objective and comparison.
+
+## Chapter synthesis
+
+Community structure compares observed connectivity with a declared reference. Geographic labels can inform that comparison, but do not determine its result. Chapter 8 introduces spatial distance and event time as additional attributes that constrain network interpretation.
 
 ## Review gate
 Draft only. No tests or community detection executed. Empirical partition values and historical source locators pending.
