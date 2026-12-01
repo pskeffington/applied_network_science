@@ -64,3 +64,6 @@ Answers: 1 see section 2.2. 2 components {A,B} and {C,D}, one arc from first to 
 
 ## Review status
 The mathematical proofs are original instructional derivations; independent review, exact primary-source proof locators, typesetting, full model empirical validation and instructor acceptance remain pending. The local implementation passed exhaustive small-graph and seeded tests; neither actual aviation deployment nor performance gain is claimed. Exercises use synthetic relations and abstract vertex aliases; the airport scenario key supplies real-world context.
+
+## Primary empirical aviation example
+See [dataset provenance and filters](../data/README.md). Use regional17-raw.csv, deduplicate directed airport pairs, and verify all 272 ordered distinct pairs are reachable. The 17 airports constitute one SCC in this induced graph. Contrast with the hypothetical reduction counterexamples; no timing inference is possible.
