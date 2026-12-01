@@ -15,28 +15,32 @@ Chapter 3 distinguished adjacency counts from additive weights. Centrality adds 
 
 **Definition 4.1 (Normalized degree).** For a simple undirected graph on $n\ge2$ vertices,
 
-$
+$$
 C_D(v)=\frac{k_v}{n-1}.
-$
+$$
 
-For a directed graph, normalize in-degree and out-degree separately. Strength retains the physical units of the weights (Chapter 3). **Definition 4.2 (Distance-based centrality).** For a connected undirected graph, closeness and normalized harmonic centrality are
+For a directed graph, normalize in-degree and out-degree separately. Strength retains the physical units of the weights (Chapter 3).
 
-$
+**Definition 4.2 (Distance-based centrality).** For a connected undirected graph, closeness and normalized harmonic centrality are
+
+$$
 C_C(v)=\frac{n-1}{\sum_{u\ne v}d(v,u)},\qquad
 C_H(v)=\frac{1}{n-1}\sum_{u\ne v}\frac{1}{d(v,u)}.
-$
+$$
 
 Here $d$ denotes shortest-path length in hops. Harmonic centrality extends to disconnected graphs by assigning reciprocal infinity zero; ordinary closeness above requires finite distances to every other vertex. State whether directed distances are incoming or outgoing. A time-weighted distance requires nonnegative travel costs and does not by itself account for schedule compatibility.
 
 ## 4.3 Betweenness
-Let sigma_st be the number of shortest paths between distinct vertices s,t, and sigma_st(v) count those with v as an internal vertex. **Definition 4.3 (Betweenness).** Unnormalized undirected betweenness is
+Let $\sigma_{st}$ be the number of shortest paths between distinct vertices $s,t$, and let $\sigma_{st}(v)$ count those with $v$ as an internal vertex.
 
-$
+**Definition 4.3 (Betweenness).** Unnormalized undirected betweenness is
+
+$$
 b(v)=\sum_{\substack{\{s,t\}\subseteq V\setminus\{v\}\\s\ne t,\ \sigma_{st}>0}}
 \frac{\sigma_{st}(v)}{\sigma_{st}}.
-$
+$$
 
-Each unordered reachable pair is counted once. Divide by (n-1)(n-2)/2 for n>=3 to normalize. Directed graphs use ordered pairs and denominator (n-1)(n-2). Disconnected pairs contribute zero. This is a structural measure, not an estimate of actual traffic unless a separate routing model supports it.
+Each unordered reachable pair is counted once. Divide by $(n-1)(n-2)/2$ for $n\ge 3$ to normalize. Directed graphs use ordered pairs and denominator $(n-1)(n-2)$. Disconnected pairs contribute zero. This is a structural measure, not an estimate of actual traffic unless a separate routing model supports it.
 
 ### Worked example 4.1 — Two regional clusters
 Take triangles ABC and EFG, joined by edges C-D and D-E. All seven vertices represent real airports in the restricted hypothetical service sample. All edges have unit hop cost.
@@ -51,28 +55,36 @@ Take triangles ABC and EFG, joined by edges C-D and D-E. All seven vertices repr
 | LAX (F) | 2 | 2/5 | 0 |
 | SEA (G) | 2 | 2/5 | 0 |
 
-For D, distances to C,E are 1 and to A,B,F,G are 2; their sum is 10. Every pair with one endpoint in ABC and one in EFG passes through D. There are 3*3=9 unordered pairs. Thus normalized betweenness is 9/15=0.6. C and E each have higher degree but lower betweenness (8/15). The fixture isolates the difference between direct connectivity and brokerage.
+For $D$, distances to $C,E$ are $1$ and to $A,B,F,G$ are $2$; their sum is $10$. Every pair with one endpoint in $ABC$ and one in $EFG$ passes through $D$. There are $3\times3=9$ unordered pairs. Thus normalized betweenness is $9/15=0.6$. Airports $C$ and $E$ each have higher degree but lower normalized betweenness ($8/15$). The fixture isolates the difference between direct connectivity and brokerage.
 
 Guimera, Mossa, Turtschi and Amaral (2005), pp. 7794–7796, analyzed a historical city-level network of nonstop passenger connections. They found that the highest-degree cities were not necessarily those with highest betweenness, and related this discrepancy to community structure. Their source window was November 1–7, 2000, with 3,883 distinct cities; these are not current airport statistics. DOI: 10.1073/pnas.0407994102.
 
 ## 4.4 Spectral centrality
 **Definition 4.4 (Eigenvector centrality).** For symmetric nonnegative adjacency,
 
-$
+$$
 \mathbf A\mathbf x=\lambda_{\max}\mathbf x.
-$ For a connected graph with at least one edge, Perron–Frobenius theory permits a positive principal eigenvector, unique up to scale. Normalize by an explicitly declared norm. Disconnected graphs may produce zero entries or nonunique principal eigenvectors. For directed adjacency with source rows, incoming eigenvector centrality instead uses A^T x.
+$$
 
-PageRank uses a row-stochastic transition matrix P, replacing dangling rows by a probability distribution q^T. With 0<alpha<1 and strictly positive q summing to one, the stationary column vector satisfies
+For a connected graph with at least one edge, Perron–Frobenius theory permits a positive principal eigenvector, unique up to scale. Normalize by an explicitly declared norm. Disconnected graphs may produce zero entries or nonunique principal eigenvectors. For directed adjacency with source rows, incoming eigenvector centrality instead uses $\mathbf A^{\mathsf T}\mathbf x$.
 
-$
+PageRank uses a row-stochastic transition matrix $\mathbf P$, replacing dangling rows by a probability distribution $\mathbf q^{\mathsf T}$. With $0<\alpha<1$ and strictly positive $\mathbf q$ summing to one, the stationary column vector satisfies
+
+$$
 \boldsymbol\pi=\alpha\mathbf P^{\mathsf T}\boldsymbol\pi+(1-\alpha)\mathbf q.
-$ The teleportation term makes the transition positive and ensures a unique stationary distribution. Summing the fixed-point equation is consistent with sum_i pi_i=1. PageRank is a modeled random walk, not observed passenger behavior. Choosing weights from seat counts defines a different transition process than choosing unit edges.
+$$
+
+The teleportation term makes the transition positive and ensures a unique stationary distribution. Summing the fixed-point equation is consistent with $\sum_i\pi_i=1$. PageRank is a modeled random walk, not observed passenger behavior. Choosing weights from seat counts defines a different transition process than choosing unit edges.
 
 ## 4.5 Costs, strengths and observation graphs
 A large seat weight denotes high capacity, not necessarily high distance. Do not supply capacities directly to a minimum-cost path algorithm unless they are actually defined as costs. A transformation such as reciprocal positive capacity is a modeling choice requiring justification. On an aircraft–receiver incidence graph, receiver degree counts distinct observed sources; centrality depends on sampling, coverage and reception conditions. Projection (Chapter 3) introduces co-observation edges rather than communication links. Historical aviation evidence supports transportation centrality, not claims of deployed centrality algorithms in avionics.
 
 ## 4.6 Computational laboratory
-Use Python standard library to calculate shortest path distances and multiplicities by BFS. For each source, the BFS recurrence accumulates counts only from predecessors one hop closer. A shortest path through v decomposes into two shortest subpaths, so its count is sigma_sv*sigma_vt when d_st=d_sv+d_vt.
+Use Python standard library to calculate shortest path distances and multiplicities by BFS. For each source, the BFS recurrence accumulates counts only from predecessors one hop closer. A shortest path through $v$ decomposes into two shortest subpaths. Its count is $\sigma_{sv}\sigma_{vt}$ when
+
+$$
+d_{st}=d_{sv}+d_{vt}.
+$$
 ```python
 from collections import deque
 from fractions import Fraction
@@ -106,23 +118,27 @@ assert [Fraction(6,sum(D[v].values())) for v in V]==[
     Fraction(2,5),Fraction(2,5),Fraction(6,11),Fraction(3,5),
     Fraction(6,11),Fraction(2,5),Fraction(2,5)]
 ```
-All-source BFS takes O(n(n+m)) graph operations and stores O(n^2) distances and path counts. The triple loop takes O(n^3) operations, excluding arbitrary-precision arithmetic costs. This is a small-graph teaching oracle, not the efficient Brandes algorithm, which should be introduced with a primary-source locator and tested against this oracle in a later laboratory.
+All-source BFS takes $O(n(n+m))$ graph operations and stores $O(n^2)$ distances and path counts. The triple loop takes $O(n^3)$ operations, excluding arbitrary-precision arithmetic costs. This is a small-graph teaching oracle, not the efficient Brandes algorithm, which should be introduced with a primary-source locator and tested against this oracle in a later laboratory.
 
 ## 4.7 Exercises
 1. **Calculation.** Normalize C and D betweenness.
 2. **Interpretation.** Compute D normalized degree and explain why it differs from betweenness.
 3. **Foundation.** Determine harmonic centrality for an isolated vertex.
-4. **Application.** Construct two equal-hop routes between s and t, one via v and one via w, with no other shortest paths. Determine the contribution from this pair.
+4. **Application.** Construct two equal-hop routes between $s$ and $t$, one via $v$ and one via $w$, with no other shortest paths. Determine the contribution from this pair.
 5. **Interpretation.** Explain why a historical city-level graph cannot be directly compared to a modern airport-level graph.
-6. **Proof.** In a connected undirected tree, deleting v produces components of sizes n_1,...,n_k. Derive its raw betweenness.
+6. **Proof.** In a connected undirected tree, deleting $v$ produces components of sizes $n_1,\ldots,n_k$. Derive its raw betweenness.
 
 ### Solutions
-1. 8/15 and 9/15.
-2. 2/6=1/3. Local adjacency and intermediary position quantify different properties.
+1. $8/15$ and $9/15$.
+2. $2/6=1/3$. Local adjacency and intermediary position quantify different properties.
 3. Zero; ordinary connected-graph closeness is undefined under its stated domain.
-4. Each intermediary receives 1/2 from the pair.
+4. Each intermediary receives $1/2$ from the pair.
 5. Node aggregation, sample dates, route definitions and weights differ.
-6. The unique path passes through v exactly when endpoints lie in distinct components. Thus raw betweenness equals the sum of n_i n_j over i<j.
+6. The unique path passes through $v$ exactly when endpoints lie in distinct components. Thus raw betweenness equals
+
+   $$
+   b(v)=\sum_{i<j}n_i n_j.
+   $$
 
 ## Chapter synthesis
 

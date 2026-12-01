@@ -86,7 +86,25 @@ For sector counts $c_s$, display perimeter fractions $c_s/\sum_t c_t$ independen
 
 ### 2.8.1 A geometric drawing is not an adjacency relation
 
-Let x_v be a fixed display center and p_{uv} the designated attachment point relative to v. For a regular polygon midpoint or circular boundary port, p_{uv} points in the outward normal direction. If a is the vector from the port toward the preceding point on the drawn incoming segment, a dot p_{uv} < 0 means the segment approaches from the interior side of its supporting line. For a convex glyph and a nonzero straight approach, this is incompatible with exterior-only attachment. A nonnegative dot product addresses this local condition but does not ensure avoidance of other vertices.
+Let $\mathbf x_v$ be the fixed display center of vertex $v$, and let $\mathbf p_{uv}$ be the displacement from that center to the designated attachment point for an incoming edge from $u$. The absolute port position is
+
+$$
+\mathbf q_{uv}=\mathbf x_v+\mathbf p_{uv}.
+$$
+
+At a regular polygon side midpoint or a circular boundary port, the nonzero displacement $\mathbf p_{uv}$ points in the outward normal direction. Let $\mathbf a$ denote the vector from the port toward the preceding point on the drawn incoming segment. The condition
+
+$$
+\mathbf a\cdot\mathbf p_{uv}<0
+$$
+
+means that the segment approaches from the interior side of the supporting line. At the specified port types on a convex glyph, this is incompatible with an exterior-only straight approach. The corresponding local exterior-approach condition is
+
+$$
+\mathbf a\cdot\mathbf p_{uv}\ge 0.
+$$
+
+This nonnegative dot product addresses the local attachment geometry but does not ensure avoidance of other vertices.
 
 A cyclic assignment of source bearings to ports can minimize the sum of squared displacements from radial attachment points at fixed orientation. It need not satisfy the exterior-approach constraints. A graph drawing optimizer must preserve every edge while treating port assignment, crossings, obstacle clearance, bends and length as separate objectives or constraints. The visualization is a representation of the defined graph, not proof of physical signal direction, delivery, or processing.
 
