@@ -1,0 +1,35 @@
+# Repository instructions for automated readers and coding agents
+
+Read [llms.txt](llms.txt) and [machine/README.md](machine/README.md) before broad scans. This is a ten-chapter teaching book and associated computational research, not a deployed aviation service.
+
+## Source priority
+
+1. Canonical textbook: book/chapters/*.md in numeric order; book/outline.md describes the reading sequence.
+2. Curriculum: book/teaching/README.md and its two schedules.
+3. Model and data contracts: book/model-alignment.tsv, book/aviation-example-standard.md, book/flight-model-conventions.md, book/data/README.md.
+4. Methods: laboratories/flight_routes and laboratories/communication_graphs. Read evidence records before claiming test results.
+5. Citation provenance: research/sector-sources.tsv, research/mathematical-crosswalk.tsv and research/historical-mathematics.tsv.
+6. Production and planning: book/production/R03-HANDOFF.md and ROADMAP.md.
+
+Use machine/chapter-map.json for chapter-to-code links and machine/repository-map.json for the recorded file inventory. Read large SVG and raster assets only when necessary for the task.
+
+## Editing rules
+
+- Preserve canonical paths, chapter numbering, citation IDs and historical evidence. Do not rename or move files merely for indexing.
+- Keep transportation, observation, communication, navigation and processing edges distinct. Historical route records are not current schedules, departures, passenger volume or seat capacity.
+- Distinguish synthetic fixtures, proposed models, source descriptions and observed data. No operational flight guidance or private communications interception.
+- Never mark a planned or historical test as a new pass. Record exact commands, input revision and outputs. Preserve the rejected enriched-data audit; do not invent FAA fuel data.
+- Cover proof 11 is selected for the landing page and PDF builder. Later proofs are retained development alternatives.
+- The Chapter 11 research crosswalk is not an eleventh canonical chapter.
+- Refresh machine indexes when paths or mappings change. Run the index validator and relevant scoped tests before asserting acceptance.
+
+## Reproduction
+
+From repository root:
+
+```sh
+python machine/validate_index.py
+python book/production/build.py --check --all
+```
+
+See laboratories/README.md for laboratory commands and evidence. Full PDF compilation is a separate acceptance gate.

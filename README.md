@@ -65,6 +65,10 @@ Both formats cover all ten chapters, with shared [learning outcomes, assessment 
 | References | [Literature registers](research/README.md) maintained; focused Chapter 9 source audit completed, broader verification open. |
 | Publication | [Static chapter check passed; full PDF build failed](book/production/R03-HANDOFF.md) on November 30, 2026. Landing artwork uses selected proof 11; proof 16 remains an editable development asset. |
 
+## Machine-readable navigation
+
+[Reader entrypoint](llms.txt) · [Machine indexes](machine/README.md) · [Agent instructions](AGENTS.md)
+
 ## Build and project development
 
 [Production instructions](book/production/README.md) · [Development roadmap](ROADMAP.md) · [Cover artwork](artwork/README.md) · [License](LICENSE)

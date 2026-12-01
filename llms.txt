@@ -1,0 +1,30 @@
+# Applied Network Science
+
+> Development edition of a formal ten-chapter teaching book on aviation networks, aeronautical communications and network mathematics.
+
+## Start here
+- [Machine reader guide](machine/README.md): reading rules and index validation.
+- [Repository map](machine/repository-map.json): baseline file paths, roles, sizes and blob identities.
+- [Chapter map](machine/chapter-map.json): ordered chapters, sections, laboratories, teaching weeks and literal reference IDs.
+- [Book outline](book/outline.md): instructional sequence.
+- [Teaching plans](book/teaching/README.md): shared outcomes and assessment.
+- [Agent instructions](AGENTS.md): editing and evidence rules.
+
+## Methods and data
+- [Model alignment](book/model-alignment.tsv): sector and edge semantics.
+- [Data guide](book/data/README.md): historical OpenFlights, rejected enriched export and FAA/BTS distinction.
+- [Flight-route laboratories](laboratories/flight_routes/README.md): chapter code and commands.
+- [Flight-route evidence](laboratories/flight_routes/BOOK-R06.md): recorded regression and limitations.
+- [Communication graphs](laboratories/communication_graphs/README.md): reduction and rendering experiments.
+
+## References and production
+- [Research index](research/README.md): registers and case studies.
+- [Sector sources](research/sector-sources.tsv): bibliography and source status.
+- [Mathematical crosswalk](research/mathematical-crosswalk.tsv): equation and method locators.
+- [Historical mathematics](research/historical-mathematics.tsv): lineage.
+- [Production acceptance](book/production/R03-HANDOFF.md): static check and failed PDF build record.
+- [Roadmap](ROADMAP.md): planned work and gates.
+
+## Optional
+- [Artwork guide](artwork/README.md): selected proof 11 and historical alternatives. Retrieve large SVG and raster files only for visual tasks.
+- [RSNR research program](research/RSNR-research-program.md): research scope and acceptance gates.
