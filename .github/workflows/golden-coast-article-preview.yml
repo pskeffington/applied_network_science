@@ -32,6 +32,9 @@ jobs:
           visible = ' '.join(root.xpath('//*[local-name()="text"]/text()'))
           assert 'Golden Coast Flights' in visible
           assert 'beale' not in visible.lower()
+          assert 'CITY REFERENCE POINTS / ILLUSTRATIVE LINKS' not in visible
+          assert 'Aviation Networks, Aeronautical Communications,' in visible
+          assert 'Paul Skeffington' in visible
           assert Image.open(d/'composite.png').size == (1920,1080)
           m = json.loads((d/'manifest.json').read_text())
           assert m['recomposition_pass'] and len(m['layers']) == 12

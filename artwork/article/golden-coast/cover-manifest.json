@@ -22,6 +22,26 @@
   "original_master_changed": false,
   "alt_text": "Applied Network Science textbook announcement with the original aircraft and mountain landscape, an outline of California showing geographic city reference points and illustrative network connections, and a Golden Coast Flights marker. No operational routes are depicted.",
   "rights_review": "PENDING_AUTHOR_REVIEW; reused artwork is recorded in the original master as AI-generated landscape and aircraft; no new generated imagery",
-  "visual_qa": "PENDING",
-  "publication_status": "NOT_AUTHORIZED"
+  "visual_qa": "LOCAL_PREVIEW_AND_LAYER_REVIEW_INSPECTED; PENDING_AUTHOR_REVIEW",
+  "publication_status": "NOT_AUTHORIZED",
+  "editorial_revision": 2,
+  "editorial_change": "Remove visible CITY REFERENCE POINTS / ILLUSTRATIVE LINKS footer only; retain explanatory context in metadata and caption. All other text and graphics unchanged.",
+  "source_svg_git_blob": "ce85e0f78383656d0ab41fa614b4466c0be6751a",
+  "local_render_qa": {
+    "dimensions_px": [
+      1920,
+      1080
+    ],
+    "layers": 12,
+    "changed_layer": "supporting-copy",
+    "changed_pixel_bbox": [
+      1142,
+      894,
+      1578,
+      909
+    ],
+    "recomposition_mean_channel_error": 0.34814525462962964,
+    "recomposition_pass": true,
+    "png_sha256": "d9f861d96bda066c6bb4c20c691d0ff0d6ef93dbfd7ec6f91f8d6e0316509b2a"
+  }
 }

@@ -17,3 +17,7 @@ python artwork/article/golden-coast/render_layers.py artwork/article/golden-coas
 ~~~
 
 Inspect composite.png and layer-review.png. Verify title/callout text, crop, contrast and geographic layout. Source and layer images should remain individually editable. Use composite.png as the export candidate only after visual and rights review. The existing social_media LinkedIn article-cover SOP applies. No final approval or publication is implied by successful rendering.
+
+## Editorial revision 2
+
+Author requested removal of the visible city-reference/illustrative-links footer only. Title, subtitle, author, map labels, gold marker and all nontext geometry are unchanged. The explanatory context remains in the metadata/alt text; accompanying article caption should identify the links as illustrative rather than actual flights. Local 1920 × 1080 render and all 12 independent layer exports passed recomposition (mean channel error 0.3481); pixel differences are confined to the former footer. Local preview inspected; author/rights approval remains pending.
