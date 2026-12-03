@@ -1,6 +1,6 @@
 # Teaching plans
 
-[Project home](../../README.md) · [Book contents](../outline.md) · [Book resources](../README.md) · [Laboratories](../../laboratories/README.md)
+[Project home](../../README.md) · [Book contents](../outline.md) · [Book resources](../README.md) · [Laboratories](../../laboratories/README.md) · [Instructor resources](instructor-resources.md)
 
 Two proposed formats teach the same ten-chapter development edition of *Applied Network Science: Aviation Networks, Aeronautical Communications, and Network Mathematics*. Neither schedule assumes that the book has passed independent review or publication acceptance.
 
