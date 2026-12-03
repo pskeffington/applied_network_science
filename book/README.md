@@ -7,6 +7,7 @@ The canonical text is the ten Markdown chapters in [chapters/](chapters/). The [
 | Resource | Purpose |
 | :--- | :--- |
 | [Reader outline](outline.md) | Ordered chapters and practice map |
+| [Instructor resources](teaching/instructor-resources.md) | Instructor-facing syllabus, lecture sequence, optional topics, advanced paths, and assessment guidance |
 | [Teaching plans](teaching/README.md) | Five-week and ten-week course schedules, outcomes and assessment |
 | [Teaching datasets](data/README.md) | Source records, interpretation and reproducibility |
 | [Aviation example standard](aviation-example-standard.md) | Evidence and example requirements |
