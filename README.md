@@ -10,7 +10,7 @@ Paul Skeffington · With assistance from OpenAI
 
 *Development edition · Ten-chapter teaching book*
 
-[Read the book](book/outline.md) · [Teaching plans](book/teaching/README.md) · [Laboratories](laboratories/README.md) · [Data](book/data/README.md) · [References](research/README.md) · [Roadmap](ROADMAP.md)
+[Read the book](book/outline.md) · [Instructor resources](book/teaching/instructor-resources.md) · [Teaching plans](book/teaching/README.md) · [Laboratories](laboratories/README.md) · [Data](book/data/README.md) · [References](research/README.md) · [Roadmap](ROADMAP.md)
 
 </div>
 
