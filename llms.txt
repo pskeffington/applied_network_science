@@ -7,6 +7,7 @@
 - [Repository map](machine/repository-map.json): baseline file paths, roles, sizes and blob identities.
 - [Chapter map](machine/chapter-map.json): ordered chapters, sections, laboratories, teaching weeks and literal reference IDs.
 - [Book outline](book/outline.md): instructional sequence.
+- [Instructor resources](book/teaching/instructor-resources.md): syllabus, outcomes, lecture plan, optional topics, projects, and assessment.
 - [Teaching plans](book/teaching/README.md): shared outcomes and assessment.
 - [Agent instructions](AGENTS.md): editing and evidence rules.
 
