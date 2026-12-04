@@ -4,7 +4,7 @@
 
 [Chapter-by-chapter publication review](publication-review.md) · [Mathematical validation record](../mathematical-validation.md)
 
-Canonical text remains in ../chapters/. Generated TeX and PDF are build outputs, not separately maintained chapter manuscripts.
+Canonical text remains in ../chapters/. Generated TeX and PDF are build outputs, not separately maintained chapter manuscripts. The builder appends [the reader bibliography](../references.md) once after the selected chapters. It currently covers Chapter 1; expand it as subsequent chapter references are verified.
 
 ## Build
 Install Python 3, Pandoc 3.x, and a TeX Live distribution with XeLaTeX, latexmk, the standard recommended/extra packages, and Inkscape (SVG conversion). From repository root:
@@ -16,9 +16,9 @@ python book/production/build.py --check --all
 python book/production/build.py --all
 ```
 
-The default commands are a three-chapter smoke check and PDF build. Add `--all` to include all ten chapters. `--check --all` checks one chapter heading per file, local Markdown link targets (including links with section fragments), and the cover path; it does not compile the PDF or validate that a section fragment exists. Output: `book/production/build/applied-network-science.pdf`. The build directory is ignored. The authoring contract and notation register apply to subsequent chapters.
+The default commands are a three-chapter smoke check and PDF build. Add `--all` to include all ten chapters. `--check --all` checks one chapter heading per file, the bibliography heading, local Markdown link targets (including links with section fragments), and the cover path; it does not compile the PDF or validate that a section fragment exists. Output: `book/production/build/applied-network-science.pdf`. The build directory is ignored. The authoring contract and notation register apply to subsequent chapters.
 
-The existing numbered Markdown statements are preserved as authored. Native theorem environments are provided for future controlled migration; do not automatically renumber or duplicate existing labels. The cover proof is a development asset, not print-approved artwork. Source citations remain as authored until the bibliography crosswalk is reviewed. A build is successful only when the recorded command exits zero; see the [acceptance handoff](R03-HANDOFF.md) for the current static-check and PDF-build records.
+The existing numbered Markdown statements are preserved as authored. Native theorem environments are provided for future controlled migration; do not automatically renumber or duplicate existing labels. The cover proof is a development asset, not print-approved artwork. The reviewed Chapter 1 citations resolve to the reader bibliography. Other chapter citations remain as authored until their individual crosswalks are reviewed. A build is successful only when the recorded command exits zero; see the [acceptance handoff](R03-HANDOFF.md) for the current static-check and PDF-build records.
 
 ## Acceptance
 Record source commit, tool versions, exact command, exit status, PDF SHA-256, page count, unresolved references, overfull boxes and visual review of cover, equations, tables and figures. Computational laboratory tests remain a separate gate. See [R03 handoff](R03-HANDOFF.md).

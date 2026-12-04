@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "b269a9f7a86cb1c8ab07df82756c97e83ef547f8",
+  "baseline_commit": "5ed0fdb6f11ebd3acca2a4403df57beb2c4cce44",
   "scope": "Staged tree snapshot derived from baseline; generated indexes excluded from blob rows to avoid self-reference.",
   "entrypoints": [
     "machine/repository-map.json",
@@ -580,8 +580,8 @@
     [
       "book/chapters/01-graph-theory.md",
       "canonical_chapter",
-      12249,
-      "684c49e12251b5f8edd055d0c62808917c09a6d9"
+      12703,
+      "8439fb218456e5540b2cd45abba98e0b88cbbbd2"
     ],
     [
       "book/chapters/02-connectivity-and-reduction.md",
@@ -862,8 +862,8 @@
     [
       "book/outline.md",
       "navigation",
-      6957,
-      "b83e919369681f76811b546559829586119da537"
+      7058,
+      "21435336c67aca44a326d3611e0f97c6e988b20d"
     ],
     [
       "book/production/.gitignore",
@@ -892,14 +892,14 @@
     [
       "book/production/README.md",
       "navigation",
-      3064,
-      "458446ff177f4eefe27ee12cbde8dcf2b4913853"
+      3354,
+      "30d5d6bd206fb35f7f592ba870f9e86c034f8bee"
     ],
     [
       "book/production/build.py",
       "implementation_source",
-      3139,
-      "3b51f359d3ff528de58b9b45beaba5ca5427c728"
+      3392,
+      "1862ea68d67c0021b6ac2bff53701a8553859ece"
     ],
     [
       "book/production/metadata.yaml",
@@ -922,14 +922,14 @@
     [
       "book/production/proof-register.json",
       "review_record",
-      43526,
-      "8f71d98c49336e1fa7c23c26919e85cb9e2c489d"
+      43997,
+      "4fa4b8210a279ab60bffe28ceb9877cf6e84cd5d"
     ],
     [
       "book/production/publication-review.md",
       "review_record",
-      15422,
-      "16025e3c8efa5866e050bf671b9fe53ccea85790"
+      23572,
+      "dcc99301c120bb50e0b34d1b1fa8aed399628411"
     ],
     [
       "book/production/test_validate_release.py",
@@ -942,6 +942,12 @@
       "production_code",
       5289,
       "eb7fe919534f2f23c237748e27df14cb7be3c320"
+    ],
+    [
+      "book/references.md",
+      "production_document",
+      2297,
+      "8f9df25ccfdf3d1133603bb70c8271a84960a2a5"
     ],
     [
       "book/teaching/README.md",
@@ -1684,8 +1690,8 @@
     [
       "research/sector-sources.tsv",
       "structured_register",
-      39361,
-      "0c6dee2f44008b249c8a5878f31b2d18b35b2e2f"
+      41779,
+      "9963743e935ae061cac54c1be05d44c17ea04718"
     ],
     [
       "research/storm-network-case-study.md",

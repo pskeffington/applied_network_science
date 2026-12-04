@@ -17,9 +17,13 @@ def stage(all_chapters=False):
     if len(chapters) != expected:
         raise ValueError(f"Expected {expected} chapters, found {len(chapters)}")
     chunks = []
-    for path in chapters:
+    references = ROOT / "book/references.md"
+    for path in [*chapters, references]:
         source = path.read_text(encoding="utf-8")
-        if len(re.findall(r"^# Chapter ", source, re.M)) != 1:
+        if path == references:
+            if re.findall(r"^# .+$", source, re.M) != ["# References"]:
+                raise ValueError(f"Invalid bibliography heading: {path}")
+        elif len(re.findall(r"^# Chapter ", source, re.M)) != 1:
             raise ValueError(f"Invalid chapter heading: {path}")
         def resolve(match):
             target = match.group(2)
@@ -46,7 +50,7 @@ def main():
     args = parser.parse_args()
     source = stage(args.all)
     if args.check:
-        print("Chapter headings, relative Markdown links and cover path checked.")
+        print("Chapter headings, bibliography, relative Markdown links and cover path checked.")
         return
     for executable in ("pandoc", "xelatex", "inkscape"):
         if not shutil.which(executable):

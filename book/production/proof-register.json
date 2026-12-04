@@ -10,7 +10,7 @@
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.2 Adjacency and degree",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "dossier_entry": "Degree and strength conservation",
       "method": "Double counting and finite fixture",
       "assumptions": "finite simple graph; declared direction and weights",
@@ -40,7 +40,7 @@
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.3 Walks and matrix multiplication",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "dossier_entry": "Walk theorem",
       "method": "Induction on walk length",
       "assumptions": "finite simple directed graph; binary adjacency; nonnegative integer length; multiplicity matrix required for edge-distinct multigraph walks",
@@ -71,7 +71,7 @@
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.4 Weighted graphs",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "dossier_entry": "Degree and strength conservation",
       "method": "Weighted double counting",
       "assumptions": "consistent additive weights",
@@ -100,7 +100,7 @@
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.5 Bipartite observation graphs",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "dossier_entry": "Bipartite projections",
       "method": "Matrix multiplication and fixture",
       "assumptions": "binary observation incidence",
@@ -129,7 +129,7 @@
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.6 Incidence and Laplacian",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "dossier_entry": "Incidence Laplacian",
       "method": "Quadratic-form proof",
       "assumptions": "undirected simple graph; oriented incidence",
@@ -156,7 +156,7 @@
     {
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "candidate_test": "laboratories/flight_routes/test_chapter01.py",
       "source_status": "separate_gate",
       "empirical_status": "separate_gate",
@@ -185,7 +185,7 @@
     {
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "candidate_test": "laboratories/flight_routes/test_chapter01.py",
       "source_status": "separate_gate",
       "empirical_status": "separate_gate",
@@ -214,7 +214,7 @@
     {
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "candidate_test": "laboratories/flight_routes/test_chapter01.py",
       "source_status": "separate_gate",
       "empirical_status": "separate_gate",
@@ -243,7 +243,7 @@
     {
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "candidate_test": "laboratories/flight_routes/test_chapter01.py",
       "source_status": "separate_gate",
       "empirical_status": "separate_gate",
@@ -272,7 +272,7 @@
     {
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
-      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "chapter_blob": "8439fb218456e5540b2cd45abba98e0b88cbbbd2",
       "candidate_test": "laboratories/flight_routes/test_route_labs.py",
       "source_status": "full_upstream_source_pending",
       "empirical_status": "pinned_subset_recomputed; full_source_pending",
@@ -939,5 +939,5 @@
       "empirical_status": "separate_gate"
     }
   ],
-  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending."
+  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending. BOOK-R09.3 citation and editorial-only Chapter 1 revision: all inline and displayed mathematical expressions are identical after whitespace normalization; theorem hypotheses, examples, exercise values, and numbered section anchors preserved. The Review status heading and repository navigation were relocated to publication-review.md. Chapter 1 repinned after this comparison; dossier and all other chapter pins unchanged. No independent mathematical acceptance claimed."
 }

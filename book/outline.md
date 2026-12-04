@@ -1,12 +1,12 @@
 # Applied Network Science — reader outline
 
-[Project home](../README.md) · [Book resources](README.md) · [Laboratories](../laboratories/README.md) · [References](../research/README.md)
+[Project home](../README.md) · [Book resources](README.md) · [Laboratories](../laboratories/README.md) · [Book references](references.md) · [Research source register](../research/README.md)
 
 **Author:** Paul Skeffington, with assistance from OpenAI
 
 **Edition:** Ten-chapter instructional draft
 
-This outline is the book's contents page and reader map. Read the chapters in order: later chapters use graph definitions, edge semantics, and methods introduced earlier. Each chapter ends with links to the previous chapter, these contents, and the next chapter.
+This outline is the book's contents page and reader map. Read the chapters in order: later chapters use graph definitions, edge semantics, and methods introduced earlier. Use this contents page to navigate between chapters. Development-only navigation is removed from chapters as they undergo publication editing.
 
 ## Teaching schedules
 

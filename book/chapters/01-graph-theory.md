@@ -1,9 +1,7 @@
 # Chapter 1 — Graph theory and aviation network representation
 
-**Reader navigation:** [Contents](../outline.md) · [Next chapter →](./02-connectivity-and-reduction.md)
-
 ### Aviation scenario and airport key
-Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver). Consider a selected domestic carrier service sample, not the entire airport network. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
+Airport identities follow the Federal Aviation Administration (FAA, n.d.) Core 30 list. A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver). Consider a selected domestic carrier service sample, not the entire airport network. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering.
 
 ## Learning objectives
 Define a graph with explicit semantics, distinguish directed and undirected relations, construct adjacency and incidence matrices, prove degree identities and walk-counting results, and interpret an aviation observation graph without confusing observations with communication links.
@@ -11,7 +9,7 @@ Define a graph with explicit semantics, distinguish directed and undirected rela
 ## 1.1 From aviation systems to mathematical objects
 **Definition 1.1 (Graph).** A graph $G=(V,E)$ represents a finite collection of objects and relationships. For a simple undirected graph, $E$ is a subset of the two-element subsets of $V$. For a simple loopless directed graph, $E$ is a subset of ordered pairs $(u,v)$ with $u\ne v$. A multigraph permits parallel edges; a temporal event graph retains occurrence times instead of collapsing repeated events. A simple airport route graph has airports as vertices and one directed edge per ordered airport pair with at least one selected scheduled nonstop leg during the declared window. A multigraph can instead represent distinct legs as separate edge instances. A surveillance observation graph instead has aircraft and receivers as disjoint vertex classes; an edge denotes a recorded observation during an explicitly declared time window. These graphs answer different questions. A route graph describes connectivity between airports, whereas an observation graph describes which receivers recorded signals from which aircraft. Before constructing either graph, specify the vertex classes, edge relation, direction, observation or service window, and treatment of missing records. The hypothetical route example below represents one illustrative week; it does not describe an actual historical week.
 
-Barrat et al. (2004), pp. 3747–3748, use airports and direct connections with available seat capacity as edge weights; their analysis uses a symmetric representation. Guimerà et al. (2005), pp. 7794–7795, aggregate airports into cities and symmetrize their adjacency matrix. Neither result establishes current routes or reception performance. See ANS-S001, ANS-S002 and MX001–MX004.
+Barrat et al. (2004, pp. 3747–3748) study direct airport connections weighted by available seats in 2002, using a symmetric undirected representation. Guimerà et al. (2005, pp. 7794–7795) group airports by city and symmetrize the city-level adjacency matrix. These historical studies address different network representations and do not establish current routes or reception performance.
 
 ## 1.2 Adjacency and degree
 
@@ -35,7 +33,7 @@ $$
 \end{pmatrix}.
 $$
 
-![Four-airport directed teaching graph](../figures/ch01-directed-routes.svg)
+![Four airports and five directed edges: BOS to JFK and ORD, JFK to ORD, ORD to BOS and DEN](../figures/ch01-directed-routes.svg)
 
 *Figure 1.1. Synthetic weekly route topology. Arrows represent selected directed legs, not a geographical flight map.*
 
@@ -84,7 +82,7 @@ w_{CA}&=150,& w_{CD}&=50.
 \end{aligned}
 $$
 
-Out-strength of $A$ is $300$ seats per illustrative week, versus out-degree $2$. In-strength of $C$ is $280$ seats per illustrative week. The total directed out-strength and total directed in-strength each equal the sum of edge weights, $580$ seats per week. A weight representing capacity is not automatically a shortest-path cost. Zero-weight edges must remain distinguishable from absent edges when zero is valid. Barrat et al. equation 2 is a symmetric weighted-network definition; the directed sums here are an original teaching extension.
+Out-strength of $A$ is $300$ seats per illustrative week, versus out-degree $2$. In-strength of $C$ is $280$ seats per illustrative week. The total directed out-strength and total directed in-strength each equal the sum of edge weights, $580$ seats per week. A weight representing capacity is not automatically a shortest-path cost. Zero-weight edges must remain distinguishable from absent edges when zero is valid. The strength definition in Barrat et al. (2004, p. 3748, Equation 2) applies to their symmetric weighted network. The directed sums here follow by counting weights at their source and destination vertices.
 
 ## 1.5 Bipartite observation graphs
 
@@ -146,7 +144,11 @@ $$
 Thus $\mathbf L$ is positive semidefinite. For the all-ones vector $\mathbf 1$, $\mathbf L\mathbf 1=\mathbf 0$. This identity is for undirected graphs; do not directly substitute a nonsymmetric directed adjacency. Spectral clustering and component structure follow in later chapters.
 
 ## 1.7 Where the science is applied
-Transportation research: Barrat et al. measured weighted topology; Guimerà et al. analyzed communities and degree versus betweenness empirically. Surveillance research: Sun (2021), section 1.5, distinguishes broadcast surveillance from interrogation, and Rahman et al. model reception probabilistically (MX011). Communication engineering: ICAO Annex 10 Vol III Part I chapters 3–6 identify ATN, satellite service, Mode S data link and VDL; Vol II chapter 8 covers data-link procedures. Graph representations of these architectures are teaching abstractions, not claims that ICAO prescribes graph algorithms. Use fictional or authorized metadata for ACARS examples. Historical ICAO Vol IV 2002 is not current operational authority.
+Transportation research uses weighted network measures to distinguish connectivity from available capacity (Barrat et al., 2004, pp. 3747–3748). Community structure and betweenness can reveal the roles of cities that degree alone does not describe (Guimerà et al., 2005, pp. 7794–7795).
+
+Surveillance research distinguishes periodic ADS-B broadcasts from interrogated surveillance (Sun, 2021, Section 1.5, p. 19). Rahman et al. (2025, Section 3, pp. 4–5) estimate reception probability from received-message intervals. Their geometric model assumes independent trials with constant success probability and approximates the observations rather than establishing that all transmissions are received.
+
+Communication engineering distinguishes the aeronautical telecommunication network (ATN), aeronautical mobile-satellite (route) service, SSR Mode S air-ground data link, and VHF air-ground digital link (VDL) in the consulted Annex 10, Volume III, Part I, Chapters 3–6 (International Civil Aviation Organization [ICAO], 2007, amendment record through No. 93). Data-link communication procedures are treated separately in Volume II, Chapter 8 (ICAO, 2016, amendment record through No. 94). These edition-specific references motivate graph abstractions, not operational procedures or prescribed graph algorithms. Use fictional or authorized metadata for ACARS examples. The historical Volume IV (ICAO, 2002) is not current operational authority.
 
 ## 1.8 Exercises
 
@@ -159,48 +161,45 @@ Transportation research: Barrat et al. measured weighted topology; Guimerà et a
 
 **Selected answers**
 
-1. Both sums equal $5$.
-2. Both entries equal $1$, corresponding to $A\to C\to A$ and $A\to B\to C$.
-3. The out-strength vector is $(300,80,200,0)$, with sum $580$.
-4. After removing $(X,R)$, the aircraft projection is
+**1.** Both sums equal $5$.
 
-   $$
-   \mathbf B\mathbf B^{\mathsf T}=
-   \begin{pmatrix}
-   1&0&1\\
-   0&1&0\\
-   1&0&1
-   \end{pmatrix}.
-   $$
+**2.** Both entries equal $1$, corresponding to $A\to C\to A$ and $A\to B\to C$.
 
-5. Orient $U\to V$ and $V\to W$. For vertex order $(U,V,W)$, the incidence matrix has columns $(-1,1,0)^{\mathsf T}$ and $(0,-1,1)^{\mathsf T}$. The Laplacian is
+**3.** The out-strength vector is $(300,80,200,0)$, with sum $580$.
 
-   $$
-   \mathbf L=
-   \begin{pmatrix}
-   1&-1&0\\
-   -1&2&-1\\
-   0&-1&1
-   \end{pmatrix}.
-   $$
+**4.** After removing $(X,R)$, the aircraft projection is
 
-   A zero quadratic form forces $x_U=x_V=x_W$.
+$$
+\mathbf B\mathbf B^{\mathsf T}=
+\begin{pmatrix}
+1&0&1\\
+0&1&0\\
+1&0&1
+\end{pmatrix}.
+$$
 
-6. No emission or no successful observation; neither is established from missing data alone. A recorded zero indicates no recorded event in a declared observation window, whereas an unknown value indicates insufficient information to determine the recorded count. Neither establishes absence of transmission.
+**5.** Orient $U\to V$ and $V\to W$. For vertex order $(U,V,W)$, the incidence matrix has columns $(-1,1,0)^{\mathsf T}$ and $(0,-1,1)^{\mathsf T}$. The Laplacian is
+
+$$
+\mathbf L=
+\begin{pmatrix}
+1&-1&0\\
+-1&2&-1\\
+0&-1&1
+\end{pmatrix}.
+$$
+
+A zero quadratic form forces $x_U=x_V=x_W$.
+
+**6.** No emission or no successful observation; neither is established from missing data alone. A recorded zero indicates no recorded event in a declared observation window, whereas an unknown value indicates insufficient information to determine the recorded count. Neither establishes absence of transmission.
 
 **Extension 7 (Proof).** For the complete loopless directed graph on $n\ge 1$ vertices, derive the diagonal entries of $\mathbf A^2$ and the off-diagonal entries when $n\ge 2$. Solution: each return walk has $n-1$ possible intermediate vertices; each walk between distinct endpoints has $n-2$.
 
 ## 1.9 Historical route-data exercise
 
-See [dataset provenance and filters](../data/README.md). Construct the adjacency matrix from [openflights-core7-counts.csv](../data/openflights-core7-counts.csv). The pinned historical sample contains all 42 ordered distinct airport pairs: $\mathbf A=\mathbf J-\mathbf I$, where $\mathbf J$ is the all-ones matrix of order seven. Each in-degree and out-degree is $6$, and density is $1$. For $r=2$, diagonal entries are $6$ and off-diagonal entries are $5$. Compare with the regional17 graph to see why sample selection matters. These are route-record relationships, not current schedules or guaranteed transfers.
+Construct the adjacency matrix from the [Core7 count table](../data/openflights-core7-counts.csv), derived from the historical OpenFlights/Airline Route Mapper route database (OpenFlights, n.d.). The [data guide](../data/README.md) specifies the pinned source, filters and attribution. The pinned historical sample contains all 42 ordered distinct airport pairs: $\mathbf A=\mathbf J-\mathbf I$, where $\mathbf J$ is the all-ones matrix of order seven. Each in-degree and out-degree is $6$, and density is $1$. For $r=2$, diagonal entries are $6$ and off-diagonal entries are $5$. Compare with the regional17 graph to see why sample selection matters. These are route-record relationships, not current schedules or guaranteed transfers. The provider reports that the route-data updates ceased in June 2014. The examples are for education, not operational flight guidance.
 
 ## Chapter synthesis
 
 Adjacency represents the declared edge relation; degree counts its incidences, and matrix powers count walks. The next chapter uses those walks to determine which vertices can reach one another and when a smaller graph preserves that information.
 
-## Review status
-Original teaching draft. Finite route-laboratory checks are recorded in [BOOK-R06](../../laboratories/flight_routes/BOOK-R06.md); independent worldwide-source reproduction, primary graph-theory textbook acquisition, exact Pinheiro section mapping, editing, and LaTeX production remain open. No live operational use.
-
----
-
-**Reader navigation:** [Contents](../outline.md) · [Next chapter →](./02-connectivity-and-reduction.md)
