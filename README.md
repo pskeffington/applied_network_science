@@ -13,19 +13,17 @@ Paul Skeffington · With assistance from OpenAI
 
 *Development edition · Ten-chapter teaching book*
 
-[Read the book](book/outline.md) · [Instructor resources](book/teaching/instructor-resources.md) · [Teaching plans](book/teaching/README.md) · [Laboratories](laboratories/README.md) · [Data](book/data/README.md) · [References](research/README.md) · [Roadmap](ROADMAP.md)
+[Read the book](book/outline.md) · [Instructor resources](book/teaching/instructor-resources.md) · [Laboratories](laboratories/README.md) · [Data](book/data/README.md) · [References](research/README.md)
 
 </div>
 
 ## About the book
 
-A formal teaching book on graph theory, network statistics and optimization, developed through aviation applications. Mathematical definitions, proofs, worked problems and executable Python exercises connect airport networks with aircraft-to-ground observation, ground-to-air communication, avionics, ADS-B, Mode S, ACARS and satellite systems.
-
-The instructional progression covers representation, subnetwork analysis, centrality, optimization and integrated applications. Transportation, observation, navigation, communication and processing relationships are modeled as distinct graph layers.
+A teaching book on graph theory, network statistics and optimization through aviation applications. Mathematical definitions, proofs, worked problems and executable Python exercises connect airport networks with aircraft-to-ground observation, ground-to-air communication, avionics, ADS-B, Mode S, ACARS and satellite systems. Transportation, observation, navigation, communication and processing are modeled as distinct graph layers.
 
 ## Read the book
 
-Begin with the [reader outline and practice map](book/outline.md), or open a chapter directly.
+Use the [reader outline and practice map](book/outline.md) to follow the chapters and associated exercises.
 
 | Chapter | Subject |
 | :--- | :--- |
@@ -47,7 +45,7 @@ Begin with the [reader outline and practice map](book/outline.md), or open a cha
 | [Five-week intensive](book/teaching/five-week.md) | Two chapters per week; five integrated laboratory assignments |
 | [Ten-week course](book/teaching/ten-week.md) | One chapter per week; staged exercises and final synthesis |
 
-Both formats cover all ten chapters, with shared [learning outcomes, assessment guidance and data boundaries](book/teaching/README.md). These are proposed teaching schedules for the development edition.
+Both proposed schedules cover all ten chapters. See the [instructor resources](book/teaching/instructor-resources.md) and [shared learning outcomes and assessment guidance](book/teaching/README.md).
 
 ## Study resources
 
@@ -66,15 +64,13 @@ Both formats cover all ten chapters, with shared [learning outcomes, assessment 
 | Python exercises | [Combined regression](laboratories/flight_routes/BOOK-R06.md): 43 tests passed across six flight-route modules, recorded November 30, 2026. |
 | Empirical data | [Enriched route upload](book/data/README.md) rejected; populated export, provenance and flight-level fuel acquisition pending. |
 | References | [Literature registers](research/README.md) maintained; focused Chapter 9 source audit completed, broader verification open. |
-| Publication | [Static chapter check passed; full PDF build failed](book/production/R03-HANDOFF.md) on November 30, 2026. Landing artwork uses proof 11, the sole authoritative working cover. Proofs 12–17 are IN ERROR and retained only for historical traceability. |
+| Publication | [Static chapter check passed; full PDF build failed](book/production/R03-HANDOFF.md) on November 30, 2026. Full PDF and print acceptance remain open. |
 
-## Machine-readable navigation
+## Project documentation
 
-[Reader entrypoint](llms.txt) · [Machine indexes](machine/README.md) · [Agent instructions](AGENTS.md)
+[Production instructions](book/production/README.md) · [Mathematical proof validation](book/production/PROOF-VALIDATION.md) · [Development roadmap](ROADMAP.md) · [Cover artwork and proof history](artwork/README.md) · [License](LICENSE)
 
-## Build and project development
-
-[Production instructions](book/production/README.md) · [Development roadmap](ROADMAP.md) · [Cover artwork](artwork/README.md) · [License](LICENSE)
+[Reader entrypoint](llms.txt) · [Machine indexes](machine/README.md) · [Repository instructions](AGENTS.md)
 
 The recorded regression is not a new test run at the current revision. Examples use synthetic, permitted aggregate or historical data. The book is intended for education and research, not operational flight guidance, live tracking or authorization to intercept private communications.
 

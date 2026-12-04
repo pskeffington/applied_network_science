@@ -27,7 +27,7 @@ The following named Inkscape layer groups were read directly from the pinned SVG
 | 15 | `11_foreground_mesh` | Decorative foreground connectivity |
 | 16 | `08_typography` | 08_typography |
 
-Keep California and BEALE AFB registered together in `04_07_locked_geography`. Do not substitute the post-11 city network, revised map callout, airfield schematic, station or communication beams. Keep the original analytical labels and title typography. The master contains embedded raster artwork alongside editable SVG overlays; the whole composition is not a fully vector reconstruction. The legacy SVG internal title is stale (proof 04); the pinned filename and blob identify proof 11. This administrative correction leaves the master bytes intact.
+Keep California and the original BEALE AFB label registered together in `04_07_locked_geography` of the pinned master. The README-only derivatives use GOLDEN COAST FLIGHTS at the unchanged anchor, as documented in the [artwork index](../README.md#readme-motion-edition). Do not import the rejected post-11 city network, airfield schematic, station or communication beams. Keep the original analytical labels and title typography. The master contains embedded raster artwork alongside editable SVG overlays; the whole composition is not a fully vector reconstruction. The legacy SVG internal title is stale (proof 04); the pinned filename and blob identify proof 11. This administrative correction leaves the master bytes intact.
 
 ## Reproduction
 
@@ -41,16 +41,18 @@ Dependencies: CairoSVG, lxml, Pillow and suitable serif fonts. The renderer chec
 
 ## Rejected proof register
 
-| Proof | Master | Builder | Evidence | Status |
-|---|---|---|---|---|
-| 12 | [SVG](cover-proof12.svg) | [source](build_proof12.py) | [record](proof12-evidence.json) | **IN ERROR** |
-| 13 | [SVG](cover-proof13.svg) | [source](build_proof13.py) | [record](proof13-evidence.json) | **IN ERROR** |
-| 14 | [SVG](cover-proof14.svg) | [source](build_proof14.py) | [record](proof14-evidence.json) | **IN ERROR** |
-| 15 | [SVG](cover-proof15.svg) | [source](build_proof15.py) | [record](proof15-evidence.json) | **IN ERROR** |
-| 16 | [SVG](cover-proof16.svg) | [source](build_proof16.py) | [record](proof16-evidence.json) | **IN ERROR** |
-| 17 | [SVG](cover-proof17.svg) | [source](build_proof17.py) | [record](proof17-evidence.json) | **IN ERROR** |
+| Proof | Recorded revision | Source and evidence | Disposition |
+|---|---|---|---|
+| 12 | Airfield schematic; analytical panel labels removed. | [SVG](cover-proof12.svg) · [Builder](build_proof12.py) · [Evidence](proof12-evidence.json) | **IN ERROR** |
+| 13 | Graph repositioned; schematic California city network and communication paths added. | [SVG](cover-proof13.svg) · [Builder](build_proof13.py) · [Evidence](proof13-evidence.json) | **IN ERROR** |
+| 14 | Map registration revised; GOLDEN COAST FLIGHTS substituted at retained anchor. | [SVG](cover-proof14.svg) · [Builder](build_proof14.py) · [Evidence](proof14-evidence.json) | **IN ERROR** |
+| 15 | Ground station repositioned; illustrative links retained. | [SVG](cover-proof15.svg) · [Builder](build_proof15.py) · [Evidence](proof15-evidence.json) | **IN ERROR** |
+| 16 | Shack and antenna added; beams placed behind aircraft. | [SVG](cover-proof16.svg) · [Builder](build_proof16.py) · [Evidence](proof16-evidence.json) | **IN ERROR** |
+| 17 | Shack, antenna and both signal paths removed; inherited city network and panel changes retained. | [SVG](cover-proof17.svg) · [Builder](build_proof17.py) · [Evidence](proof17-evidence.json) | **IN ERROR** |
 
-All corresponding future or local raster exports are also IN ERROR. Rejected source layers are enumerated in the [manifest](../design/manifest.json). Historical relocations are recorded in [relocations.json](../relocations.json); evidence JSON has not been altered or reinterpreted. The legacy loose-layer composer is for explicitly marked drafts only and cannot produce the selected master.
+These descriptions summarize the original evidence records; they do not establish individual defect causes or reverse the rejection. Proof 17 removes the communications elements but does not restore proof 11. Proofs 13–17 inherit the rejected development chain. All exports of the rejected proofs, including local rasters, remain IN ERROR. Rejected layer sources are enumerated in the [manifest](../design/manifest.json); historical relocations are recorded in [relocations.json](../relocations.json). The legacy loose-layer composer cannot produce the selected master.
+
+**Unapproved successor:** [build_proof18.py](build_proof18.py) remains a historical development script. It imports `09_california_micro_network.svg`, explicitly rejected for cover use in the manifest. No Proof 18 master or evidence record is tracked at `fb612da`. Do not execute or publish this successor under the existing author decision. Its presence does not create a new accepted proof.
 
 ## Final cover gates
 

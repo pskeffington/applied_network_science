@@ -2,11 +2,11 @@
 
 [Project home](../README.md) · [Production artwork](production/README.md) · [Geographic control](geography/README.md) · [Authoritative SVG proof 11](production/cover-proof11.svg) · [Proof disposition and layer manifest](design/manifest.json)
 
-## Author decision — 2026-12-01
+## Working master
 
-**Proof 11 is the sole authoritative working master. Every subsequent cover proof (12–17) is IN ERROR.** These rejected files are preserved as historical evidence, not alternatives, candidates, or bases for future artwork. Do not delete or overwrite the selected SVG or its raster. Any new cover revision must begin from proof 11, maintain independent editable layers, and receive explicit author review before selection.
+**Proof 11 is the sole authoritative working master.** The author rejected Proofs 12–17 on 2026-12-01. They are retained as historical evidence and are not candidates for publication or future development. Preserve the selected SVG and raster unchanged; any proposed revision requires explicit author review.
 
-The [original rendering](references/Signals%20Over%20California.png) is a visual reference, not a master. The authoritative 1800 × 2700 (2:3) cover consists of the self-contained SVG with 16 named Inkscape layers. The California outline and BEALE AFB annotation remain locked together. The aircraft, atmospheric elements, analytical insets, decorative synthetic networks, and typography remain separate groups. Numeric layer IDs (including 10 and 11) are independent of cover proof numbers.
+The [original rendering](references/Signals%20Over%20California.png) is a visual reference, not a master. The authoritative 1800 × 2700 (2:3) cover consists of the self-contained SVG with 16 named Inkscape layers. The California outline and original BEALE AFB annotation remain locked together in the archival master. The README display derivatives use GOLDEN COAST FLIGHTS at the same anchor. The aircraft, atmospheric elements, analytical insets, decorative synthetic networks, and typography remain separate groups. Numeric layer IDs (including 10 and 11) are independent of cover proof numbers.
 
 ## Proof status
 
@@ -14,14 +14,9 @@ The [original rendering](references/Signals%20Over%20California.png) is a visual
 |---|---|
 | 06–10 | Historical raster proofs; not selected |
 | 11 | AUTHORITATIVE WORKING BASELINE; selected SVG and raster; print approval pending |
-| 12 | **IN ERROR** — rejected, historical only |
-| 13 | **IN ERROR** — rejected, historical only |
-| 14 | **IN ERROR** — rejected, historical only |
-| 15 | **IN ERROR** — rejected, historical only |
-| 16 | **IN ERROR** — rejected, historical only |
-| 17 | **IN ERROR** — rejected, historical only |
+| 12–17 | **IN ERROR** — rejected, historical only; see the [individual revision notes](production/README.md#rejected-proof-register) |
 
-[Design manifest](design/manifest.json) records each rejected proof's SVG, builder, evidence blob and rejected layer sources, as well as the exact selected proof 11 stack. The old loose-layer composition is not a reconstruction of proof 11. Rejected assets remain byte-preserved, and historical evidence describes development work only; it confers no acceptance.
+The [design manifest](design/manifest.json) pins the selected master and rejected assets. At commit [`fb612da`](https://github.com/pskeffington/applied_network_science/commit/fb612dad5547c9aeb9628dbb16a6eec519746e02), all 24 listed master, raster, rejected-proof and rejected-layer blob hashes matched the repository tree. The legacy loose-layer composition cannot reproduce the selected master. Historical evidence records development work, not design acceptance.
 
 ## Source and modeling boundary
 
@@ -31,4 +26,4 @@ Next acceptance gate: inspect the proof 11 layer stack and render from that mast
 
 ## README motion edition
 
-The [display-only motion candidate](display/cover-proof11-motion.svg) is derived directly from the pinned proof 11 master. Six restrained signal packets travel on existing illustrative weighted-graph edges, the synthetic trace, valley curves and foreground mesh. The original master remains byte-preserved. Both display derivatives replace the visible map callout with GOLDEN COAST FLIGHTS at the unchanged marker and text anchor. Removing motion groups and style and reversing the three label substitutions reconstructs the original source. The 24-second common loop does not move the aircraft, map, title or analytical values. No live data, external resources, geographic links or rejected proofs are introduced. The README uses the [corrected static derivative](display/cover-proof11-static.svg) for reduced-motion preference and fallback. Historical proof 11 and provenance remain unchanged. Regenerate with `node artwork/display/generate.mjs` or verify with `node artwork/display/generate.mjs --check`. This is not a new numbered proof or print master. The composition received author approval subject to the label correction on 2026-12-04. Recheck the corrected display before publication.
+The [README motion edition](display/cover-proof11-motion.svg) is derived directly from the pinned proof 11 master. Six restrained signal packets travel on existing illustrative weighted-graph edges, the synthetic trace, valley curves and foreground mesh. The original master remains byte-preserved. Both display derivatives replace the visible map callout with GOLDEN COAST FLIGHTS at the unchanged marker and text anchor. Removing motion groups and style and reversing the three label substitutions reconstructs the original source. The 24-second common loop does not move the aircraft, map, title or analytical values. No live data, external resources, geographic links or rejected proofs are introduced. The README uses the [corrected static derivative](display/cover-proof11-static.svg) for reduced-motion preference and fallback. Historical proof 11 and provenance remain unchanged. Regenerate with `node artwork/display/generate.mjs` or verify with `node artwork/display/generate.mjs --check`. This is not a new numbered proof or print master. The composition received author approval subject to the label correction on 2026-12-04. The corrected derivatives passed the deterministic SVG, repository-index and browser-rendering checks in [README cover motion QA run 47320164776](https://github.com/pskeffington/applied_network_science/actions/runs/47320164776) at commit `fb612dad5547c9aeb9628dbb16a6eec519746e02` on 2026-12-04. This is recorded display QA, not a print acceptance or a new numbered cover proof.
