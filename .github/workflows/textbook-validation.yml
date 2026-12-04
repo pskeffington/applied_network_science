@@ -4,6 +4,7 @@ on:
     paths:
       - book/**
       - laboratories/flight_routes/**
+      - laboratories/communication_graphs/**
       - machine/**
       - .github/workflows/textbook-validation.yml
   push:
@@ -11,6 +12,7 @@ on:
     paths:
       - book/**
       - laboratories/flight_routes/**
+      - laboratories/communication_graphs/**
       - machine/**
       - .github/workflows/textbook-validation.yml
   workflow_dispatch:
@@ -35,6 +37,9 @@ jobs:
       - name: Chapter mathematics and existing flight-route regression
         working-directory: laboratories/flight_routes
         run: python -m unittest -v test_chapter01 test_enriched test_route_labs test_weighted_null_labs test_spatial_temporal_labs test_optimization_labs test_multilayer_labs
+      - name: Chapter 2 connectivity and communication graph regression
+        working-directory: laboratories/communication_graphs
+        run: python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer
   editorial:
     runs-on: ubuntu-latest
     timeout-minutes: 5

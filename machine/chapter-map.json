@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "5ed0fdb6f11ebd3acca2a4403df57beb2c4cce44",
+  "baseline_commit": "63c42179fec9e4d84a72d4d2e2de980ecf97671e",
   "source_id_semantics": "Literal register IDs in source, not exhaustive citation matching or validation",
   "chapters": [
     {
@@ -66,7 +66,12 @@
       "laboratory": "laboratories/flight_routes/route_labs.py",
       "test": "laboratories/flight_routes/test_route_labs.py",
       "additional_evidence": [
-        "laboratories/communication_graphs/CG-04.md"
+        "laboratories/communication_graphs/CG-04.md",
+        "laboratories/communication_graphs/test_chapter02.py",
+        "laboratories/communication_graphs/test_reachability.py",
+        "laboratories/communication_graphs/test_sparse.py",
+        "laboratories/communication_graphs/test_polygon_glyph.py",
+        "laboratories/communication_graphs/test_graph_renderer.py"
       ],
       "literal_reference_ids": [
         "ANS-S001",

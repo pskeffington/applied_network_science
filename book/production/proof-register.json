@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_commit": "aea23ae24833484d1b3e9bb5e02c0f0a2a6407d9",
   "dossier_path": "book/mathematical-validation.md",
-  "dossier_blob": "4380aa8219c0006be84d5426d7c71dd53c5c28a9",
+  "dossier_blob": "fd05d783b8604813fad3a528de770c83a2e73ee6",
   "scope": "Result-family register derived from dossier; not exhaustive theorem certification. Candidate test files are navigation only, not evidence of exact test coverage.",
   "records": [
     {
@@ -303,112 +303,572 @@
       "chapter": 2,
       "path": "book/chapters/02-connectivity-and-reduction.md",
       "section": "2.2 Reachability and components",
-      "chapter_blob": "29e7f1d3f0b77a415dbf09194a90ccde54465c1b",
-      "dossier_entry": "Reachability and SCCs",
-      "method": "Equivalence and Laplacian nullspace",
-      "assumptions": "reflexive reachability; undirected Laplacian for component count",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0201",
+      "method": "Mutual reachability equivalence",
+      "assumptions": "finite directed presence graph",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_worked_connectivity_and_temporal"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_reachability.py",
+            "blob": "7f6faca1cf38a435025bf59846ae36f7d6e3062e",
+            "method": "ReductionTests.test_exhaustive",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0202",
       "chapter": 2,
       "path": "book/chapters/02-connectivity-and-reduction.md",
       "section": "2.3 Boolean reachability and an independent oracle",
-      "chapter_blob": "29e7f1d3f0b77a415dbf09194a90ccde54465c1b",
-      "dossier_entry": "Boolean closure",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0202",
       "method": "Induction on allowed internal vertices",
-      "assumptions": "binary presence; reflexive closure",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "assumptions": "reflexive binary closure",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_warshall_stage"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_reachability.py",
+            "blob": "7f6faca1cf38a435025bf59846ae36f7d6e3062e",
+            "method": "ReductionTests.test_exhaustive",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0203",
       "chapter": 2,
       "path": "book/chapters/02-connectivity-and-reduction.md",
       "section": "2.4 Component condensation",
-      "chapter_blob": "29e7f1d3f0b77a415dbf09194a90ccde54465c1b",
-      "dossier_entry": "Condensation theorem",
-      "method": "Witness lifting and contradiction",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0203",
+      "method": "Witness lifting and DAG contradiction",
       "assumptions": "global SCC partition",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_worked_connectivity_and_temporal"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_reachability.py",
+            "blob": "7f6faca1cf38a435025bf59846ae36f7d6e3062e",
+            "method": "ReductionTests.test_exhaustive",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0204",
       "chapter": 2,
       "path": "book/chapters/02-connectivity-and-reduction.md",
       "section": "2.5 Sector aggregation is not reachability",
-      "chapter_blob": "29e7f1d3f0b77a415dbf09194a90ccde54465c1b",
-      "dossier_entry": "Sector and boundary reduction",
-      "method": "Aggregation identity and counterexample",
-      "assumptions": "one sector per vertex",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0204",
+      "method": "Matrix block sum and one-hot membership",
+      "assumptions": "compatible additive weights; separate presence",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_aggregation_presence_and_roles"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_sparse.py",
+            "blob": "2520f33904906a32c7017d158a2178a2a1b0b580",
+            "method": "SparseTests.test_all_four_vertex_partitions",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0205",
       "chapter": 2,
       "path": "book/chapters/02-connectivity-and-reduction.md",
       "section": "2.6 Boundary-state reduction",
-      "chapter_blob": "29e7f1d3f0b77a415dbf09194a90ccde54465c1b",
-      "dossier_entry": "Sector and boundary reduction",
-      "method": "Shortcut witness expansion",
-      "assumptions": "retained endpoints; reachability only",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0205",
+      "method": "Shortcut path splitting and expansion",
+      "assumptions": "retain all intersector endpoints and designated terminals; static reflexive reachability",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_all_terminal_subsets_three_vertices"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_reachability.py",
+            "blob": "7f6faca1cf38a435025bf59846ae36f7d6e3062e",
+            "method": "ReductionTests.test_exhaustive",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0206",
       "chapter": 2,
       "path": "book/chapters/02-connectivity-and-reduction.md",
       "section": "2.8.1 A geometric drawing is not an adjacency relation",
-      "chapter_blob": "29e7f1d3f0b77a415dbf09194a90ccde54465c1b",
-      "dossier_entry": "Port geometry and spectral connectivity",
-      "method": "Polygon geometry and supporting half-plane",
-      "assumptions": "regular polygon; local condition only",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0206",
+      "method": "Supporting half-plane",
+      "assumptions": "regular polygon midpoint or circular port; nonzero incoming segment",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_polygon_spacing_and_support"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_graph_renderer.py",
+            "blob": "33b32127088377d2b20e4b6e74113416f52c2344",
+            "method": "RendererTests.test_geometry",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0207",
       "chapter": 2,
       "path": "book/chapters/02-connectivity-and-reduction.md",
       "section": "Spectral connectivity: supplementary mathematical development",
-      "chapter_blob": "29e7f1d3f0b77a415dbf09194a90ccde54465c1b",
-      "dossier_entry": "Port geometry and spectral connectivity",
-      "method": "Rayleigh minimum and complete graph example",
-      "assumptions": "undirected graph; at least two vertices",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0207",
+      "method": "Rayleigh characterization and K7 eigenbasis",
+      "assumptions": "finite simple undirected graph n>=2",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_historical_regional17_and_complete_core7"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0208",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.2 Reachability and components",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0208",
+      "method": "Quadratic form and component-indicator basis",
+      "assumptions": "finite simple undirected graph",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_laplacian_nullity_and_energy"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0209",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.4 Component condensation",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0209",
+      "method": "Witness lifting through strongly connected blocks",
+      "assumptions": "sector-induced SCCs; cross-block presence",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_worked_connectivity_and_temporal"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_reachability.py",
+            "blob": "7f6faca1cf38a435025bf59846ae36f7d6e3062e",
+            "method": "ReductionTests.test_exhaustive",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0210",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.5 Sector aggregation is not reachability",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0210",
+      "method": "Nontransitive existential sector reachability",
+      "assumptions": "four-vertex counterexample",
+      "dossier_status": "counterexample_verified",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_worked_connectivity_and_temporal"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_reachability.py",
+            "blob": "7f6faca1cf38a435025bf59846ae36f7d6e3062e",
+            "method": "ReductionTests.test_false_quotient",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0211",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.6 Boundary-state reduction",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0211",
+      "method": "Hub arc and shortcut counts",
+      "assumptions": "disjoint input/output sets and only hub paths",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_hub_counts"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_reachability.py",
+            "blob": "7f6faca1cf38a435025bf59846ae36f7d6e3062e",
+            "method": "ReductionTests.test_boundary_fill_in",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0212",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.8 Communication glyphs as separate visual encodings",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0212",
+      "method": "Side-midpoint chord identity",
+      "assumptions": "regular polygon; positive R; integer d>=3",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_polygon_spacing_and_support"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_polygon_glyph.py",
+            "blob": "5d2f5169f52c6c40efa52f65b93938bdbd7d6ab8",
+            "method": "PolygonTests.test_geometry",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0213",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.8 Communication glyphs as separate visual encodings",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0213",
+      "method": "Bijections preserve cardinalities and role labels",
+      "assumptions": "single sector per vertex; nonself sources; positive denominator or empty fractions",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_aggregation_presence_and_roles"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_invariance.py",
+            "blob": "a667a48d4166c3649327df20ea62b9f0500539b0",
+            "method": "InvarianceTests.test_all_vertex_permutations",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0214",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.7 Aviation model selection",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0214",
+      "method": "Static reachability need not respect time",
+      "assumptions": "strictly increasing event times",
+      "dossier_status": "counterexample_verified",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_worked_connectivity_and_temporal"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0215",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "full_upstream_source_pending",
+      "empirical_status": "pinned_subset_recomputed; full_source_pending",
+      "section": "2.10 Historical route-data exercise",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0215",
+      "method": "Pinned raw rows and exact search",
+      "assumptions": "historical induced subset",
+      "dossier_status": "checked_pinned_historical_subset",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_historical_regional17_and_complete_core7"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "method": "RouteLabsTests.test_regional17",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0216",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.8.1 A geometric drawing is not an adjacency relation",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0216",
+      "method": "Finite cyclic-shift minimization and fixture checks",
+      "assumptions": "fixed orientation and bearing order; no global optimality",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/communication_graphs/test_chapter02.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/communication_graphs/test_chapter02.py",
+        "new_test_blob": "b1a08c5a592783673fdb6ddb541e06ccefa25743",
+        "methods": [
+          "Chapter02Tests.test_cyclic_assignment_and_fixture_metrics"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/communication_graphs/test_graph_renderer.py",
+            "blob": "33b32127088377d2b20e4b6e74113416f52c2344",
+            "method": "RendererTests.test_metrics_and_failure_regression",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0217",
+      "chapter": 2,
+      "path": "book/chapters/02-connectivity-and-reduction.md",
+      "independent_review": "pending",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "2.6 Boundary-state reduction",
+      "chapter_blob": "2b3ad217602696d05e4f1c769e53aa5031402070",
+      "dossier_entry": "ANS-PRF-0217",
+      "method": "Operation counting and BFS layers",
+      "assumptions": "constant-cost hash lookup; no sorting; dense Boolean closure; no measured runtime",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
+      "test_status": "analytical_bound_not_runtime_benchmark",
+      "computational_review": {
+        "new_test_path": null,
+        "new_test_blob": null,
+        "methods": [],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "method": "RouteLabsTests.test_exhaustive_four_vertices",
+            "execution": "assertions inspected; historical execution or fresh CI pending"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter02 test_reachability test_sparse test_invariance test_polygon_glyph test_graph_renderer"
+      },
+      "review_record": "book/mathematical-validation.md#book-r094--chapter-2-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0301",
@@ -939,5 +1399,5 @@
       "empirical_status": "separate_gate"
     }
   ],
-  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending. BOOK-R09.3 citation and editorial-only Chapter 1 revision: all inline and displayed mathematical expressions are identical after whitespace normalization; theorem hypotheses, examples, exercise values, and numbered section anchors preserved. The Review status heading and repository navigation were relocated to publication-review.md. Chapter 1 repinned after this comparison; dossier and all other chapter pins unchanged. No independent mathematical acceptance claimed."
+  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending. BOOK-R09.3 citation and editorial-only Chapter 1 revision: all inline and displayed mathematical expressions are identical after whitespace normalization; theorem hypotheses, examples, exercise values, and numbered section anchors preserved. The Review status heading and repository navigation were relocated to publication-review.md. Chapter 1 repinned after this comparison; dossier and all other chapter pins unchanged. No independent mathematical acceptance claimed. BOOK-R09.4: append Chapter 2 review, preserve historical dossier, repin reviewed chapter scope and notation corrections. Retain seven IDs, add ten specific records. Other chapter records unchanged; independent review and new Python CI pending."
 }

@@ -2,7 +2,7 @@
 
 **Reader navigation:** [← Previous chapter](./01-graph-theory.md) · [Contents](../outline.md) · [Next chapter →](./03-degree-and-strength.md)
 
-Draft for independent mathematical review. Prerequisite: Chapter 1. The results below concern finite static directed graphs, not physical availability, scheduled feasibility or operational flight guidance.
+Draft for independent mathematical review. Prerequisite: Chapter 1. Unless stated otherwise, the connectivity results concern finite static directed presence graphs. Undirected Laplacian results use finite simple undirected graphs. Neither representation establishes physical availability, scheduled feasibility or operational flight guidance.
 
 ### Aviation scenario and airport key
 Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/index/Core_30.html). A = BOS (Boston Logan), B = JFK (New York Kennedy), C = ORD (Chicago O'Hare), D = DEN (Denver). Consider a selected domestic carrier service sample, not the entire airport network. All edges and numerical values are hypothetical unless explicitly sourced; excluded edges are outside the sample, not proof of absent service. Letters remain algebraic aliases to preserve the derivations and laboratory ordering. See [aviation example standard](../aviation-example-standard.md).
@@ -24,9 +24,9 @@ Chapter 1 counted walks of a specified length. Connectivity asks whether at leas
 
 *Figure 2.1. The strongly connected component of three airports and its outgoing relation to the singleton DEN component. The intercomponent arrow preserves reachability, not distance or capacity.*
 
-Depth-first search (DFS) and breadth-first search (BFS) each determine the vertices reachable from a selected source in O(n+m) time with adjacency lists, marking visited vertices. DFS uses a stack and BFS a queue; BFS additionally finds minimum hop count in an unweighted graph. Tarjan (H023) provides primary literature on linear-time DFS-based SCC computation. The laboratory implements a two-pass DFS (Kosaraju-style) method, not Tarjan's stack/lowlink algorithm. Sharir (H024) is a primary SCC/data-flow reference; exact historical attribution and proof locators remain pending.
+Depth-first search (DFS) and breadth-first search (BFS) each determine the vertices reachable from a selected source in O(n+m) time with adjacency lists, marking vertices when discovered and scanning each adjacency list once. DFS uses a stack and BFS a queue; BFS additionally finds minimum hop count in an unweighted graph by visiting successive distance layers. These bounds assume constant-cost vertex lookup and no per-vertex neighbor sorting. The route laboratory sorts neighbors for reproducibility, which adds sorting cost. Tarjan (H023) provides primary literature on linear-time DFS-based SCC computation. The laboratory implements a two-pass DFS (Kosaraju-style) method, not Tarjan's stack/lowlink algorithm. Sharir (H024) is a primary SCC/data-flow reference; exact historical attribution and proof locators remain pending.
 
-**Theorem 2.2 (Laplacian nullity).** For undirected graphs, Chapter 1 established
+**Theorem 2.2 (Laplacian nullity).** For finite simple undirected graphs, Chapter 1 established
 
 $$
 \mathbf x^{\mathsf T}\mathbf L\mathbf x
@@ -56,7 +56,7 @@ R_{ij}(k)=R_{ij}(k-1)\lor
 \bigl(R_{ik}(k-1)\land R_{kj}(k-1)\bigr).
 $$
 
-**Induction.** After step k, an entry is true exactly when there is a walk whose internal vertices belong to the first k vertices. A walk can be shortened to a path by removing cycles. If the new vertex k is needed, it divides that path into two subpaths whose internal vertices belong to the earlier steps.
+**Induction.** At step 0, the identity represents length-zero walks and the presence matrix represents single-edge walks. After step k, an entry is true exactly when there is a walk whose internal vertices belong to the first k vertices. A walk can be shortened to a path by removing cycles. If the new vertex k is needed, it divides that path into two subpaths whose internal vertices belong to the earlier steps.
 
 After n steps, the matrix represents the reflexive transitive closure:
 
@@ -74,23 +74,23 @@ $$
 u\leadsto v\quad\Longleftrightarrow\quad\phi(u)\leadsto\phi(v).
 $$
 Proof: map an original path to a component walk, deleting repeated consecutive component labels. Conversely choose a witnessing original edge for each reduced arc. Within each component, strong connectivity joins the incoming and outgoing witnesses and connects the original endpoints. Concatenation is an original walk. A cycle of distinct components would make them mutually reachable and thus a single SCC, contradicting maximality. Global condensation is therefore acyclic.
-If a declared sector partition must be preserved, compute SCCs of the sector-induced subgraphs and contract those blocks instead, retaining all original interblock arcs and the original-to-block map. The same lifting proof applies because each contracted block is strongly connected in the original graph. Cross-sector cycles can remain; the sector-preserving quotient is not necessarily a DAG.
+If a declared sector partition must be preserved, compute SCCs of the sector-induced subgraphs and contract those blocks instead, retaining the presence of every original interblock relation and the original-to-block map. Multiple arcs between the same blocks can collapse to one reduced arc. The same lifting proof applies because each contracted block is strongly connected in the original graph. Cross-sector cycles can remain; the sector-preserving quotient is not necessarily a DAG.
 
 ## 2.5 Sector aggregation is not reachability
-Let $\mathbf H$ be the $n\times s$ sector membership matrix, with $H_{ic}=1$ if vertex $i$ belongs to sector $c$ and $0$ otherwise. Each vertex belongs to exactly one sector. For additive weighted adjacency $\mathbf A$, the aggregate matrix is
+Let $\mathbf H$ be the $n\times s$ sector membership matrix, with $H_{ic}=1$ if vertex $i$ belongs to sector $c$ and $0$ otherwise. Each vertex belongs to exactly one sector. For weighted adjacency $\mathbf W$ with finite additive weights in compatible units and the same time window, the aggregate matrix is
 
 $$
-\mathbf Q=\mathbf H^{\mathsf T}\mathbf A\mathbf H.
+\mathbf Q=\mathbf H^{\mathsf T}\mathbf W\mathbf H.
 $$
 
-Its entry $Q_{cd}$ sums all weights from sector $c$ to sector $d$. Since H times the s-dimensional all-ones vector equals the n-dimensional all-ones vector, summing Q over both indices preserves total matrix weight, including diagonal entries. For undirected symmetric adjacency this matrix total counts each non-loop edge twice. The reduced topology must use edge presence rather than positive weight when zero is a legitimate value. Example: vertices a,b1,b2,c with labels A,B,B,C and arcs a->b1 and b2->c. The sector graph shows A->B->C but a cannot reach c. Even the exact existential sector relation (there exists some endpoint pair with a path) contains A->B and B->C but not A->C; it need not be transitive. Do not take its transitive closure as exact sector reachability.
+Its entry $Q_{cd}$ sums all weights from sector $c$ to sector $d$. Since H times the s-dimensional all-ones vector equals the n-dimensional all-ones vector, summing Q over both indices preserves the total weight in W, including diagonal entries. For undirected symmetric adjacency this matrix total counts each non-loop edge twice. The reduced topology must use edge presence rather than positive weight when zero is a legitimate value. Example: vertices a,b1,b2,c with labels A,B,B,C and arcs a->b1 and b2->c. The sector graph shows A->B->C but a cannot reach c. Even the exact existential sector relation (there exists some endpoint pair with a path) contains A->B and B->C but not A->C; it need not be transitive. Do not take its transitive closure as exact sector reachability.
 
 ## 2.6 Boundary-state reduction
-Let B include every endpoint of an intersector edge plus designated query terminals. Preserve each intersector edge. For every distinct x,y in B in the same sector, add a shortcut x->y if y is reachable from x entirely within that induced sector.
+Let B be the set consisting of every endpoint of an intersector edge plus designated query terminals. Preserve the presence of each intersector edge. For every distinct x,y in B in the same sector, add a shortcut x->y if y is reachable from x entirely within that induced sector.
 **Theorem 2.4 (Boundary-state preservation).** For retained vertices $u,v\in B$, reachability in the original graph is equivalent to reachability in the boundary graph.
 Proof: split any original path at cross-sector edges. Each maximal within-sector segment starts and ends at retained vertices, including the query endpoints, and can be replaced by its shortcut or omitted if empty. Conversely, replace every shortcut with its witnessing within-sector path, and keep each original intersector edge. This produces an original walk. The construction promises nothing about endpoints that were not retained.
 Example: three input boundary nodes and three output boundary nodes have arcs through one internal hub. Removing the hub replaces six internal arcs with nine shortcuts. The original laboratory fixture also has six external nodes and six cross-sector arcs: n=13,m=12 become n'=12,m'=15. Compression can increase edge count. Neither method preserves hop counts, shortest-path cost, capacity, timing or probabilities without additional modeling.
-With hash-based adjacency lists, the implemented two-pass SCC construction takes expected O(n+m) time and space (assuming constant-cost hash operations). Boundary reduction performs a within-sector search for each retained vertex; an upper bound is O(n+m+b(n+m)) time and O(n+m+b^2) space, b=|B|, including possible shortcut fill-in. These are analytic bounds, not measured speedups.
+With hash-based adjacency lists, the implemented two-pass SCC construction takes expected O(n+m) time and space (assuming constant-cost hash operations). Boundary reduction performs a within-sector search for each retained vertex; under the same hash-lookup assumption, an upper bound is expected O(n+m+b(n+m)) time and O(n+m+b^2) space, b=|B|, including possible shortcut fill-in. These are analytic bounds, not measured speedups.
 
 ## 2.7 Aviation model selection
 The graph is defined by the scientific question, not by the equipment name. A scheduled-route edge describes a movement opportunity; an ADS-B observation edge describes successful recorded observation; an authorized logical message edge describes an information relationship; a processing dependency edge describes a modeled data dependency. They cannot be interchanged. ICAO Annex 10 Vol III, Part I, chapter 3 (ATN), chapters 4–6 (satellite service, Mode S air-ground data link, VDL), and Vol II chapter 8 (data link communications) motivate separate architectural layers. Their use here is a teaching abstraction, not evidence of deployed SCC algorithms. See [model alignment](../model-alignment.tsv) for versions and source-status boundaries. Guimera et al. (ANS-S001) and Barrat et al. (ANS-S002) provide actual historical empirical transportation research. Rahman et al. (ANS-AV004, MX011) provide a reception-probability model; observed edges can be missing. Graph contraction on an observation graph cannot establish an unobserved communication path.
@@ -98,13 +98,13 @@ The graph is defined by the scientific question, not by the equipment name. A sc
 Time matters: events B->C at time 1 and A->B at time 2 imply static A->C reachability but not a time-respecting path when times must increase. Thus static condensation does not certify a temporal communication chain. Separate time-respecting reachability, permitted transfers, layer transitions and uncertainty in later chapters.
 
 ## 2.8 Communication glyphs as separate visual encodings
-Incoming vertex degree counts distinct source vertices; incoming sector degree counts distinct source-sector labels. The CG-03 six-role notation is invariant under consistent relabeling but not repartitioning. The CG-05.1 polygon glyph encodes distinct non-self source degree d using d sides (where legible). For circumradius $R$, adjacent midpoint port spacing is
+In the loopless glyph model, incoming vertex degree counts distinct source vertices and incoming sector degree counts distinct source-sector labels. The CG-03 six-role notation is invariant under bijective vertex and sector relabeling, but need not be invariant under repartitioning. The CG-05.1 polygon glyph encodes distinct non-self source degree d using d sides (where legible). For a regular polygon with positive circumradius $R$ and integer d, adjacent side-midpoint port spacing is
 
 $$
 R\sin\left(\frac{2\pi}{d}\right),\qquad d\ge 3.
 $$
 
-For sector counts $c_s$, display perimeter fractions $c_s/\sum_t c_t$ independently. Role labels, geometric ports, proportions, processing capability and observation uncertainty are different channels. The current display cap is a design prototype, not a human-readability standard. Changing glyphs does not reduce the underlying mathematical graph.
+For sector counts $c_s$ of distinct incoming non-self sources, display perimeter fractions $c_s/\sum_t c_t$ when the total count is positive. When no such source exists, omit the proportions rather than divide by zero. Role labels, geometric ports, proportions, processing capability and observation uncertainty are different channels. The current display cap is a design prototype, not a human-readability standard. Changing glyphs does not reduce the underlying mathematical graph.
 
 ### 2.8.1 A geometric drawing is not an adjacency relation
 
@@ -126,9 +126,9 @@ $$
 \mathbf a\cdot\mathbf p_{uv}\ge 0.
 $$
 
-This nonnegative dot product addresses the local attachment geometry but does not ensure avoidance of other vertices.
+For a nonzero incoming segment, a positive dot product places its preceding point strictly on the exterior side of the supporting line. Equality is tangential to that line and may coincide with part of a polygon side, so the nonnegative test alone does not ensure strictly exterior clearance. Neither condition ensures avoidance of other vertices.
 
-A cyclic assignment of source bearings to ports can minimize the sum of squared displacements from radial attachment points at fixed orientation. It need not satisfy the exterior-approach constraints. A graph drawing optimizer must preserve every edge while treating port assignment, crossings, obstacle clearance, bends and length as separate objectives or constraints. The visualization is a representation of the defined graph, not proof of physical signal direction, delivery, or processing.
+At fixed polygon orientation, evaluating every cyclic shift of the bearing-ordered sources over the ports and selecting the least squared displacement from radial attachment points minimizes that objective among the evaluated cyclic shifts. This does not establish optimality over arbitrary assignments or orientations, and it need not satisfy the exterior-approach constraints. A graph drawing optimizer must preserve every edge while treating port assignment, crossings, obstacle clearance, bends and length as separate objectives or constraints. The visualization is a representation of the defined graph, not proof of physical signal direction, delivery, or processing.
 
 Worked example (CG-05.2): a synthetic logical-message graph has nine vertices and ten distinct directed edges (eleven additive records). At identical centers, fixed-role and adaptive drawings both have three proper nonincident crossings and one edge/other-envelope intersection. Minimum incoming attachment chord increases from 17.789 to 41.569 display units, while segment length increases from 2464.785 to 2720.073. The adaptive drawing has four far-side dedicated-port approaches. Hence greater local separation does not imply better global routing. Conservative envelope measurements exclude labels; the fixture is not a real aviation system. Run python graph_renderer.py and python -m unittest -v test_graph_renderer from laboratories/communication_graphs to reproduce the comparison. See CG-05.2.md for tested hashes and limitations.
 

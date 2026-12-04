@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "5ed0fdb6f11ebd3acca2a4403df57beb2c4cce44",
+  "baseline_commit": "63c42179fec9e4d84a72d4d2e2de980ecf97671e",
   "scope": "Staged tree snapshot derived from baseline; generated indexes excluded from blob rows to avoid self-reference.",
   "entrypoints": [
     "machine/repository-map.json",
@@ -124,8 +124,8 @@
     [
       ".github/workflows/textbook-validation.yml",
       "verification_workflow",
-      1508,
-      "21aa778f13d5a41e451f21db355af04850072bd3"
+      1866,
+      "640376d4d6b2b6a5cec19f10185a0fb648511fd2"
     ],
     [
       "AGENTS.md",
@@ -586,8 +586,8 @@
     [
       "book/chapters/02-connectivity-and-reduction.md",
       "canonical_chapter",
-      18825,
-      "29e7f1d3f0b77a415dbf09194a90ccde54465c1b"
+      20244,
+      "2b3ad217602696d05e4f1c769e53aa5031402070"
     ],
     [
       "book/chapters/03-degree-and-strength.md",
@@ -850,8 +850,8 @@
     [
       "book/mathematical-validation.md",
       "review_record",
-      25070,
-      "4380aa8219c0006be84d5426d7c71dd53c5c28a9"
+      34960,
+      "fd05d783b8604813fad3a528de770c83a2e73ee6"
     ],
     [
       "book/model-alignment.tsv",
@@ -922,14 +922,14 @@
     [
       "book/production/proof-register.json",
       "review_record",
-      43997,
-      "4fa4b8210a279ab60bffe28ceb9877cf6e84cd5d"
+      68591,
+      "372b50c408972ca029227d42a406862ad6a9876c"
     ],
     [
       "book/production/publication-review.md",
       "review_record",
-      23572,
-      "dcc99301c120bb50e0b34d1b1fa8aed399628411"
+      25229,
+      "71f68309a2f496337e65fd1b66c223e19b0863e5"
     ],
     [
       "book/production/test_validate_release.py",
@@ -1338,6 +1338,12 @@
       "test_source",
       2495,
       "d7b9b38ab01b1808028da88ef8caeb366f6edd4c"
+    ],
+    [
+      "laboratories/communication_graphs/test_chapter02.py",
+      "test_code",
+      10938,
+      "b1a08c5a592783673fdb6ddb541e06ccefa25743"
     ],
     [
       "laboratories/communication_graphs/test_cluster_profile.py",
