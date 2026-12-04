@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_commit": "aea23ae24833484d1b3e9bb5e02c0f0a2a6407d9",
   "dossier_path": "book/mathematical-validation.md",
-  "dossier_blob": "0e931df3a44dcc23263b2dbbafa1e51065892707",
+  "dossier_blob": "4380aa8219c0006be84d5426d7c71dd53c5c28a9",
   "scope": "Result-family register derived from dossier; not exhaustive theorem certification. Candidate test files are navigation only, not evidence of exact test coverage.",
   "records": [
     {
@@ -10,80 +10,293 @@
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.2 Adjacency and degree",
-      "chapter_blob": "9a9d387899e9b3ceedfdae24d5b24756725f8127",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
       "dossier_entry": "Degree and strength conservation",
       "method": "Double counting and finite fixture",
       "assumptions": "finite simple graph; declared direction and weights",
-      "dossier_status": "reported_valid_under_assumptions",
+      "dossier_status": "proved_under_explicit_assumptions",
       "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_directed_degree_and_walks",
+          "Chapter01Tests.test_chapter_route_fixture"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0102",
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.3 Walks and matrix multiplication",
-      "chapter_blob": "9a9d387899e9b3ceedfdae24d5b24756725f8127",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
       "dossier_entry": "Walk theorem",
       "method": "Induction on walk length",
-      "assumptions": "binary adjacency; length-zero identity",
-      "dossier_status": "reported_valid_under_assumptions",
+      "assumptions": "finite simple directed graph; binary adjacency; nonnegative integer length; multiplicity matrix required for edge-distinct multigraph walks",
+      "dossier_status": "proved_under_explicit_assumptions",
       "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_directed_degree_and_walks",
+          "Chapter01Tests.test_chapter_route_fixture",
+          "Chapter01Tests.test_multigraph_counterexample"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0103",
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.4 Weighted graphs",
-      "chapter_blob": "9a9d387899e9b3ceedfdae24d5b24756725f8127",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
       "dossier_entry": "Degree and strength conservation",
       "method": "Weighted double counting",
       "assumptions": "consistent additive weights",
-      "dossier_status": "reported_valid_under_assumptions",
+      "dossier_status": "proved_under_explicit_assumptions",
       "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_chapter_route_fixture"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0104",
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.5 Bipartite observation graphs",
-      "chapter_blob": "9a9d387899e9b3ceedfdae24d5b24756725f8127",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
       "dossier_entry": "Bipartite projections",
       "method": "Matrix multiplication and fixture",
       "assumptions": "binary observation incidence",
-      "dossier_status": "reported_valid_under_assumptions",
+      "dossier_status": "proved_under_explicit_assumptions",
       "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_bipartite_projections"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0105",
       "chapter": 1,
       "path": "book/chapters/01-graph-theory.md",
       "section": "1.6 Incidence and Laplacian",
-      "chapter_blob": "9a9d387899e9b3ceedfdae24d5b24756725f8127",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
       "dossier_entry": "Incidence Laplacian",
       "method": "Quadratic-form proof",
       "assumptions": "undirected simple graph; oriented incidence",
-      "dossier_status": "reported_valid_under_assumptions",
+      "dossier_status": "proved_under_explicit_assumptions",
       "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_undirected_laplacian"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
+    },
+    {
+      "chapter": 1,
+      "path": "book/chapters/01-graph-theory.md",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "candidate_test": "laboratories/flight_routes/test_chapter01.py",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "independent_review": "pending",
+      "id": "ANS-PRF-0106",
+      "section": "1.2 Adjacency and degree",
+      "dossier_entry": "ANS-PRF-0106",
+      "method": "Endpoint double counting",
+      "assumptions": "finite simple undirected graph",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_undirected_laplacian"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
+    },
+    {
+      "chapter": 1,
+      "path": "book/chapters/01-graph-theory.md",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "candidate_test": "laboratories/flight_routes/test_chapter01.py",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "independent_review": "pending",
+      "id": "ANS-PRF-0107",
+      "section": "1.6 Incidence and Laplacian",
+      "dossier_entry": "ANS-PRF-0107",
+      "method": "Quadratic form and zero column sums",
+      "assumptions": "finite simple undirected graph; real vectors",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_undirected_laplacian"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
+    },
+    {
+      "chapter": 1,
+      "path": "book/chapters/01-graph-theory.md",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "candidate_test": "laboratories/flight_routes/test_chapter01.py",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "independent_review": "pending",
+      "id": "ANS-PRF-0108",
+      "section": "1.8 Exercises",
+      "dossier_entry": "ANS-PRF-0108",
+      "method": "Path incidence, quadratic form, converse",
+      "assumptions": "three-vertex connected undirected path",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_path_and_complete_graph"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
+    },
+    {
+      "chapter": 1,
+      "path": "book/chapters/01-graph-theory.md",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "candidate_test": "laboratories/flight_routes/test_chapter01.py",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "independent_review": "pending",
+      "id": "ANS-PRF-0109",
+      "section": "1.8 Exercises",
+      "dossier_entry": "ANS-PRF-0109",
+      "method": "Count possible intermediate vertices",
+      "assumptions": "complete loopless simple directed graph; n>=1; distinct endpoints n>=2",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "test_status": "chapter_mathematical_fixture_tests_passed",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_chapter01.py",
+        "test_blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+        "methods": [
+          "Chapter01Tests.test_path_and_complete_graph"
+        ],
+        "command": "python -m unittest -v test_chapter01",
+        "python": "3.13.5",
+        "exit_code": 0,
+        "run_scope": "isolated exact test source; six methods passed in 2.473 s; not production algorithm or theorem certification",
+        "review_date": "2026-12-04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
+    },
+    {
+      "chapter": 1,
+      "path": "book/chapters/01-graph-theory.md",
+      "chapter_blob": "684c49e12251b5f8edd055d0c62808917c09a6d9",
+      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
+      "source_status": "full_upstream_source_pending",
+      "empirical_status": "pinned_subset_recomputed; full_source_pending",
+      "independent_review": "pending",
+      "id": "ANS-PRF-0110",
+      "section": "1.9 Historical route-data exercise",
+      "dossier_entry": "ANS-PRF-0110",
+      "method": "Raw-row grouping, exact pair reconciliation and matrix multiplication",
+      "assumptions": "committed historical Core7 and Regional17 subsets; unique numeric airport IDs; nonstop distinct endpoints",
+      "dossier_status": "checked_pinned_historical_subsets",
+      "test_status": "exact_fixture_recomputed_in_javascript; historical_python_test_mapped_not_rerun",
+      "computational_review": {
+        "test_path": "laboratories/flight_routes/test_route_labs.py",
+        "test_blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+        "methods": [
+          "RouteLabsTests.test_core7",
+          "RouteLabsTests.test_regional17"
+        ],
+        "source_blob": "01189e1d5d85c51e553397495c84d016c28db2bb",
+        "review_date": "2026-12-04",
+        "new_execution": "Connector JavaScript raw-row recount and all 42 Core7 pair counts, 49 square entries; regional totals matched",
+        "python_execution": "historical only"
+      },
+      "review_record": "book/mathematical-validation.md#book-r092--chapter-1-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0201",
@@ -726,5 +939,5 @@
       "empirical_status": "separate_gate"
     }
   ],
-  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending."
+  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending."
 }

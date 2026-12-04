@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "a36b6f727f1bc71cece21f3a9be5a68c0806961f",
+  "baseline_commit": "b269a9f7a86cb1c8ab07df82756c97e83ef547f8",
   "scope": "Staged tree snapshot derived from baseline; generated indexes excluded from blob rows to avoid self-reference.",
   "entrypoints": [
     "machine/repository-map.json",
@@ -120,6 +120,12 @@
       "verification_workflow",
       1266,
       "e1c546e8075a872f0e1fa9b01d5ee4456cb33984"
+    ],
+    [
+      ".github/workflows/textbook-validation.yml",
+      "verification_workflow",
+      1508,
+      "21aa778f13d5a41e451f21db355af04850072bd3"
     ],
     [
       "AGENTS.md",
@@ -574,8 +580,8 @@
     [
       "book/chapters/01-graph-theory.md",
       "canonical_chapter",
-      11195,
-      "9a9d387899e9b3ceedfdae24d5b24756725f8127"
+      12249,
+      "684c49e12251b5f8edd055d0c62808917c09a6d9"
     ],
     [
       "book/chapters/02-connectivity-and-reduction.md",
@@ -844,8 +850,8 @@
     [
       "book/mathematical-validation.md",
       "review_record",
-      17330,
-      "0e931df3a44dcc23263b2dbbafa1e51065892707"
+      25070,
+      "4380aa8219c0006be84d5426d7c71dd53c5c28a9"
     ],
     [
       "book/model-alignment.tsv",
@@ -916,14 +922,14 @@
     [
       "book/production/proof-register.json",
       "review_record",
-      32634,
-      "d08db07f347b156eb23cd78bb9988c58b05f37c9"
+      43526,
+      "8f71d98c49336e1fa7c23c26919e85cb9e2c489d"
     ],
     [
       "book/production/publication-review.md",
       "review_record",
-      14001,
-      "26963fcfed307f472bd982b8b4d29384fb4ce288"
+      15422,
+      "16025e3c8efa5866e050bf671b9fe53ccea85790"
     ],
     [
       "book/production/test_validate_release.py",
@@ -1566,6 +1572,12 @@
       "implementation_source",
       5967,
       "ba50837b69542b4552eb2e9e42eb580d75e93257"
+    ],
+    [
+      "laboratories/flight_routes/test_chapter01.py",
+      "test_code",
+      4704,
+      "627f4e5f9fc55f51d5d283173d7958e51706daeb"
     ],
     [
       "laboratories/flight_routes/test_enriched.py",

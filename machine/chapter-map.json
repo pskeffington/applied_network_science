@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "a36b6f727f1bc71cece21f3a9be5a68c0806961f",
+  "baseline_commit": "b269a9f7a86cb1c8ab07df82756c97e83ef547f8",
   "source_id_semantics": "Literal register IDs in source, not exhaustive citation matching or validation",
   "chapters": [
     {
@@ -30,7 +30,8 @@
       "laboratory": "laboratories/flight_routes/route_labs.py",
       "test": "laboratories/flight_routes/test_route_labs.py",
       "additional_evidence": [
-        "book/production/publication-review.md"
+        "book/production/publication-review.md",
+        "laboratories/flight_routes/test_chapter01.py"
       ],
       "literal_reference_ids": [
         "ANS-S001",

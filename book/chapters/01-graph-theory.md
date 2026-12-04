@@ -9,7 +9,7 @@ Airport identities follow the [FAA Core 30 register](https://aspmhelp.faa.gov/in
 Define a graph with explicit semantics, distinguish directed and undirected relations, construct adjacency and incidence matrices, prove degree identities and walk-counting results, and interpret an aviation observation graph without confusing observations with communication links.
 
 ## 1.1 From aviation systems to mathematical objects
-**Definition 1.1 (Graph).** A graph $G=(V,E)$ represents a finite collection of objects and relationships. For a simple undirected graph, $E$ is a subset of the two-element subsets of $V$. For a loopless directed graph, $E$ is a subset of ordered pairs $(u,v)$ with $u\ne v$. A multigraph permits parallel edges; a temporal event graph retains occurrence times instead of collapsing repeated events. An airport route graph has airports as vertices and scheduled nonstop legs as edges. A surveillance observation graph instead has aircraft and receivers as disjoint vertex classes; an edge denotes a recorded observation during an explicitly declared time window. These graphs answer different questions. A route graph describes connectivity between airports, whereas an observation graph describes which receivers recorded signals from which aircraft. Before constructing either graph, specify the vertex classes, edge relation, direction, observation or service window, and treatment of missing records. The hypothetical route example below represents one illustrative week; it does not describe an actual historical week.
+**Definition 1.1 (Graph).** A graph $G=(V,E)$ represents a finite collection of objects and relationships. For a simple undirected graph, $E$ is a subset of the two-element subsets of $V$. For a simple loopless directed graph, $E$ is a subset of ordered pairs $(u,v)$ with $u\ne v$. A multigraph permits parallel edges; a temporal event graph retains occurrence times instead of collapsing repeated events. A simple airport route graph has airports as vertices and one directed edge per ordered airport pair with at least one selected scheduled nonstop leg during the declared window. A multigraph can instead represent distinct legs as separate edge instances. A surveillance observation graph instead has aircraft and receivers as disjoint vertex classes; an edge denotes a recorded observation during an explicitly declared time window. These graphs answer different questions. A route graph describes connectivity between airports, whereas an observation graph describes which receivers recorded signals from which aircraft. Before constructing either graph, specify the vertex classes, edge relation, direction, observation or service window, and treatment of missing records. The hypothetical route example below represents one illustrative week; it does not describe an actual historical week.
 
 Barrat et al. (2004), pp. 3747–3748, use airports and direct connections with available seat capacity as edge weights; their analysis uses a symmetric representation. Guimerà et al. (2005), pp. 7794–7795, aggregate airports into cities and symmetrize their adjacency matrix. Neither result establishes current routes or reception performance. See ANS-S001, ANS-S002 and MX001–MX004.
 
@@ -39,9 +39,9 @@ $$
 
 *Figure 1.1. Synthetic weekly route topology. Arrows represent selected directed legs, not a geographical flight map.*
 
-Out-degree is the row sum; in-degree is the column sum. The respective vectors are $(2,1,2,0)$ and $(1,1,2,1)$.
+In this simple directed graph, out-degree is the row sum and in-degree is the column sum. The respective vectors are $(2,1,2,0)$ and $(1,1,2,1)$.
 
-**Proposition 1.1 (Directed degree conservation).**
+**Proposition 1.1 (Directed degree conservation).** For a finite simple directed graph,
 
 $$
 \sum_i k_{\mathrm{out}}(i)=\sum_i k_{\mathrm{in}}(i)=|E|.
@@ -57,9 +57,9 @@ $$
 
 ## 1.3 Walks and matrix multiplication
 
-**Definition 1.3 (Walk, trail and path).** A walk is a sequence of vertices with adjacent successive vertices, following edge direction in a directed graph. A trail repeats no edge; a path here repeats no vertex. A cycle is a closed walk with no repeated vertices except endpoints (in a simple undirected graph, require length at least $3$). Reachability means that a directed path exists, permitting a length-zero path from a vertex to itself.
+**Definition 1.3 (Walk, trail and path).** In a simple graph, a walk is a sequence of vertices with adjacent successive vertices, following edge direction in a directed graph. In a multigraph, specify the edge instance at each step to distinguish parallel-edge walks. A trail repeats no edge instance; a path here repeats no vertex. A cycle is a positive-length closed walk with no repeated vertices except endpoints and no repeated edge instance (in a simple undirected graph, require length at least $3$). Reachability means that a directed path exists, permitting a length-zero path from a vertex to itself.
 
-**Theorem 1.2 (Walk enumeration).** For a binary adjacency matrix, $(\mathbf A^r)_{ij}$ counts directed walks of exactly $r$ edges, for nonnegative integers $r$.
+**Theorem 1.2 (Walk enumeration).** For the binary adjacency matrix of a finite simple directed graph, $(\mathbf A^r)_{ij}$ counts directed walks of exactly $r$ edges, for nonnegative integers $r$.
 
 **Proof.** The case $r=0$ follows from $\mathbf A^0=\mathbf I$. Assuming the statement at $r$, matrix multiplication gives
 
@@ -69,7 +69,7 @@ $$
 \qquad n=|V|.
 $$
 
-Every walk of length $r+1$ has a unique penultimate vertex $h$, and each summand counts precisely the corresponding walks. Induction completes the proof.
+Every walk of length $r+1$ has a unique penultimate vertex $h$, and each summand counts precisely the corresponding walks. Induction completes the proof. For a directed multigraph, the same recurrence counts edge-distinct walks if each matrix entry is the number of parallel edge instances. A binary matrix instead counts walks in the collapsed simple graph.
 
 **Example.** $(\mathbf A^2)_{AD}=1$, from $A$ to $C$ to $D$. This is a graph walk, not a guarantee of a feasible airline itinerary: schedules, transfer times and other constraints are absent.
 
@@ -84,7 +84,7 @@ w_{CA}&=150,& w_{CD}&=50.
 \end{aligned}
 $$
 
-Out-strength of $A$ is $300$ seats per period, versus out-degree $2$. In-strength of $C$ is $280$ seats per illustrative week. The total directed out-strength and total directed in-strength each equal the sum of edge weights, $580$ seats per week. A weight representing capacity is not automatically a shortest-path cost. Zero-weight edges must remain distinguishable from absent edges when zero is valid. Barrat et al. equation 2 is a symmetric weighted-network definition; the directed sums here are an original teaching extension.
+Out-strength of $A$ is $300$ seats per illustrative week, versus out-degree $2$. In-strength of $C$ is $280$ seats per illustrative week. The total directed out-strength and total directed in-strength each equal the sum of edge weights, $580$ seats per week. A weight representing capacity is not automatically a shortest-path cost. Zero-weight edges must remain distinguishable from absent edges when zero is valid. Barrat et al. equation 2 is a symmetric weighted-network definition; the directed sums here are an original teaching extension.
 
 ## 1.5 Bipartite observation graphs
 
@@ -173,7 +173,7 @@ Transportation research: Barrat et al. measured weighted topology; Guimerà et a
    \end{pmatrix}.
    $$
 
-5. The Laplacian is
+5. Orient $U\to V$ and $V\to W$. For vertex order $(U,V,W)$, the incidence matrix has columns $(-1,1,0)^{\mathsf T}$ and $(0,-1,1)^{\mathsf T}$. The Laplacian is
 
    $$
    \mathbf L=
@@ -186,9 +186,9 @@ Transportation research: Barrat et al. measured weighted topology; Guimerà et a
 
    A zero quadratic form forces $x_U=x_V=x_W$.
 
-6. No emission or no successful observation; neither is established from missing data alone.
+6. No emission or no successful observation; neither is established from missing data alone. A recorded zero indicates no recorded event in a declared observation window, whereas an unknown value indicates insufficient information to determine the recorded count. Neither establishes absence of transmission.
 
-**Extension 7 (Proof).** For the complete loopless directed graph on $n$ vertices, derive the diagonal and off-diagonal entries of $\mathbf A^2$. Solution: each return walk has $n-1$ possible intermediate vertices; each walk between distinct endpoints has $n-2$.
+**Extension 7 (Proof).** For the complete loopless directed graph on $n\ge 1$ vertices, derive the diagonal entries of $\mathbf A^2$ and the off-diagonal entries when $n\ge 2$. Solution: each return walk has $n-1$ possible intermediate vertices; each walk between distinct endpoints has $n-2$.
 
 ## 1.9 Historical route-data exercise
 
