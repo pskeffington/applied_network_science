@@ -1,0 +1,47 @@
+{
+  "article_id": "applied-network-science-textbook-announcement",
+  "status": "PENDING_AUTHOR_REVIEW",
+  "asset_role": "linkedin_article_cover",
+  "canvas_px": [
+    1920,
+    1080
+  ],
+  "source_commit": "bf0126528c874fa073d5d86404e8154e6bc2d020",
+  "source_master": "artwork/production/cover-proof11.svg",
+  "source_blob": "872e579ea224ffc4ff9535c506e5676327e24959",
+  "source_layers": [
+    "01_02_landscape_atmosphere",
+    "03_aircraft",
+    "04_07_locked_geography"
+  ],
+  "point_source": "https://raw.githubusercontent.com/plotly/datasets/master/2014_us_cities.csv",
+  "point_source_note": "Selected 27 published city reference points, not recovered original 398-city table and not Census representative-point data. Coordinates checked against displayed source rows and transformed with pyproj EPSG:4326 to EPSG:3310 using existing scale and regional anchor. Edges are schematic two-nearest-neighbor union plus minimum spanning tree on selected civilian cities. Gold marker has no route edges.",
+  "anchor_label": "Golden Coast Flights",
+  "nodes": 27,
+  "links": 35,
+  "original_master_changed": false,
+  "alt_text": "Applied Network Science textbook announcement with the original aircraft and mountain landscape, an outline of California showing geographic city reference points and illustrative network connections, and a Golden Coast Flights marker. No operational routes are depicted.",
+  "rights_review": "PENDING_AUTHOR_REVIEW; reused artwork is recorded in the original master as AI-generated landscape and aircraft; no new generated imagery",
+  "visual_qa": "LOCAL_PREVIEW_AND_LAYER_REVIEW_INSPECTED; PENDING_AUTHOR_REVIEW",
+  "publication_status": "NOT_AUTHORIZED",
+  "editorial_revision": 2,
+  "editorial_change": "Remove visible CITY REFERENCE POINTS / ILLUSTRATIVE LINKS footer only; retain explanatory context in metadata and caption. All other text and graphics unchanged.",
+  "source_svg_git_blob": "ce85e0f78383656d0ab41fa614b4466c0be6751a",
+  "local_render_qa": {
+    "dimensions_px": [
+      1920,
+      1080
+    ],
+    "layers": 12,
+    "changed_layer": "supporting-copy",
+    "changed_pixel_bbox": [
+      1142,
+      894,
+      1578,
+      909
+    ],
+    "recomposition_mean_channel_error": 0.34814525462962964,
+    "recomposition_pass": true,
+    "png_sha256": "d9f861d96bda066c6bb4c20c691d0ff0d6ef93dbfd7ec6f91f8d6e0316509b2a"
+  }
+}

@@ -1,0 +1,50 @@
+name: Golden Coast article cover preview
+on:
+  pull_request:
+    paths:
+      - 'artwork/article/golden-coast/**'
+      - '.github/workflows/golden-coast-article-preview.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install renderer
+        run: python3 -m pip install --break-system-packages 'CairoSVG==2.7.1' 'Pillow==11.3.0' 'lxml==5.4.0'
+      - name: Render and validate layered cover
+        run: |
+          python3 artwork/article/golden-coast/render_layers.py artwork/article/golden-coast/cover.svg --out /tmp/golden-coast-preview
+          cp artwork/article/golden-coast/cover.svg /tmp/golden-coast-preview/cover.svg
+          cp artwork/article/golden-coast/city-points.csv /tmp/golden-coast-preview/city-points.csv
+          cp artwork/article/golden-coast/cover-manifest.json /tmp/golden-coast-preview/cover-manifest.json
+          python3 - <<'PY'
+          from lxml import etree
+          from PIL import Image
+          from pathlib import Path
+          import json
+          d = Path('/tmp/golden-coast-preview')
+          root = etree.parse(str(d/'cover.svg'))
+          visible = ' '.join(root.xpath('//*[local-name()="text"]/text()'))
+          assert 'Golden Coast Flights' in visible
+          assert 'beale' not in visible.lower()
+          assert 'CITY REFERENCE POINTS / ILLUSTRATIVE LINKS' not in visible
+          assert 'Aviation Networks, Aeronautical Communications,' in visible
+          assert 'Paul Skeffington' in visible
+          assert Image.open(d/'composite.png').size == (1920,1080)
+          m = json.loads((d/'manifest.json').read_text())
+          assert m['recomposition_pass'] and len(m['layers']) == 12
+          im = Image.open(d/'composite.png').convert('RGB')
+          im.thumbnail((960,540))
+          im.save(d/'preview.png')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: golden-coast-article-cover
+          path: /tmp/golden-coast-preview/
+          retention-days: 14
+          if-no-files-found: error
