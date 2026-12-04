@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "06033f319d600932dc7a77d2ab3481f81e5e41fc",
+  "baseline_commit": "d503d16211effd2d9f99ffd081c30debcc55d537",
   "source_id_semantics": "Literal register IDs in source, not exhaustive citation matching or validation",
   "chapters": [
     {
@@ -119,6 +119,7 @@
         "4.4 Spectral centrality",
         "4.5 Costs, strengths and observation graphs",
         "4.6 Computational laboratory",
+        "Brandes dependency accumulation",
         "4.7 Exercises",
         "Solutions",
         "Chapter synthesis",
@@ -134,7 +135,9 @@
       },
       "laboratory": "laboratories/flight_routes/route_labs.py",
       "test": "laboratories/flight_routes/test_route_labs.py",
-      "additional_evidence": [],
+      "additional_evidence": [
+        "laboratories/flight_routes/test_chapter04.py"
+      ],
       "literal_reference_ids": []
     },
     {

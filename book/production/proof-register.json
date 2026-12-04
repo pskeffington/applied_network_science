@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_commit": "aea23ae24833484d1b3e9bb5e02c0f0a2a6407d9",
   "dossier_path": "book/mathematical-validation.md",
-  "dossier_blob": "fb6a91f486ac5d194850d8404026b29ec863009e",
+  "dossier_blob": "85d4f6ae2a1147060f27f56f8748920a2eb17fb4",
   "scope": "Result-family register derived from dossier; not exhaustive theorem certification. Candidate test files are navigation only, not evidence of exact test coverage.",
   "records": [
     {
@@ -1482,48 +1482,427 @@
       "chapter": 4,
       "path": "book/chapters/04-centrality-and-aviation-hubs.md",
       "section": "4.2 Local and distance-based centrality",
-      "chapter_blob": "9bc86da971e5b2f547578e365364e7d3ce2524f2",
-      "dossier_entry": "Chapter 4",
-      "method": "Fixture distances",
-      "assumptions": "declared connected fixture",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0401",
+      "method": "Hop-distance bounds and arithmetic/harmonic mean inequality",
+      "assumptions": "finite simple unit-hop graph; n>=2; connected for ordinary closeness; declare directed distance direction",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_exhaustive_directed_path_counts_and_brandes",
+          "Chapter04Tests.test_disconnected_direction_and_small_domains",
+          "Chapter04Tests.test_two_regional_clusters"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0402",
       "chapter": 4,
       "path": "book/chapters/04-centrality-and-aviation-hubs.md",
       "section": "4.3 Betweenness",
-      "chapter_blob": "9bc86da971e5b2f547578e365364e7d3ce2524f2",
-      "dossier_entry": "Chapter 4",
-      "method": "Path decomposition and betweenness fixture",
-      "assumptions": "shortest path semantics; stated normalization",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0402",
+      "method": "Endpoint pair bound and ordered/unordered counting",
+      "assumptions": "finite simple unit-hop graph; n>=3 for normalization",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_exhaustive_directed_path_counts_and_brandes",
+          "Chapter04Tests.test_shortest_path_ties",
+          "Chapter04Tests.test_disconnected_direction_and_small_domains"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_diamond",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          },
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_core7",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0403",
       "chapter": 4,
       "path": "book/chapters/04-centrality-and-aviation-hubs.md",
       "section": "4.4 Spectral centrality",
-      "chapter_blob": "9bc86da971e5b2f547578e365364e7d3ce2524f2",
-      "dossier_entry": "Chapter 4",
-      "method": "Perron and stationary-distribution argument",
-      "assumptions": "connected nonnegative undirected adjacency; positive teleportation",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0403",
+      "method": "Perron–Frobenius theorem, exact eigenvectors and periodic counterexample",
+      "assumptions": "irreducible nonnegative adjacency; positive-entry support; directed incoming uses transpose",
+      "dossier_status": "derived_under_external_theorem_and_counterexample_verified",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
+      "source_status": "Perron–Frobenius theorem pinpoint source pending R09.9",
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_spectral_support_and_periodicity"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0404",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "section": "4.2 Local and distance-based centrality",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0404",
+      "method": "Distinct neighbor bounds and degree normalization",
+      "assumptions": "finite simple loopless graph; n>=2; direction separate",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_two_regional_clusters"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0405",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "4.4 Spectral centrality",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0405",
+      "method": "Simplex invariance and contraction in 1-norm",
+      "assumptions": "nonempty finite graph; row-stochastic P; positive normalized q; 0<alpha<1",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_pagerank_dangling_and_contraction"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0406",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "4.6 Computational laboratory",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0406",
+      "method": "BFS layer induction and unique final predecessor",
+      "assumptions": "finite simple unit-hop graph",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_exhaustive_directed_path_counts_and_brandes",
+          "Chapter04Tests.test_shortest_path_ties"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_diamond",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          },
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_exhaustive_four_vertices",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0407",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "4.6 Computational laboratory",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0407",
+      "method": "Shortest-prefix/suffix bijection",
+      "assumptions": "distinct endpoints and internal v; finite reachable distances; unit positive costs",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_shortest_path_ties",
+          "Chapter04Tests.test_exhaustive_directed_path_counts_and_brandes"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_diamond",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          },
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_exhaustive_four_vertices",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0408",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "Brandes 2001 manuscript pp.6–10 text checked; p.6 rendered; remaining page screenshots unavailable; bibliography pending R09.9",
+      "empirical_status": "separate_gate",
+      "section": "Brandes dependency accumulation",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0408",
+      "method": "Dependency accumulation by partitioning successors in shortest-path DAG",
+      "assumptions": "finite simple unit-hop graph; reverse BFS; raw ordered pairs; halve symmetric undirected score",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_exhaustive_directed_path_counts_and_brandes",
+          "Chapter04Tests.test_shortest_path_ties",
+          "Chapter04Tests.test_regional17_exact_rankings"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_exhaustive_four_vertices",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          },
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_regional17",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0409",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "Solutions",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0409",
+      "method": "Unique tree path and deletion component pair counts",
+      "assumptions": "finite connected undirected tree",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_tree_identity"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0410",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "separate_gate",
+      "empirical_status": "synthetic_example_recomputed",
+      "section": "Worked example 4.1 — Two regional clusters",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0410",
+      "method": "Exact seven-vertex fixture arithmetic",
+      "assumptions": "synthetic two-triangle graph, eight undirected edges",
+      "dossier_status": "checked_synthetic_fixture",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_two_regional_clusters"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0411",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "full_upstream_source_pending",
+      "empirical_status": "pinned_subset_recomputed; full_source_pending",
+      "section": "Primary empirical aviation example",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0411",
+      "method": "Independent enumeration and exact historical subset ranks",
+      "assumptions": "pinned Regional17 nonstop nonloop directed presence; n=17; no global or present-day inference",
+      "dossier_status": "checked_pinned_historical_subset",
+      "candidate_test": "laboratories/flight_routes/test_chapter04.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter04.py",
+        "new_test_blob": "f7f02f65e468243c8ca42864271ece415d27b794",
+        "methods": [
+          "Chapter04Tests.test_regional17_exact_rankings"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_regional17",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47338882876 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0412",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "Brandes dependency accumulation",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0412",
+      "method": "Graph-operation and storage counting",
+      "assumptions": "unsorted adjacency; constant-cost lookup/arithmetic; m=Omega(n) needed for O(nm) with per-source arrays",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
+      "test_status": "analytical_only_no_specific_runtime_or_operational_test",
+      "computational_review": {
+        "new_test_path": null,
+        "new_test_blob": null,
+        "methods": [],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Analytical derivation/counterexample; no benchmark or field study",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0413",
+      "chapter": 4,
+      "path": "book/chapters/04-centrality-and-aviation-hubs.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "4.5 Costs, strengths and observation graphs",
+      "chapter_blob": "6d807750d747b709cf25967838217f91cd04c54b",
+      "dossier_entry": "ANS-PRF-0413",
+      "method": "Capacity versus reciprocal-cost counterexample; co-observation interpretation",
+      "assumptions": "declared capacity semantics; positive capacity for reciprocal; no routing or flow inference",
+      "dossier_status": "counterexample_verified",
+      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
+      "test_status": "analytical_only_no_specific_runtime_or_operational_test",
+      "computational_review": {
+        "new_test_path": null,
+        "new_test_blob": null,
+        "methods": [],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Analytical derivation/counterexample; no benchmark or field study",
+        "command": "python -m unittest -v test_chapter04"
+      },
+      "review_record": "book/mathematical-validation.md#book-r098--chapter-4-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
     },
     {
       "id": "ANS-PRF-0501",
@@ -1958,5 +2337,5 @@
       "empirical_status": "separate_gate"
     }
   ],
-  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending. BOOK-R09.3 citation and editorial-only Chapter 1 revision: all inline and displayed mathematical expressions are identical after whitespace normalization; theorem hypotheses, examples, exercise values, and numbered section anchors preserved. The Review status heading and repository navigation were relocated to publication-review.md. Chapter 1 repinned after this comparison; dossier and all other chapter pins unchanged. No independent mathematical acceptance claimed. BOOK-R09.4: append Chapter 2 review, preserve historical dossier, repin reviewed chapter scope and notation corrections. Retain seven IDs, add ten specific records. Other chapter records unchanged; independent review and new Python CI pending. BOOK-R09.5: Chapter 2 citation/format/sequence revision; all 56 math expressions identical after whitespace normalization, theorem headings and hypotheses preserved; moved spectral supplement before synthesis and relocated internal review text to ledger. Chapter 2 repinned after comparison; dossier and other chapter rows unchanged. Exact mapped Python assertions passed on e9678d2, CI 47331991505. New revision execution and independent approval remain pending. BOOK-R09.6: append Chapter 3 theorem-level review, preserve historical dossier, repin reviewed domain/interpretation and degree-distribution extension; retain three IDs and add eight specific records. Other chapter rows unchanged. New Python execution and independent approval pending. BOOK-R09.7: corrected three standalone single-dollar delimiters introduced during R09.6; all 48 mathematical expressions (10 displays) match repaired baseline, lab code and numeric examples retained. Chapter 3 citation/editorial-only revision repinned after comparison; other rows and dossier unchanged. Exact mapped Python tests passed at 06033f3, run 47335051702. New revision execution and independent acceptance pending."
+  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending. BOOK-R09.3 citation and editorial-only Chapter 1 revision: all inline and displayed mathematical expressions are identical after whitespace normalization; theorem hypotheses, examples, exercise values, and numbered section anchors preserved. The Review status heading and repository navigation were relocated to publication-review.md. Chapter 1 repinned after this comparison; dossier and all other chapter pins unchanged. No independent mathematical acceptance claimed. BOOK-R09.4: append Chapter 2 review, preserve historical dossier, repin reviewed chapter scope and notation corrections. Retain seven IDs, add ten specific records. Other chapter records unchanged; independent review and new Python CI pending. BOOK-R09.5: Chapter 2 citation/format/sequence revision; all 56 math expressions identical after whitespace normalization, theorem headings and hypotheses preserved; moved spectral supplement before synthesis and relocated internal review text to ledger. Chapter 2 repinned after comparison; dossier and other chapter rows unchanged. Exact mapped Python assertions passed on e9678d2, CI 47331991505. New revision execution and independent approval remain pending. BOOK-R09.6: append Chapter 3 theorem-level review, preserve historical dossier, repin reviewed domain/interpretation and degree-distribution extension; retain three IDs and add eight specific records. Other chapter rows unchanged. New Python execution and independent approval pending. BOOK-R09.7: corrected three standalone single-dollar delimiters introduced during R09.6; all 48 mathematical expressions (10 displays) match repaired baseline, lab code and numeric examples retained. Chapter 3 citation/editorial-only revision repinned after comparison; other rows and dossier unchanged. Exact mapped Python tests passed at 06033f3, run 47335051702. New revision execution and independent acceptance pending. BOOK-R09.8: append Chapter 4 theorem-level review; preserve prior dossier. Retain three family IDs, add ten specific records; repin explicit domain, positivity, complexity and Brandes/spectral teaching extensions. Other chapter rows unchanged. New Python execution and independent approval pending."
 }

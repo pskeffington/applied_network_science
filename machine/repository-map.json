@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "06033f319d600932dc7a77d2ab3481f81e5e41fc",
+  "baseline_commit": "d503d16211effd2d9f99ffd081c30debcc55d537",
   "scope": "Staged tree snapshot derived from baseline; generated indexes excluded from blob rows to avoid self-reference.",
   "entrypoints": [
     "machine/repository-map.json",
@@ -124,8 +124,8 @@
     [
       ".github/workflows/textbook-validation.yml",
       "verification_workflow",
-      1881,
-      "dc7a628fa5e239225e03835680522083cf3769f9"
+      1896,
+      "a3e186e3c0f264620f285da55b50587375bb8aba"
     ],
     [
       "AGENTS.md",
@@ -598,8 +598,8 @@
     [
       "book/chapters/04-centrality-and-aviation-hubs.md",
       "canonical_chapter",
-      10967,
-      "9bc86da971e5b2f547578e365364e7d3ce2524f2"
+      15411,
+      "6d807750d747b709cf25967838217f91cd04c54b"
     ],
     [
       "book/chapters/05-weighted-networks.md",
@@ -850,8 +850,8 @@
     [
       "book/mathematical-validation.md",
       "review_record",
-      43564,
-      "fb6a91f486ac5d194850d8404026b29ec863009e"
+      54711,
+      "85d4f6ae2a1147060f27f56f8748920a2eb17fb4"
     ],
     [
       "book/model-alignment.tsv",
@@ -922,14 +922,14 @@
     [
       "book/production/proof-register.json",
       "review_record",
-      97006,
-      "bb47b2a836b491686c978a192d476a43119ab905"
+      116982,
+      "4731801929b035d9fc8f601f3acf5cc6bf8433f4"
     ],
     [
       "book/production/publication-review.md",
       "review_record",
-      42513,
-      "20ec47b23db649d5a73e583851b1c32d6600bff6"
+      44543,
+      "28cb45217c4c52280bc4ed7e4df53840ab1a7bc4"
     ],
     [
       "book/production/test_validate_release.py",
@@ -1596,6 +1596,12 @@
       "test_code",
       6619,
       "8f987fd537e7234270c5d55ce32c5453b0c8924f"
+    ],
+    [
+      "laboratories/flight_routes/test_chapter04.py",
+      "test_code",
+      8143,
+      "f7f02f65e468243c8ca42864271ece415d27b794"
     ],
     [
       "laboratories/flight_routes/test_enriched.py",
