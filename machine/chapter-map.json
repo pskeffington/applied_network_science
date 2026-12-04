@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "f381635a83af14326eb6c1503c1c553c3b808142",
+  "baseline_commit": "06033f319d600932dc7a77d2ab3481f81e5e41fc",
   "source_id_semantics": "Literal register IDs in source, not exhaustive citation matching or validation",
   "chapters": [
     {
@@ -89,8 +89,7 @@
         "Exercises",
         "Solutions",
         "3.5 Historical route-data exercise",
-        "Chapter synthesis",
-        "Review gate"
+        "Chapter synthesis"
       ],
       "recommended_prerequisites": [
         2
@@ -102,7 +101,8 @@
       "laboratory": "laboratories/flight_routes/route_labs.py",
       "test": "laboratories/flight_routes/test_route_labs.py",
       "additional_evidence": [
-        "laboratories/flight_routes/test_chapter03.py"
+        "laboratories/flight_routes/test_chapter03.py",
+        "book/references.md"
       ],
       "literal_reference_ids": []
     },

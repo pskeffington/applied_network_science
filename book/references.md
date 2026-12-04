@@ -1,8 +1,10 @@
 # References
 
-The following entries support Chapters 1 and 2.
+The following entries support Chapters 1–3.
 
 Barrat, A., Barthélemy, M., Pastor-Satorras, R., & Vespignani, A. (2004). The architecture of complex weighted networks. *Proceedings of the National Academy of Sciences, 101*(11), 3747–3752. <https://doi.org/10.1073/pnas.0400087101>
+
+Bureau of Transportation Statistics. (n.d.). *T-100 Segment (US Carriers Only)* [Data table profile and field definitions]. U.S. Department of Transportation. Retrieved December 4, 2026, from <https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=Nv4+Pn44vr45&gnoyr_VQ=GDM>. [Field definitions](https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=GDM).
 
 Federal Aviation Administration. (n.d.). *Core 30*. ASPMHelp. Retrieved December 4, 2026, from <https://aspmhelp.faa.gov/index/Core_30.html>
 

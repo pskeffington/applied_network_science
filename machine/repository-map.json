@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "f381635a83af14326eb6c1503c1c553c3b808142",
+  "baseline_commit": "06033f319d600932dc7a77d2ab3481f81e5e41fc",
   "scope": "Staged tree snapshot derived from baseline; generated indexes excluded from blob rows to avoid self-reference.",
   "entrypoints": [
     "machine/repository-map.json",
@@ -592,8 +592,8 @@
     [
       "book/chapters/03-degree-and-strength.md",
       "canonical_chapter",
-      10841,
-      "7ee8c09351cb03d9a007b5ae628df67d39837ca8"
+      11888,
+      "0a3c40123c3e0a069db5f0c9675159c01dbd7ff3"
     ],
     [
       "book/chapters/04-centrality-and-aviation-hubs.md",
@@ -893,7 +893,7 @@
       "book/production/README.md",
       "navigation",
       3367,
-      "16d3ea695cd79bdf866685ab94950cb486e0f6a4"
+      "5d09ddf46e940e5b4e3634b70b57653385ee8a65"
     ],
     [
       "book/production/build.py",
@@ -922,14 +922,14 @@
     [
       "book/production/proof-register.json",
       "review_record",
-      92294,
-      "b446f98c06cf864fa59afa1ce2176eae2c992aab"
+      97006,
+      "bb47b2a836b491686c978a192d476a43119ab905"
     ],
     [
       "book/production/publication-review.md",
       "review_record",
-      35673,
-      "55c0293d5a3117e56f275daab8f9d150bb1d67a5"
+      42513,
+      "20ec47b23db649d5a73e583851b1c32d6600bff6"
     ],
     [
       "book/production/test_validate_release.py",
@@ -946,8 +946,8 @@
     [
       "book/references.md",
       "production_document",
-      3087,
-      "c710a3714c989f6d159693e7f64166baa6c72b32"
+      3441,
+      "3a137f998c90cad96fe65c3d317b70e5bbbf7d70"
     ],
     [
       "book/teaching/README.md",
@@ -1702,8 +1702,8 @@
     [
       "research/sector-sources.tsv",
       "structured_register",
-      42337,
-      "dfbbca96d1afa9a2e42a553a5d418ef0da41aa74"
+      43106,
+      "9c793799a6a0ca6114a6dd6d8e0711db6275435a"
     ],
     [
       "research/storm-network-case-study.md",
