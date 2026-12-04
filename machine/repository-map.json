@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "e9678d2fd3dadef95b0877ecfdf17c3f4ed99f47",
+  "baseline_commit": "f381635a83af14326eb6c1503c1c553c3b808142",
   "scope": "Staged tree snapshot derived from baseline; generated indexes excluded from blob rows to avoid self-reference.",
   "entrypoints": [
     "machine/repository-map.json",
@@ -124,8 +124,8 @@
     [
       ".github/workflows/textbook-validation.yml",
       "verification_workflow",
-      1866,
-      "640376d4d6b2b6a5cec19f10185a0fb648511fd2"
+      1881,
+      "dc7a628fa5e239225e03835680522083cf3769f9"
     ],
     [
       "AGENTS.md",
@@ -592,8 +592,8 @@
     [
       "book/chapters/03-degree-and-strength.md",
       "canonical_chapter",
-      8201,
-      "8a114b77c6931a0594068c4d534d29da2263a5f0"
+      10841,
+      "7ee8c09351cb03d9a007b5ae628df67d39837ca8"
     ],
     [
       "book/chapters/04-centrality-and-aviation-hubs.md",
@@ -850,8 +850,8 @@
     [
       "book/mathematical-validation.md",
       "review_record",
-      34960,
-      "fd05d783b8604813fad3a528de770c83a2e73ee6"
+      43564,
+      "fb6a91f486ac5d194850d8404026b29ec863009e"
     ],
     [
       "book/model-alignment.tsv",
@@ -922,14 +922,14 @@
     [
       "book/production/proof-register.json",
       "review_record",
-      76060,
-      "60bae9c546e25d3669fae2111270bf6912ce599a"
+      92294,
+      "b446f98c06cf864fa59afa1ce2176eae2c992aab"
     ],
     [
       "book/production/publication-review.md",
       "review_record",
-      33636,
-      "3b2aa93731f5c10e00f9271b2b8cf4a798419980"
+      35673,
+      "55c0293d5a3117e56f275daab8f9d150bb1d67a5"
     ],
     [
       "book/production/test_validate_release.py",
@@ -1590,6 +1590,12 @@
       "test_code",
       4704,
       "627f4e5f9fc55f51d5d283173d7958e51706daeb"
+    ],
+    [
+      "laboratories/flight_routes/test_chapter03.py",
+      "test_code",
+      6619,
+      "8f987fd537e7234270c5d55ce32c5453b0c8924f"
     ],
     [
       "laboratories/flight_routes/test_enriched.py",

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_commit": "aea23ae24833484d1b3e9bb5e02c0f0a2a6407d9",
   "dossier_path": "book/mathematical-validation.md",
-  "dossier_blob": "fd05d783b8604813fad3a528de770c83a2e73ee6",
+  "dossier_blob": "fb6a91f486ac5d194850d8404026b29ec863009e",
   "scope": "Result-family register derived from dossier; not exhaustive theorem certification. Candidate test files are navigation only, not evidence of exact test coverage.",
   "records": [
     {
@@ -1028,48 +1028,355 @@
       "chapter": 3,
       "path": "book/chapters/03-degree-and-strength.md",
       "section": "3.1 Degree and density",
-      "chapter_blob": "8a114b77c6931a0594068c4d534d29da2263a5f0",
-      "dossier_entry": "Chapter 3",
-      "method": "Counting and density fixture",
-      "assumptions": "loopless simple graph; n >= 2",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0301",
+      "method": "Count distinct ordered/unordered vertex pairs",
+      "assumptions": "finite simple loopless graph; n>=2; density undefined n<2",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_density_boundaries_and_presence",
+          "Chapter03Tests.test_directed_conservation_and_distribution",
+          "Chapter03Tests.test_undirected_density_and_strength"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0302",
       "chapter": 3,
       "path": "book/chapters/03-degree-and-strength.md",
       "section": "3.2 Weighted transportation graphs",
-      "chapter_blob": "8a114b77c6931a0594068c4d534d29da2263a5f0",
-      "dossier_entry": "Chapter 3",
-      "method": "Weighted fixture and double counting",
-      "assumptions": "additive weights",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0302",
+      "method": "Finite double summation and endpoint counting",
+      "assumptions": "finite simple loopless graph; same-unit/window additive weights; symmetric weights for undirected graph",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_directed_conservation_and_distribution",
+          "Chapter03Tests.test_undirected_density_and_strength"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_chapter01.py",
+            "method": "Chapter01Tests.test_chapter_route_fixture",
+            "blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+            "execution": "PASS in baseline full-checkout CI 47333033664 (mapped method in executed module)"
+          },
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_disconnected",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47333033664 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04"
     },
     {
       "id": "ANS-PRF-0303",
       "chapter": 3,
       "path": "book/chapters/03-degree-and-strength.md",
       "section": "3.3 Aircraft–receiver observation graph",
-      "chapter_blob": "8a114b77c6931a0594068c4d534d29da2263a5f0",
-      "dossier_entry": "Chapter 3",
-      "method": "Finite double sum",
-      "assumptions": "rectangular additive count matrix",
-      "dossier_status": "reported_valid_under_assumptions",
-      "candidate_test": "laboratories/flight_routes/test_route_labs.py",
-      "test_status": "unmapped_to_exact_test_case",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0303",
+      "method": "Finite rectangular double sum",
+      "assumptions": "known additive count matrix",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
       "independent_review": "pending",
       "source_status": "separate_gate",
-      "empirical_status": "separate_gate"
+      "empirical_status": "separate_gate",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_rectangular_observation_identities",
+          "Chapter03Tests.test_observation_example_and_denominator"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04"
+    },
+    {
+      "id": "ANS-PRF-0304",
+      "chapter": 3,
+      "path": "book/chapters/03-degree-and-strength.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "3.1 Degree and density",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0304",
+      "method": "Row/column and endpoint counts",
+      "assumptions": "finite simple loopless binary support",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_directed_conservation_and_distribution",
+          "Chapter03Tests.test_undirected_density_and_strength"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_chapter01.py",
+            "method": "Chapter01Tests.test_directed_degree_and_walks",
+            "blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+            "execution": "PASS in baseline full-checkout CI 47333033664 (mapped method in executed module)"
+          },
+          {
+            "path": "laboratories/flight_routes/test_chapter01.py",
+            "method": "Chapter01Tests.test_undirected_laplacian",
+            "blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+            "execution": "PASS in baseline full-checkout CI 47333033664 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0305",
+      "chapter": 3,
+      "path": "book/chapters/03-degree-and-strength.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "3.1 Degree and density",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0305",
+      "method": "Partition vertices by degree, normalize and take mean",
+      "assumptions": "nonempty graph for distribution; n>=2 for mean-density identity; include isolates",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_directed_conservation_and_distribution",
+          "Chapter03Tests.test_undirected_density_and_strength"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0306",
+      "chapter": 3,
+      "path": "book/chapters/03-degree-and-strength.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "3.2 Weighted transportation graphs",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0306",
+      "method": "Factor common weight and separate presence",
+      "assumptions": "fixed binary support; finite compatible additive weights including zero",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_undirected_density_and_strength",
+          "Chapter03Tests.test_density_boundaries_and_presence",
+          "Chapter03Tests.test_weighted_fixture_and_exercises"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0307",
+      "chapter": 3,
+      "path": "book/chapters/03-degree-and-strength.md",
+      "source_status": "Barrat input arithmetic checked; empirical source locator pending R09.7",
+      "empirical_status": "synthetic_example_recomputed",
+      "section": "3.2 Weighted transportation graphs",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0307",
+      "method": "Exact four-airport fixture and exercise arithmetic",
+      "assumptions": "synthetic weekly combined-direction seats; one record per nonloop pair",
+      "dossier_status": "checked_synthetic_fixture",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_weighted_fixture_and_exercises"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0308",
+      "chapter": 3,
+      "path": "book/chapters/03-degree-and-strength.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "3.3 Aircraft–receiver observation graph",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0308",
+      "method": "Support counts and receiver-set intersections",
+      "assumptions": "known nonnegative integer matrix; nonempty parts for bipartite density",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_rectangular_observation_identities",
+          "Chapter03Tests.test_observation_example_and_denominator"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_chapter01.py",
+            "method": "Chapter01Tests.test_bipartite_projections",
+            "blob": "627f4e5f9fc55f51d5d283173d7958e51706daeb",
+            "execution": "PASS in baseline full-checkout CI 47333033664 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0309",
+      "chapter": 3,
+      "path": "book/chapters/03-degree-and-strength.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "3.3 Aircraft–receiver observation graph",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0309",
+      "method": "Counterexample to equal-count reliability inference",
+      "assumptions": "different eligible denominators; no reception estimate without observation model",
+      "dossier_status": "counterexample_verified",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_observation_example_and_denominator"
+        ],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0310",
+      "chapter": 3,
+      "path": "book/chapters/03-degree-and-strength.md",
+      "source_status": "full_upstream_source_pending",
+      "empirical_status": "pinned_subset_recomputed; full_source_pending",
+      "section": "3.5 Historical route-data exercise",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0310",
+      "method": "Pinned raw record aggregation and exact airport strengths",
+      "assumptions": "historical Core7 subset; distinct directed nonstop airport IDs",
+      "dossier_status": "checked_pinned_historical_subset",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "exact_test_mapped_new_python_execution_pending",
+      "computational_review": {
+        "new_test_path": "laboratories/flight_routes/test_chapter03.py",
+        "new_test_blob": "8f987fd537e7234270c5d55ce32c5453b0c8924f",
+        "methods": [
+          "Chapter03Tests.test_core7_airport_strengths"
+        ],
+        "existing_tests": [
+          {
+            "path": "laboratories/flight_routes/test_route_labs.py",
+            "method": "RouteLabsTests.test_core7",
+            "blob": "12b5495a167fdc541f481256e6eac6f17cbf59fe",
+            "execution": "PASS in baseline full-checkout CI 47333033664 (mapped method in executed module)"
+          }
+        ],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
+    },
+    {
+      "id": "ANS-PRF-0311",
+      "chapter": 3,
+      "path": "book/chapters/03-degree-and-strength.md",
+      "source_status": "separate_gate",
+      "empirical_status": "separate_gate",
+      "section": "3.4 Laboratory",
+      "chapter_blob": "7ee8c09351cb03d9a007b5ae628df67d39837ca8",
+      "dossier_entry": "ANS-PRF-0311",
+      "method": "Operation count for endpoint accumulation",
+      "assumptions": "declared n vertices; m unique nonloop edge records; constant-cost dictionary lookup; no timing benchmark",
+      "dossier_status": "proved_under_explicit_assumptions",
+      "candidate_test": "laboratories/flight_routes/test_chapter03.py",
+      "test_status": "analytical_operation_count_not_runtime_benchmark",
+      "computational_review": {
+        "new_test_path": null,
+        "new_test_blob": null,
+        "methods": [],
+        "existing_tests": [],
+        "review_date": "2026-12-04",
+        "new_execution": "Fresh connector-side mathematical fixture checks recorded in dossier; new Python execution pending",
+        "command": "python -m unittest -v test_chapter03"
+      },
+      "review_record": "book/mathematical-validation.md#book-r096--chapter-3-theorem-level-review-2026-12-04",
+      "independent_review": "pending"
     },
     {
       "id": "ANS-PRF-0401",
@@ -1552,5 +1859,5 @@
       "empirical_status": "separate_gate"
     }
   ],
-  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending. BOOK-R09.3 citation and editorial-only Chapter 1 revision: all inline and displayed mathematical expressions are identical after whitespace normalization; theorem hypotheses, examples, exercise values, and numbered section anchors preserved. The Review status heading and repository navigation were relocated to publication-review.md. Chapter 1 repinned after this comparison; dossier and all other chapter pins unchanged. No independent mathematical acceptance claimed. BOOK-R09.4: append Chapter 2 review, preserve historical dossier, repin reviewed chapter scope and notation corrections. Retain seven IDs, add ten specific records. Other chapter records unchanged; independent review and new Python CI pending. BOOK-R09.5: Chapter 2 citation/format/sequence revision; all 56 math expressions identical after whitespace normalization, theorem headings and hypotheses preserved; moved spectral supplement before synthesis and relocated internal review text to ledger. Chapter 2 repinned after comparison; dossier and other chapter rows unchanged. Exact mapped Python assertions passed on e9678d2, CI 47331991505. New revision execution and independent approval remain pending."
+  "pin_note": "Concurrent dossier changes add historical test evidence, distinguish test and structural-check revisions, and explicitly review entropy and Chapter 10 formula expansion. Inspected changed prose; chapter blobs unchanged. Exact theorem-level coverage and independent review remain pending. BOOK-R09.2 appends Chapter 1 review; original dossier text retained. Chapter 1 scope/definition/unit/answer corrections reviewed and repinned; other chapter pins unchanged. Five existing family IDs preserved; five specific result IDs added; all independent approvals remain pending. BOOK-R09.3 citation and editorial-only Chapter 1 revision: all inline and displayed mathematical expressions are identical after whitespace normalization; theorem hypotheses, examples, exercise values, and numbered section anchors preserved. The Review status heading and repository navigation were relocated to publication-review.md. Chapter 1 repinned after this comparison; dossier and all other chapter pins unchanged. No independent mathematical acceptance claimed. BOOK-R09.4: append Chapter 2 review, preserve historical dossier, repin reviewed chapter scope and notation corrections. Retain seven IDs, add ten specific records. Other chapter records unchanged; independent review and new Python CI pending. BOOK-R09.5: Chapter 2 citation/format/sequence revision; all 56 math expressions identical after whitespace normalization, theorem headings and hypotheses preserved; moved spectral supplement before synthesis and relocated internal review text to ledger. Chapter 2 repinned after comparison; dossier and other chapter rows unchanged. Exact mapped Python assertions passed on e9678d2, CI 47331991505. New revision execution and independent approval remain pending. BOOK-R09.6: append Chapter 3 theorem-level review, preserve historical dossier, repin reviewed domain/interpretation and degree-distribution extension; retain three IDs and add eight specific records. Other chapter rows unchanged. New Python execution and independent approval pending."
 }
