@@ -124,8 +124,8 @@
     [
       "AGENTS.md",
       "documentation_or_configuration",
-      3914,
-      "e6736e2329f92f1c0456f9c62d33e9304baa7cca"
+      4802,
+      "44bb68b8636951189d7c8cfe95bea1e8c5fddacd"
     ],
     [
       "LICENSE",
@@ -136,8 +136,8 @@
     [
       "README.md",
       "navigation",
-      4693,
-      "b2f5ae9de18be06c73cb9493522d12dff0b55402"
+      4951,
+      "1ea7f2b0b8bb1805c1bf3d926525a5a579db65d3"
     ],
     [
       "ROADMAP.md",
@@ -148,8 +148,8 @@
     [
       "artwork/README.md",
       "navigation",
-      2870,
-      "d0a3e77445c30e6498899d55c18aa79754c4e0d7"
+      4418,
+      "740abfc724ecd6afbda2b8befc03c6b916e45c9d"
     ],
     [
       "artwork/design/airframe.md",
@@ -196,20 +196,26 @@
     [
       "artwork/display/check_browser.py",
       "implementation_source",
-      3818,
-      "5a1ffcf9e3b2780ec0b3c6bd72054a95fac14fcf"
+      4210,
+      "0ca423c27b8e9acadbac825b00525255236c9c2d"
     ],
     [
       "artwork/display/cover-proof11-motion.svg",
       "visual_on_demand",
-      1881628,
-      "eaa58f44399e56415c490a3357e96794baf1c10f"
+      1881669,
+      "7105ada7eaa5a4caad13c5f8ae467c55df00e275"
+    ],
+    [
+      "artwork/display/cover-proof11-static.svg",
+      "visual_on_demand",
+      1875302,
+      "b5033c76a672c84c227c1f8550a05ff726bf1f93"
     ],
     [
       "artwork/display/generate.mjs",
       "implementation_source",
-      4605,
-      "db36c094e504c26387825447ad7bedbbcc93b82b"
+      5226,
+      "c39e7e3589b6b770c0cec9679062eb2efae55c21"
     ],
     [
       "artwork/exports/README.md",

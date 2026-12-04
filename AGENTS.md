@@ -45,3 +45,7 @@ Load the relevant [publication skill](.agents/skills/README.md) before each pass
 ## Empirical textbook examples
 
 Load `.agents/skills/real-world-problem-finder/SKILL.md` when replacing synthetic examples or designing applied problems. Prefer verified real-world datasets and independently reproduced solutions. Retain exact proof/test fixtures and clearly labeled counterfactuals where pedagogically necessary. Do not misrepresent modeled or historical data as observed current performance.
+
+## Public cover naming — 2026-12-04
+
+Use GOLDEN COAST FLIGHTS for the visible map callout in the README motion and static display derivatives. Preserve the exact existing marker, label anchor, California geometry, artwork layers and animation. Do not reintroduce the historical BEALE AFB label in new public cover artwork. Preserve pinned proof 11, its original geographic provenance and rejected historical assets unchanged. A future print derivative requires separate approval and must carry the corrected display label.

@@ -8,8 +8,9 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 MASTER = "artwork/production/cover-proof11.svg"
+STATIC = "artwork/display/cover-proof11-static.svg"
 MOTION = "artwork/display/cover-proof11-motion.svg"
-assets = {path: (ROOT / path).read_bytes() for path in (MASTER, MOTION)}
+assets = {path: (ROOT / path).read_bytes() for path in (MASTER, STATIC, MOTION)}
 ns = {"s": "http://www.w3.org/2000/svg"}
 doc = ET.fromstring(assets[MOTION])
 assert len(doc.findall(".//s:animateMotion", ns)) == 6
@@ -17,6 +18,12 @@ assert len(doc.findall(".//s:animate", ns)) == 6
 assert not doc.findall(".//s:script", ns)
 assert doc.attrib["viewBox"] == "0 0 1800 2700"
 assert hashlib.sha1(("blob " + str(len(assets[MASTER])) + "\0").encode() + assets[MASTER]).hexdigest() == "872e579ea224ffc4ff9535c506e5676327e24959"
+for path in (STATIC, MOTION):
+    layer = ET.fromstring(assets[path]).find(".//s:g[@id='04_07_locked_geography']", ns)
+    label = layer.find("s:text", ns)
+    assert label.text == "GOLDEN COAST FLIGHTS"
+    assert label.attrib["x"] == "425.84" and label.attrib["y"] == "1285.80"
+    assert b">BEALE AFB</text>" not in assets[path]
 picture = re.search(r"<picture>[\s\S]*?</picture>", (ROOT / "README.md").read_text()).group()
 html = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;padding:8px}img{display:block;max-width:100%;height:auto}</style>' + picture
 
@@ -38,7 +45,7 @@ with sync_playwright() as p:
             page.goto("http://cover.test/")
             img = page.locator("picture img")
             img.evaluate("(im) => im.decode()")
-            expected = MASTER if reduced == "reduce" else MOTION
+            expected = STATIC if reduced == "reduce" else MOTION
             assert img.evaluate("(im) => im.currentSrc").endswith(expected)
             box = img.bounding_box()
             assert box["width"] <= min(width - 16, 380) + 1

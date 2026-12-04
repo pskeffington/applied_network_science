@@ -8,7 +8,7 @@ Paul Skeffington · With assistance from OpenAI
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="artwork/display/cover-proof11-motion.svg">
-  <img src="artwork/production/cover-proof11.svg" alt="Applied Network Science cover proof 11: U-2 over California with illustrative network and analytical graphics" width="380">
+  <img src="artwork/display/cover-proof11-static.svg" alt="Applied Network Science cover proof 11: U-2 over California with illustrative network and analytical graphics" width="380">
 </picture>
 
 *Development edition · Ten-chapter teaching book*

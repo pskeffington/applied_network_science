@@ -38,7 +38,22 @@ function build(source) {
   const ids=[...result.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);if(new Set(ids).size!==ids.length)throw Error("Duplicate IDs");
   return result;
 }
-const output=build(source);
-const dest=new URL("cover-proof11-motion.svg",import.meta.url);
-if(process.argv.includes("--check")){if(readFileSync(dest,"utf8")!==output)throw Error("Generated SVG drift");}else{writeFileSync(dest,output);}
-console.log("PASS: exact master preserved, six source-constrained packet tracks, unique IDs, reduced-motion CSS");
+function displayLabel(svg) {
+  const replacements=[["Beale annotation accent","Golden Coast Flights annotation accent"],["California + Beale (locked geographic pair)","California + Golden Coast Flights (locked geographic pair)"],[">BEALE AFB</text>",">GOLDEN COAST FLIGHTS</text>"]];
+  for(const [before,after] of replacements){
+    if(svg.split(before).length!==2)throw Error("Unexpected label occurrence: "+before);
+    svg=svg.replace(before,after);
+  }
+  return svg;
+}
+const outputs = [
+  ["cover-proof11-motion.svg",displayLabel(build(source))],
+  ["cover-proof11-static.svg",displayLabel(source)]
+];
+for(const [name,output] of outputs){
+  const dest=new URL(name,import.meta.url);
+  if(process.argv.includes("--check")){
+    if(readFileSync(dest,"utf8")!==output)throw Error("Generated SVG drift: "+name);
+  }else{writeFileSync(dest,output);}
+}
+console.log("PASS: pinned master preserved, Golden Coast Flights label in both derivatives, six existing packet tracks");
