@@ -6,7 +6,10 @@
 
 Paul Skeffington · With assistance from OpenAI
 
-<img src="artwork/production/cover-proof11.svg" alt="Applied Network Science cover proof 11: U-2 over California with illustrative network and analytical graphics" width="380">
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="artwork/display/cover-proof11-motion.svg">
+  <img src="artwork/production/cover-proof11.svg" alt="Applied Network Science cover proof 11: U-2 over California with illustrative network and analytical graphics" width="380">
+</picture>
 
 *Development edition · Ten-chapter teaching book*
 
@@ -74,3 +77,4 @@ Both formats cover all ten chapters, with shared [learning outcomes, assessment 
 [Production instructions](book/production/README.md) · [Development roadmap](ROADMAP.md) · [Cover artwork](artwork/README.md) · [License](LICENSE)
 
 The recorded regression is not a new test run at the current revision. Examples use synthetic, permitted aggregate or historical data. The book is intended for education and research, not operational flight guidance, live tracking or authorization to intercept private communications.
+
