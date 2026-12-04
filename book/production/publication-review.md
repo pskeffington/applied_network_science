@@ -53,3 +53,30 @@
 ## Remaining chapters
 
 Chapters 2–10 have not yet received a publication review in this log. Their mathematical proof review is not a substitute for citation, editorial, accessibility, or print review.
+
+
+## BOOK-R09 — coordinated review intake (2026-12-04)
+
+Baseline: `61e00216c5efe72ac7f8e12ece86ced9cb752808`. Review workstreams were applied by one assistant, not independently executed agents. All ten chapter sources were retrieved and screened for section order, draft residue and proof-register pins. Detailed mathematical inspection in this intake is limited to selected Chapter 1, 2, 9 and 10 claims; no chapter is certified. The local publication skills now exist under .agents/skills; the earlier protocol's statement that none exist describes its original review date only.
+
+| ID | Severity | Evidence and action |
+|---|---|---|
+| R09-01 | Blocker | validate_release.py: blob() uses a two-character backslash-zero byte suffix rather than the Git NUL separator; proof ID and editorial regexes contain doubled escaping. Source inspection confirms literal doubled backslashes. Repair and test the validator against known Git blobs, valid IDs, real residue and malformed equations before trusting its output. No validator execution claimed. |
+| R09-02 | Major | All 45 proof-family records have matching chapter blob pins and the dossier blob matches; all 45 still record independent review pending and exact test case unmapped. Split families and map actual assertions chapter by chapter. |
+| R09-03 | Major | Chapter 1 §§1.1–1.3: binary adjacency does not count edge-distinct multigraph walks. Two parallel arcs u→v give binary A_uv=1 but two edge-distinct length-one walks. State simple-graph domain or define multiplicity adjacency. Existing CH01-PUB-02 confirmed. |
+| R09-04 | Major | Chapter 1 Definition 1.3: the current cycle wording admits the zero-length closed walk unless positive length is required; explicitly require positive length and preserve the undirected simple-graph minimum of three. |
+| R09-05 | Major | Chapter 1 §1.7 and Chapter 2 §2.7: uploaded ICAO Annex 10 Vol III second edition, amendment record through 93, contents pp. iii–iv confirms Part I chapters 3–6 (ATN, AMS(R)S, Mode S air-ground data link, VDL). Vol II seventh edition amendment record through 94 needs exact chapter 8 locator checked before closure. Preserve edition-specific attribution. |
+| R09-06 | Major | Chapter 9 §9.7 correctly requires no worse in all objectives and strictly better in at least one; dossier calls dominance a componentwise partial order without separating reflexive weak order from strict dominance. Clarify dossier, do not change correct chapter formula. |
+| R09-07 | Major | Chapters 2, 4, 8, 9 and 10 contain substantive material after Chapter synthesis. Move instructional extensions before synthesis, with reviewed relocation and map refresh. All ten chapters retain review-status/gate headings; Chapter 8 and 9 contain Codex wording. |
+| R09-08 | Blocker | build.py stages only chapter Markdown and has no bibliography processing. Existing CH01-PUB-01 remains open; construct a reader bibliography with claim/source crosswalk before release. |
+| R09-09 | Blocker | R03 historical full PDF failure remains unresolved in inspected evidence. No fresh Python regression, release validator or PDF build was executed in this intake. |
+| R09-10 | Major | Chapter 10 §10.9: Little's law example arithmetic is correct (20 × .25 = 5), but theorem conditions should be stated rather than referred to generically; source theorem review remains open. |
+
+### Next workstream sequence
+
+1. Repair and exercise the release validator, including regression tests for known blob digest and positive/negative regex fixtures.
+2. Chapter 1: complete theorem-level review, verify exact ICAO locators and bibliography, reconcile the multigraph/cycle domains, run mapped tests and record revision-linked editorial changes.
+3. Continue Chapters 2–10 individually using the same proof, citation, code and editorial gates; verify real-data examples separately. Prioritize the Chapter 2 reduction assumptions, Chapter 6 observation model, Chapter 9 optimization and Chapter 10 theorem conditions.
+4. Repair PDF toolchain, build and inspect every page; author approval remains a separate gate.
+
+No chapter, proof register, artwork, code or data was modified during this review-only intake. Existing historical evidence remains intact.
