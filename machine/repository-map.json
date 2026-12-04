@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "e03824e48382a3df1a575672f7262a4561527722",
+  "baseline_commit": "a36b6f727f1bc71cece21f3a9be5a68c0806961f",
   "scope": "Staged tree snapshot derived from baseline; generated indexes excluded from blob rows to avoid self-reference.",
   "entrypoints": [
     "machine/repository-map.json",
@@ -136,20 +136,20 @@
     [
       "README.md",
       "navigation",
-      4951,
-      "1ea7f2b0b8bb1805c1bf3d926525a5a579db65d3"
+      4683,
+      "6bbefa92a985fd965fbc25965434c2db89799dd3"
     ],
     [
       "ROADMAP.md",
       "planning_or_acceptance",
-      34266,
-      "4c9ad7cdddbba88de9ae57cc5ecc66c91d17e6fc"
+      34914,
+      "9f15552f5dfabe56e7e0c7b04323e990ae45be1e"
     ],
     [
       "artwork/README.md",
       "navigation",
-      4418,
-      "740abfc724ecd6afbda2b8befc03c6b916e45c9d"
+      4648,
+      "00c65ef18e1c90f35a3a19e84ae6719e419506a8"
     ],
     [
       "artwork/design/airframe.md",
@@ -166,14 +166,14 @@
     [
       "artwork/design/composition.md",
       "documentation_or_configuration",
-      516,
-      "457740841cdcd90d148585e89038703eda48614e"
+      837,
+      "b7ee6154cce1898cc501b58c310c9fbd97197228"
     ],
     [
       "artwork/design/manifest.json",
       "structured_metadata",
-      2060,
-      "0ca66a20797b19dade59acb6aaf4bfb8024b4ff1"
+      11731,
+      "e32d9ce561e56ecada54ab01e3b49cfcfe0d7353"
     ],
     [
       "artwork/design/network-example.json",
@@ -184,8 +184,8 @@
     [
       "artwork/design/reference-layout.md",
       "documentation_or_configuration",
-      2301,
-      "f0d750ed6833beae4ecc3688f9a8269bc2bd7e6c"
+      2543,
+      "c9dbe659cd84a4a962f883cae2727c9f2b55f607"
     ],
     [
       "artwork/design/terrain.md",
@@ -220,8 +220,8 @@
     [
       "artwork/exports/README.md",
       "navigation",
-      415,
-      "af5f1fa121990c3518dcd33a238e4bd4f441181d"
+      721,
+      "388107e3f0637749f7d845bc6de76ee3d421c673"
     ],
     [
       "artwork/exports/cover-draft.svg",
@@ -382,8 +382,8 @@
     [
       "artwork/production/README.md",
       "navigation",
-      3455,
-      "18248aa0971b402f5542fb8e761ecc1404e3f088"
+      6020,
+      "fdf89c343c6e80dd37aee1e58bf3c3f671dd976b"
     ],
     [
       "artwork/production/build_proof11.py",
@@ -550,8 +550,8 @@
     [
       "artwork/scripts/compose.py",
       "implementation_source",
-      2149,
-      "b01c2a6e7d1c6e54c9fb043db436099887dda4ea"
+      2345,
+      "adb331601c805e05e19f5a2f104e103a98cae672"
     ],
     [
       "artwork/scripts/geography.py",
@@ -562,8 +562,8 @@
     [
       "book/README.md",
       "navigation",
-      1993,
-      "824b3c79a3033a40e66d935184e0e1e30ff1cbe5"
+      2159,
+      "98e9a8cf4fa69df44fef41b78e6685fb581423e6"
     ],
     [
       "book/aviation-example-standard.md",
@@ -874,8 +874,8 @@
     [
       "book/production/PROOF-VALIDATION.md",
       "production_document",
-      3522,
-      "111025c9df364b1c42e756e4a55684fb3eafe36e"
+      3817,
+      "272c12066d20334ee23a22a4d8770e0c99e17684"
     ],
     [
       "book/production/R03-HANDOFF.md",
@@ -886,8 +886,8 @@
     [
       "book/production/README.md",
       "navigation",
-      2840,
-      "05473906819a41964db031e5138830146c7f4538"
+      3064,
+      "458446ff177f4eefe27ee12cbde8dcf2b4913853"
     ],
     [
       "book/production/build.py",
@@ -922,20 +922,26 @@
     [
       "book/production/publication-review.md",
       "review_record",
-      7249,
-      "1aaf27c91ba594fbccbd596576bbb2d0dba76811"
+      14001,
+      "26963fcfed307f472bd982b8b4d29384fb4ce288"
+    ],
+    [
+      "book/production/test_validate_release.py",
+      "test_code",
+      5427,
+      "a936946cebd15b8ffca70c2c62150985a291cfc1"
     ],
     [
       "book/production/validate_release.py",
       "production_code",
-      5320,
-      "c0c3398df3accf4710bbdcb1ee05a517aab3ece5"
+      5289,
+      "eb7fe919534f2f23c237748e27df14cb7be3c320"
     ],
     [
       "book/teaching/README.md",
       "curriculum",
-      5647,
-      "d197a93819e1ea40766d39ff38a316852aca858d"
+      5698,
+      "81b231f872678c4dc4b3e4953d0e2ac295702e43"
     ],
     [
       "book/teaching/case-studies/ems-record-continuity-solutions.md",
@@ -1606,8 +1612,8 @@
     [
       "llms.txt",
       "documentation_or_configuration",
-      1956,
-      "dc2d4e2467ff99f8581af9937d300b371c84c801"
+      2115,
+      "f1eac3c568eee9f5bde2b26dc3d6a2a114018eda"
     ],
     [
       "machine/README.md",

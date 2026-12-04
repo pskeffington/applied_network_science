@@ -80,3 +80,14 @@ Baseline: `61e00216c5efe72ac7f8e12ece86ced9cb752808`. Review workstreams were ap
 4. Repair PDF toolchain, build and inspect every page; author approval remains a separate gate.
 
 No chapter, proof register, artwork, code or data was modified during this review-only intake. Existing historical evidence remains intact.
+
+## BOOK-R09.1 — release-validator repair (2026-12-04)
+
+Baseline: `a36b6f727f1bc71cece21f3a9be5a68c0806961f`. R09-01 corrected the Git blob NUL separator and doubled escapes in the proof-ID pattern, seven editorial residue rules, display-delimiter check and inline-dollar check. Existing theorem records and manuscript content are unchanged. The existing operator-name macro check was already correctly escaped and was preserved.
+
+- Local Python 3.13.5: `python -m unittest discover -s book/production -p test_validate_release.py -v` ran 10 regression methods in 0.189 s, exit 0. Isolated temporary fixtures used Git hash-object as a separate oracle, a ten-chapter proof register, valid and invalid IDs, stale chapter and dossier pins, missing anchors/fields/coverage/test paths, fenced code, escaped currency, all seven residue patterns and malformed equations. Tested validator blob `eb7fe919534f2f23c237748e27df14cb7be3c320`; tested regression blob `a936946cebd15b8ffca70c2c62150985a291cfc1`. Both match the Git objects prepared for this change.
+- Independent connector-side structural audit at the baseline: 45 unique proof IDs, 10 covered chapters, zero pin/anchor/dossier-entry/candidate-path/required-field findings. Dossier pin matches. This is not a Python execution of the repository gate and does not certify any theorem.
+- Independent JavaScript transcription of the corrected editorial scanner over the ten pinned chapter texts: 105 candidate findings (chapter order: 11, 11, 7, 8, 3, 12, 11, 12, 18, 12). Counts: navigation 20; internal-evidence 27; malformed or indented display delimiter 4; review-heading 12; internal-link 12; development-status 13; display boundary missing blank line 2; draft-label 9; agent-instruction 6. These are flags, not adjudicated defects or a Python scan result.
+- Local Git clone failed because github.com could not be resolved; the full checkout Python proof/editorial gate, machine-index validator and flight-route laboratory regression were not executed in this pass. No new PDF or independent mathematical acceptance is claimed. The editorial gate remains open; full proof-integrity execution on a checkout remains required.
+
+Disposition: validator correction and isolated regression PASS; full-repository execution PENDING. Next BOOK-R09.2: execute the corrected gate on a checkout, record its exact output, then complete Chapter 1 theorem-level review and test crosswalk. Do not repin the unchanged dossier or chapters simply to satisfy a check.

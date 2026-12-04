@@ -11,7 +11,7 @@ PROD = ROOT / "book/production"
 
 def blob(path):
     data = path.read_bytes()
-    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 def checked_path(value):
     p = ROOT / value
@@ -33,7 +33,7 @@ def proof():
     actual = sorted((ROOT / "book/chapters").glob("[0-9][0-9]-*.md"))
     for r in register["records"]:
         key = r["id"]
-        if key in ids or not re.fullmatch(r"ANS-PRF-\\d{4}", key):
+        if key in ids or not re.fullmatch(r"ANS-PRF-\d{4}", key):
             errors.append(f"{key}: duplicate or malformed ID")
         ids.add(key)
         p = checked_path(r["path"])
@@ -57,13 +57,13 @@ def proof():
     return errors, len(ids)
 
 RESIDUE = {
-    "review-heading": r"^#{1,6}\\s+(?:Review (?:gate|status)|.*Codex laboratory|Empirical lab development)\\b",
-    "navigation": r"^\\*\\*Reader navigation:",
-    "draft-label": r"^\\s*(?:Instructional draft|Draft only)\\b",
-    "agent-instruction": r"\\bCodex\\b",
-    "internal-evidence": r"\\b(?:BOOK-R\\d+|ANS-S\\d{3}|MX\\d{3}|H\\d{3}|FR\\d{2})\\b",
-    "development-status": r"\\b(?:pending independent reproduction|independent review remains pending|source locator[s]? pending|remain[s]? pending|not yet implemented)\\b",
-    "internal-link": r"\\]\\([^)]*(?:mathematical-validation\\.md|/BOOK-R|/research/|/production/)[^)]*\\)",
+    "review-heading": r"^#{1,6}\s+(?:Review (?:gate|status)|.*Codex laboratory|Empirical lab development)\b",
+    "navigation": r"^\*\*Reader navigation:",
+    "draft-label": r"^\s*(?:Instructional draft|Draft only)\b",
+    "agent-instruction": r"\bCodex\b",
+    "internal-evidence": r"\b(?:BOOK-R\d+|ANS-S\d{3}|MX\d{3}|H\d{3}|FR\d{2})\b",
+    "development-status": r"\b(?:pending independent reproduction|independent review remains pending|source locator[s]? pending|remain[s]? pending|not yet implemented)\b",
+    "internal-link": r"\]\([^)]*(?:mathematical-validation\.md|/BOOK-R|/research/|/production/)[^)]*\)",
 }
 
 def editorial():
@@ -85,11 +85,11 @@ def editorial():
                 if 0 <= neighbor < len(lines) and lines[neighbor].strip():
                     findings.append(f"{label}: display boundary missing blank line")
                 continue
-            if line.strip() in ("$", "$$") or re.match(r"^\\s*\\$\\$\\s+\\S", line):
+            if line.strip() in ("$", "$$") or re.match(r"^\s*\$\$\s+\S", line):
                 findings.append(f"{label}: malformed or indented display delimiter")
             if "\\operatorname" in line:
                 findings.append(f"{label}: renderer-rejected macro")
-            if not display and len(re.findall(r"(?<!\\\\)\\$", line)) % 2:
+            if not display and len(re.findall(r"(?<!\\)\$", line)) % 2:
                 findings.append(f"{label}: unmatched inline math delimiter")
             if not display:
                 for name, pattern in RESIDUE.items():
