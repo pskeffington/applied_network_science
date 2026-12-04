@@ -1,10 +1,12 @@
 # References
 
-The following entries support Chapter 1.
+The following entries support Chapters 1 and 2.
 
 Barrat, A., Barthélemy, M., Pastor-Satorras, R., & Vespignani, A. (2004). The architecture of complex weighted networks. *Proceedings of the National Academy of Sciences, 101*(11), 3747–3752. <https://doi.org/10.1073/pnas.0400087101>
 
 Federal Aviation Administration. (n.d.). *Core 30*. ASPMHelp. Retrieved December 4, 2026, from <https://aspmhelp.faa.gov/index/Core_30.html>
+
+Fiedler, M. (1973). Algebraic connectivity of graphs. *Czechoslovak Mathematical Journal, 23*(2), 298–305. <https://doi.org/10.21136/CMJ.1973.101168>
 
 Guimerà, R., Mossa, S., Turtschi, A., & Amaral, L. A. N. (2005). The worldwide air transportation network: Anomalous centrality, community structure, and cities' global roles. *Proceedings of the National Academy of Sciences, 102*(22), 7794–7799. <https://doi.org/10.1073/pnas.0407994102>
 
@@ -18,4 +20,12 @@ OpenFlights. (n.d.). *OpenFlights/Airline Route Mapper route database* [Data set
 
 Rahman, M. F., Ellerbroek, J., & Hoekstra, J. (2025). Modelling ADS-B reception probability using OpenSky data. *Journal of Open Aviation Science, 2*(2). <https://doi.org/10.59490/joas.2024.7895>
 
+Sedgewick, R., & Wayne, K. (n.d.). *Directed graphs* (Section 4.2, companion to *Algorithms*, 4th ed.). <https://algs4.cs.princeton.edu/42digraph/>
+
+Sharir, M. (1981). A strong-connectivity algorithm and its applications in data flow analysis. *Computers & Mathematics with Applications, 7*(1), 67–72. <https://doi.org/10.1016/0898-1221(81)90008-0>
+
 Sun, J. (2021). *The 1090 Megahertz riddle: A guide to decoding Mode S and ADS-B signals* (2nd ed.). TU Delft OPEN Publishing. <https://doi.org/10.34641/mg.11>
+
+Tarjan, R. (1972). Depth-first search and linear graph algorithms. *SIAM Journal on Computing, 1*(2), 146–160. <https://doi.org/10.1137/0201010>
+
+Warshall, S. (1962). A theorem on Boolean matrices. *Journal of the ACM, 9*(1), 11–12. <https://doi.org/10.1145/321105.321107>

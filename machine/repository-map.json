@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "63c42179fec9e4d84a72d4d2e2de980ecf97671e",
+  "baseline_commit": "e9678d2fd3dadef95b0877ecfdf17c3f4ed99f47",
   "scope": "Staged tree snapshot derived from baseline; generated indexes excluded from blob rows to avoid self-reference.",
   "entrypoints": [
     "machine/repository-map.json",
@@ -586,8 +586,8 @@
     [
       "book/chapters/02-connectivity-and-reduction.md",
       "canonical_chapter",
-      20244,
-      "2b3ad217602696d05e4f1c769e53aa5031402070"
+      20890,
+      "06c4bc3bdae196bb3c6142671e82f472cfcf30f3"
     ],
     [
       "book/chapters/03-degree-and-strength.md",
@@ -892,8 +892,8 @@
     [
       "book/production/README.md",
       "navigation",
-      3354,
-      "30d5d6bd206fb35f7f592ba870f9e86c034f8bee"
+      3367,
+      "16d3ea695cd79bdf866685ab94950cb486e0f6a4"
     ],
     [
       "book/production/build.py",
@@ -922,14 +922,14 @@
     [
       "book/production/proof-register.json",
       "review_record",
-      68591,
-      "372b50c408972ca029227d42a406862ad6a9876c"
+      76060,
+      "60bae9c546e25d3669fae2111270bf6912ce599a"
     ],
     [
       "book/production/publication-review.md",
       "review_record",
-      25229,
-      "71f68309a2f496337e65fd1b66c223e19b0863e5"
+      33636,
+      "3b2aa93731f5c10e00f9271b2b8cf4a798419980"
     ],
     [
       "book/production/test_validate_release.py",
@@ -946,8 +946,8 @@
     [
       "book/references.md",
       "production_document",
-      2297,
-      "8f9df25ccfdf3d1133603bb70c8271a84960a2a5"
+      3087,
+      "c710a3714c989f6d159693e7f64166baa6c72b32"
     ],
     [
       "book/teaching/README.md",
@@ -1678,8 +1678,8 @@
     [
       "research/historical-mathematics.tsv",
       "structured_register",
-      16979,
-      "501241d8a4f43c7c7c9c8323aae1937a8d0747f4"
+      17420,
+      "c4f5726088918edb8215002f82b9c257daf1482a"
     ],
     [
       "research/mathematical-crosswalk.tsv",
@@ -1696,8 +1696,8 @@
     [
       "research/sector-sources.tsv",
       "structured_register",
-      41779,
-      "9963743e935ae061cac54c1be05d44c17ea04718"
+      42337,
+      "dfbbca96d1afa9a2e42a553a5d418ef0da41aa74"
     ],
     [
       "research/storm-network-case-study.md",

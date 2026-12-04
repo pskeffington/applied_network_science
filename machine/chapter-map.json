@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_commit": "63c42179fec9e4d84a72d4d2e2de980ecf97671e",
+  "baseline_commit": "e9678d2fd3dadef95b0877ecfdf17c3f4ed99f47",
   "source_id_semantics": "Literal register IDs in source, not exhaustive citation matching or validation",
   "chapters": [
     {
@@ -52,9 +52,8 @@
         "2.8.1 A geometric drawing is not an adjacency relation",
         "2.9 Laboratory and exercises",
         "2.10 Historical route-data exercise",
-        "Chapter synthesis",
-        "Review status",
-        "Spectral connectivity: supplementary mathematical development"
+        "Spectral connectivity: supplementary mathematical development",
+        "Chapter synthesis"
       ],
       "recommended_prerequisites": [
         1
@@ -71,19 +70,10 @@
         "laboratories/communication_graphs/test_reachability.py",
         "laboratories/communication_graphs/test_sparse.py",
         "laboratories/communication_graphs/test_polygon_glyph.py",
-        "laboratories/communication_graphs/test_graph_renderer.py"
+        "laboratories/communication_graphs/test_graph_renderer.py",
+        "book/references.md"
       ],
-      "literal_reference_ids": [
-        "ANS-S001",
-        "ANS-S002",
-        "ANS-S090",
-        "H022",
-        "H023",
-        "H024",
-        "MX011",
-        "MX030",
-        "MX031"
-      ]
+      "literal_reference_ids": []
     },
     {
       "chapter": 3,
